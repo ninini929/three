@@ -336,3 +336,216 @@ input, select, textarea { font-family: inherit; outline: none; }
 }
 .ni-auth-tip--show { display: block; }
 .ni-auth-form { margin-top: 8px; background: var(--ni-card); border-radius: var(--ni-radius); padding: 16px 12px 20px; box-shadow: var(--ni-shadow); }
+
+/* ========== 全局迷你播放条（还原酷狗底栏上方播放条） ========== */
+.ni-playerbar {
+  position: fixed; bottom: var(--ni-footer-h); left: 50%;
+  transform: translateX(-50%);
+  width: 375px; height: 54px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 12px;
+  background: var(--ni-card);
+  border-top: 1px solid var(--ni-line);
+  box-shadow: 0 -2px 10px rgba(47, 111, 184, 0.08);
+  z-index: 99;
+}
+.ni-playerbar__cover {
+  width: 40px; height: 40px; border-radius: 50%;
+  object-fit: cover; background: var(--ni-line); flex-shrink: 0;
+}
+.ni-playerbar__cover--playing { animation: ni-cover-rotate 6s linear infinite; }
+.ni-playerbar__info { flex: 1; min-width: 0; cursor: pointer; }
+.ni-playerbar__title { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; }
+.ni-playerbar__heart { width: 14px; height: 14px; color: var(--ni-danger); flex-shrink: 0; }
+.ni-playerbar__heart svg { width: 14px; height: 14px; display: block; }
+.ni-playerbar__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ni-playerbar__singer { margin-top: 3px; font-size: 11px; color: var(--ni-text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ni-playerbar__btn {
+  width: 34px; height: 34px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #333;
+}
+.ni-playerbar__btn svg { width: 22px; height: 22px; }
+
+/* ========== 底栏签到角标 ========== */
+.ni-footer__item { position: relative; }
+.ni-footer__badge {
+  position: absolute; top: 2px; right: 18%;
+  font-style: normal; font-size: 9px; line-height: 1;
+  color: #fff; background: var(--ni-danger);
+  border-radius: 7px 7px 7px 1px; padding: 2px 4px;
+}
+
+/* ========== 首页顶部导航（还原图1） ========== */
+.ni-topnav {
+  display: flex; align-items: center; gap: 18px;
+  padding: 12px 12px 8px;
+  background: var(--ni-card);
+  overflow-x: auto; white-space: nowrap;
+}
+.ni-topnav::-webkit-scrollbar { display: none; }
+.ni-topnav__item {
+  font-size: 16px; color: var(--ni-text); font-weight: 500;
+  position: relative; flex-shrink: 0;
+}
+.ni-topnav__item--active { color: var(--ni-primary); font-weight: 700; }
+.ni-topnav__item--active::after {
+  content: ''; position: absolute; bottom: -5px; left: 50%;
+  transform: translateX(-50%);
+  width: 22px; height: 3px; border-radius: 2px;
+  background: var(--ni-primary);
+}
+.ni-topnav__free {
+  font-style: normal; position: absolute; top: -8px; right: -18px;
+  font-size: 9px; color: #fff; background: #ff9500;
+  border-radius: 6px 6px 6px 0; padding: 1px 3px; font-weight: 400;
+}
+.ni-topnav__more { margin-left: auto; flex-shrink: 0; color: #333; width: 22px; height: 22px; }
+.ni-topnav__more svg { width: 22px; height: 22px; display: block; }
+
+/* ========== 首页搜索条（还原图1） ========== */
+.ni-searchrow {
+  display: flex; align-items: center; gap: 12px;
+  padding: 6px 12px 4px;
+  background: var(--ni-card);
+}
+.ni-searchbar {
+  flex: 1; height: 34px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 10px;
+  background: #f2f4f8; border-radius: 17px;
+  color: var(--ni-text-sub); font-size: 13px;
+}
+.ni-searchbar svg { width: 18px; height: 18px; color: var(--ni-primary); flex-shrink: 0; }
+.ni-searchbar__scan { width: 18px; height: 18px; margin-left: auto; color: #333; }
+.ni-searchside { display: flex; align-items: center; gap: 12px; }
+.ni-searchside__free {
+  width: 22px; height: 22px; border: 1.5px solid var(--ni-primary);
+  border-radius: 6px; color: var(--ni-primary);
+  font-size: 11px; display: flex; align-items: center; justify-content: center;
+}
+.ni-searchside__set { width: 22px; height: 22px; color: #333; }
+.ni-searchside__set svg { width: 22px; height: 22px; display: block; }
+
+/* ========== VIP 横幅（还原图1） ========== */
+.ni-vipbanner {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px 6px;
+  background: var(--ni-card);
+}
+.ni-vipbanner__avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--ni-line); }
+.ni-vipbanner__pill {
+  height: 26px; padding: 0 10px;
+  display: flex; align-items: center; gap: 3px;
+  border-radius: 13px; font-size: 12px; font-weight: 700;
+  background: linear-gradient(90deg, #454559, #26263a);
+  color: #f7d774;
+}
+.ni-vipbanner__pill--board { background: linear-gradient(90deg, #6d4df0, #9b6bff); color: #fff; }
+.ni-vipbanner__doc { width: 22px; height: 22px; color: #888; }
+.ni-vipbanner__doc svg { width: 22px; height: 22px; display: block; }
+.ni-vipbanner__right { margin-left: auto; font-size: 13px; font-weight: 600; color: #333; }
+
+/* ========== 活动卡横滑区（还原图1：猜你喜欢/每日推荐/排行榜/百万收藏） ========== */
+.ni-quad {
+  display: flex; gap: 8px;
+  padding: 8px 12px 12px;
+  background: var(--ni-card);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.ni-quad::-webkit-scrollbar { display: none; }
+.ni-quad__tall {
+  width: 148px; height: 176px; flex-shrink: 0;
+  border-radius: 14px; padding: 14px 12px;
+  position: relative; overflow: hidden;
+  scroll-snap-align: start;
+  color: #fff;
+}
+.ni-quad__title { font-size: 17px; font-weight: 700; }
+.ni-quad__sub { margin-top: 5px; font-size: 11px; opacity: 0.95; }
+.ni-quad__cover {
+  position: absolute; right: 8px; bottom: 8px;
+  width: 84px; height: 84px;
+  border-radius: 10px; object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.ni-quad__play {
+  position: absolute; left: 12px; bottom: 14px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9); color: var(--ni-primary);
+  display: flex; align-items: center; justify-content: center;
+}
+.ni-quad__play svg { width: 14px; height: 14px; margin-left: 1px; }
+.ni-quad__col { width: 80px; height: 176px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
+.ni-quad__small {
+  flex: 1; border-radius: 14px; padding: 10px;
+  position: relative; overflow: hidden; color: #fff;
+  scroll-snap-align: start;
+}
+.ni-quad__small-title { font-size: 14px; font-weight: 700; }
+.ni-quad__small svg { width: 26px; height: 26px; position: absolute; right: 8px; bottom: 8px; opacity: 0.9; }
+/* 原图配色 */
+.ni-quad__tall--cream { background: linear-gradient(160deg, #fdf3d8, #f6d99a); color: #8a5a1f; }
+.ni-quad__tall--blue { background: linear-gradient(160deg, #dbeeff, #a8d4f5); color: #1d5c96; }
+.ni-quad__small--rank { background: linear-gradient(160deg, #57aef5, #2f7fd9); }
+.ni-quad__small--fav { background: linear-gradient(160deg, #ffa8c0, #f66e93); }
+.ni-quad__tall--green { background: linear-gradient(160deg, #d3f3df, #9eddb9); color: #1d6a3c; }
+.ni-quad__tall--orange { background: linear-gradient(160deg, #ffe6cc, #ffc08a); color: #8a4a10; }
+.ni-quad__small--live { background: linear-gradient(160deg, #b48ff5, #7d4ee0); }
+.ni-quad__small--ai { background: linear-gradient(160deg, #ff9d80, #f26b4f); }
+
+/* ========== 区块标题（那些陪您很久的歌） ========== */
+.ni-sechead {
+  display: flex; align-items: center; gap: 6px;
+  padding: 16px 12px 8px;
+  background: var(--ni-bg);
+}
+.ni-sechead__icon { width: 20px; height: 20px; color: var(--ni-primary); }
+.ni-sechead__icon svg { width: 20px; height: 20px; display: block; }
+.ni-sechead__title { font-size: 16px; font-weight: 700; }
+.ni-sechead__pill {
+  margin-left: 6px;
+  display: flex; align-items: center; gap: 3px;
+  font-size: 11px; color: #333;
+  border: 1px solid var(--ni-line); border-radius: 12px;
+  padding: 3px 9px; background: var(--ni-card);
+}
+.ni-sechead__pill svg { width: 10px; height: 10px; color: var(--ni-primary); }
+.ni-sechead__more { margin-left: auto; color: #999; font-size: 16px; letter-spacing: 1px; }
+
+/* ========== 歌曲行（首页列表） ========== */
+.ni-songlist { background: var(--ni-bg); }
+.ni-songrow {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  background: var(--ni-card);
+}
+.ni-songrow__cover { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; background: var(--ni-line); flex-shrink: 0; }
+.ni-songrow__info { flex: 1; min-width: 0; }
+.ni-songrow__title {
+  font-size: 14px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ni-songrow__tag { color: #6aa9e8; font-size: 12px; font-weight: 400; margin-left: 6px; }
+.ni-songrow__singer { margin-top: 5px; font-size: 12px; color: var(--ni-text-sub); }
+.ni-songrow__fav { width: 26px; height: 26px; flex-shrink: 0; color: #c4ccd6; }
+.ni-songrow__fav svg { width: 22px; height: 22px; }
+.ni-songrow__fav--active { color: var(--ni-danger); }
+.ni-songrow__fav--active svg { fill: currentColor; }
+
+/* ========== 运营位/广告占位卡（还原图1底部） ========== */
+.ni-promo { margin: 6px 0 0; padding: 0 12px 12px; background: var(--ni-card); }
+.ni-promo__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 2px 8px; font-size: 15px; font-weight: 600;
+}
+.ni-promo__close { color: #999; font-size: 14px; }
+.ni-promo__banner {
+  height: 40px; border-radius: 10px 10px 0 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 12px;
+  background: linear-gradient(90deg, #fdf0e2, #fbe3c8);
+  font-size: 12px; color: #7a4a12;
+}
+.ni-promo__banner strong { color: #e0301e; font-weight: 400; margin-left: 8px; }

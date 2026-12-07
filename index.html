@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!--
+  文件名: index.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+  说明: 首页（还原酷狗 App 首页 design-ref/ref-01-index.jpg）。
+        顶部导航/搜索条/VIP横幅/活动卡横滑（JS效果①轮播）/热门歌曲列表
+        （Supabase 真实数据 + 收藏切换 JS效果⑤）。顶栏页面自绘（data-ni-chrome="none"）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-index.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="酷狗音乐" data-ni-chrome="none" data-ni-nav="index">
+  <div class="ni-page">
+    <main class="ni-main" style="padding:0 0 68px;">
+
+      <!-- 顶部导航 -->
+      <nav class="ni-topnav">
+        <span class="ni-topnav__item">刷歌<i class="ni-topnav__free">免费</i></span>
+        <span class="ni-topnav__item ni-topnav__item--active">推荐</span>
+        <a class="ni-topnav__item" href="song-list.html">乐库</a>
+        <a class="ni-topnav__item" href="money.html">听书</a>
+        <a class="ni-topnav__item" href="vip.html">福利</a>
+        <span class="ni-topnav__more" id="niTopMenu"></span>
+      </nav>
+
+      <!-- 搜索条 -->
+      <div class="ni-searchrow">
+        <a class="ni-searchbar" href="search.html">
+          <span id="niSearchIcon"></span>
+          <span>等你下课 为你推荐</span>
+          <span class="ni-searchbar__scan" id="niScanIcon"></span>
+        </a>
+        <div class="ni-searchside">
+          <span class="ni-searchside__free">免</span>
+          <span class="ni-searchside__set" id="niSetIcon"></span>
+        </div>
+      </div>
+
+      <!-- VIP 横幅 -->
+      <a class="ni-vipbanner" href="vip.html">
+        <img class="ni-vipbanner__avatar" src="assets/images/ni-avatar-demo.svg" alt="头像">
+        <span class="ni-vipbanner__pill">¥1.88开通VIP ›</span>
+        <span class="ni-vipbanner__pill ni-vipbanner__pill--board">8888</span>
+        <span class="ni-vipbanner__doc" id="niDocIcon"></span>
+        <span class="ni-vipbanner__right">2026年报预约 ›</span>
+      </a>
+
+      <!-- 活动卡横滑区（JS效果①：自动轮播 + 手动横滑） -->
+      <div class="ni-quad" id="niQuad">
+        <a class="ni-quad__tall ni-quad__tall--cream" href="playlist-list.html">
+          <p class="ni-quad__title">猜你喜欢</p>
+          <p class="ni-quad__sub" id="niQuadSub1">老街 - 李荣浩</p>
+          <img class="ni-quad__cover" src="assets/images/ni-song-1.svg" alt="封面">
+          <span class="ni-quad__play" id="niQuadPlay1"></span>
+        </a>
+        <a class="ni-quad__tall ni-quad__tall--blue" href="playlist-list.html">
+          <p class="ni-quad__title">每日推荐</p>
+          <p class="ni-quad__sub" id="niQuadSub2">愿与愁 - 林俊杰</p>
+          <img class="ni-quad__cover" src="assets/images/ni-song-2.svg" alt="封面">
+          <span class="ni-quad__play" id="niQuadPlay2"></span>
+        </a>
+        <div class="ni-quad__col">
+          <a class="ni-quad__small ni-quad__small--rank" href="song-list.html">
+            <p class="ni-quad__small-title">排行榜</p>
+            <span id="niQuadIconRank"></span>
+          </a>
+          <a class="ni-quad__small ni-quad__small--fav" href="playlist-list.html">
+            <p class="ni-quad__small-title">百万收藏</p>
+            <span id="niQuadIconFav"></span>
+          </a>
+        </div>
+        <a class="ni-quad__tall ni-quad__tall--green" href="singer-list.html">
+          <p class="ni-quad__title">热门歌手</p>
+          <p class="ni-quad__sub" id="niQuadSub3">华语精选</p>
+          <img class="ni-quad__cover" src="assets/images/ni-singer-1.svg" alt="封面">
+          <span class="ni-quad__play" id="niQuadPlay3"></span>
+        </a>
+        <a class="ni-quad__tall ni-quad__tall--orange" href="song-list.html">
+          <p class="ni-quad__title">新歌首发</p>
+          <p class="ni-quad__sub" id="niQuadSub4">每周五更新</p>
+          <img class="ni-quad__cover" src="assets/images/ni-song-3.svg" alt="封面">
+          <span class="ni-quad__play" id="niQuadPlay4"></span>
+        </a>
+        <div class="ni-quad__col">
+          <a class="ni-quad__small ni-quad__small--live" href="live.html">
+            <p class="ni-quad__small-title">直播</p>
+            <span id="niQuadIconLive"></span>
+          </a>
+          <a class="ni-quad__small ni-quad__small--ai" href="ai.html">
+            <p class="ni-quad__small-title">AI助手</p>
+            <span id="niQuadIconAi"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 热门歌曲列表（Supabase 真实数据） -->
+      <div class="ni-sechead">
+        <span class="ni-sechead__icon" id="niSecIcon"></span>
+        <span class="ni-sechead__title">那些陪您很久的歌</span>
+        <span class="ni-sechead__pill"><span id="niSecPlayIcon"></span>免费听</span>
+        <span class="ni-sechead__more">⋯</span>
+      </div>
+      <div class="ni-songlist" id="niHotSongs"></div>
+
+      <!-- 运营位/广告占位 -->
+      <div class="ni-promo">
+        <div class="ni-promo__head">
+          <span>酷狗会员</span>
+          <span class="ni-promo__close">✕</span>
+        </div>
+        <a class="ni-promo__banner" href="vip.html">
+          <span>会员专属歌曲60秒试听中，开通畅享完整版</span>
+          <strong>¥1.88开通 ›</strong>
+        </a>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-index.js"></script>
+</body>
+</html>

@@ -16,14 +16,25 @@
     playlist: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2.4"/></svg>',
     singer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
-    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>'
+    up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15l6-6 6 6"/></svg>',
+    klogo: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4h3.2v6.2l4.8-6.2h3.9l-5.4 6.9 5.6 9.1h-3.9l-4-6.6-4.2 5.4V4z"/></svg>',
+    live: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>',
+    vip: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4-3h10l4 3-9 13z"/></svg>',
+    money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" fill="none"/><path d="M8.5 7.5L12 12.5M15.5 7.5L12 12.5M12 12.5V17M9 13.5h6M9 15.5h6"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.5 7.4 3.7 4.5 6.9 4.5c2 0 3.6 1.1 4.6 2.7a5.5 5.5 0 0 1 4.6-2.7c3.2 0 5.4 2.9 4.2 6.2C19.5 15.4 12 20 12 20z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l11 6.5-11 6.5z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>',
+    list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>'
   };
 
-  /* ================= 页脚导航配置 ================= */
+  /* ================= 页脚导航配置（5 项，还原酷狗底栏） ================= */
   var NI_NAV_ITEMS = [
-    { niKey: 'index', niLabel: '首页', niHref: 'index.html', niIcon: 'home' },
-    { niKey: 'playlist', niLabel: '歌单', niHref: 'playlist-list.html', niIcon: 'playlist' },
-    { niKey: 'singer', niLabel: '歌手', niHref: 'singer-list.html', niIcon: 'singer' },
+    { niKey: 'index', niLabel: '首页', niHref: 'index.html', niIcon: 'klogo' },
+    { niKey: 'live', niLabel: '直播', niHref: 'live.html', niIcon: 'live' },
+    { niKey: 'vip', niLabel: '会员', niHref: 'vip.html', niIcon: 'vip' },
+    { niKey: 'money', niLabel: '赚钱', niHref: 'money.html', niIcon: 'money', niBadge: '签到' },
     { niKey: 'profile', niLabel: '我的', niHref: 'profile.html', niIcon: 'user' }
   ];
 
@@ -202,9 +213,10 @@
     var niShowBack = niBody.getAttribute('data-ni-back') === 'true';
     var niShowSearch = niBody.getAttribute('data-ni-search') !== 'false';
     var niNav = niBody.getAttribute('data-ni-nav') || '';
+    var niNoHeader = niBody.getAttribute('data-ni-chrome') === 'none'; // 页面自绘顶栏
 
-    // 页头
-    var niHeader = document.createElement('header');
+    // 页头（data-ni-chrome="none" 时跳过，由页面自绘）
+    if (!niNoHeader) {    var niHeader = document.createElement('header');
     niHeader.className = 'ni-header';
     niHeader.innerHTML =
       '<button class="ni-header__back" style="visibility:' + (niShowBack ? 'visible' : 'hidden') + '" aria-label="返回">' + NI_ICONS.back + '</button>' +
@@ -219,6 +231,7 @@
         else location.href = 'index.html';
       });
     }
+    }
 
     // 页脚（data-ni-footer="false" 时不渲染）
     if (niBody.getAttribute('data-ni-footer') !== 'false') {
@@ -226,10 +239,89 @@
       niFooter.className = 'ni-footer';
       niFooter.innerHTML = NI_NAV_ITEMS.map(function (niItem) {
         return '<a class="ni-footer__item' + (niItem.niKey === niNav ? ' ni-footer__item--active' : '') +
-          '" href="' + niItem.niHref + '">' + NI_ICONS[niItem.niIcon] + '<span>' + niItem.niLabel + '</span></a>';
+          '" href="' + niItem.niHref + '">' + NI_ICONS[niItem.niIcon] +
+          (niItem.niBadge ? '<i class="ni-footer__badge">' + niItem.niBadge + '</i>' : '') +
+          '<span>' + niItem.niLabel + '</span></a>';
       }).join('');
       document.body.appendChild(niFooter);
     }
+  }
+
+  /* ================= 全局迷你播放条（还原酷狗底部播放条） ================= */
+  var NI_NOW_KEY = 'ni_now_playing';
+  var niAudio = null;          // 全局唯一 Audio 对象（真实播放本地 wav）
+  var niBarEls = null;         // 播放条 DOM 引用
+
+  /** 读取当前播放歌曲 {ni_id,ni_title,ni_singer,ni_cover,ni_audio} */
+  function niGetNow() {
+    try { return JSON.parse(localStorage.getItem(NI_NOW_KEY) || 'null'); }
+    catch (e) { return null; }
+  }
+
+  /** 设置当前播放歌曲并刷新播放条 UI */
+  function niSetNow(niSong) {
+    localStorage.setItem(NI_NOW_KEY, JSON.stringify(niSong || null));
+    niRefreshPlayerBar();
+  }
+
+  function niRefreshPlayerBar() {
+    if (!niBarEls) return;
+    var niSong = niGetNow();
+    niBarEls.cover.src = niSong ? niSong.ni_cover : 'assets/images/ni-song-1.svg';
+    niBarEls.title.textContent = niSong ? niSong.ni_title : '暂无播放';
+    niBarEls.singer.textContent = niSong ? niSong.ni_singer : '酷狗音乐';
+  }
+
+  function niTogglePlay() {
+    var niSong = niGetNow();
+    if (!niSong || !niSong.ni_audio) { niToast('请从歌曲列表选择播放', 'error'); return; }
+    if (!niAudio) niAudio = new Audio();
+    if (niAudio.dataset.niSrc !== niSong.ni_audio) {
+      niAudio.src = niSong.ni_audio;
+      niAudio.dataset.niSrc = niSong.ni_audio;
+    }
+    if (niAudio.paused) {
+      niAudio.play();
+      niBarEls.cover.classList.add('ni-playerbar__cover--playing');
+      niBarEls.play.innerHTML = NI_ICONS.pause;
+    } else {
+      niAudio.pause();
+      niBarEls.cover.classList.remove('ni-playerbar__cover--playing');
+      niBarEls.play.innerHTML = NI_ICONS.play;
+    }
+  }
+
+  function niPlayerBar() {
+    if (document.body.getAttribute('data-ni-footer') === 'false') return; // 登录/注册页无播放条
+    var niBar = document.createElement('div');
+    niBar.className = 'ni-playerbar';
+    niBar.innerHTML =
+      '<img class="ni-playerbar__cover" alt="封面">' +
+      '<div class="ni-playerbar__info">' +
+        '<p class="ni-playerbar__title"><i class="ni-playerbar__heart">' + NI_ICONS.heart + '</i><span class="ni-playerbar__name"></span></p>' +
+        '<p class="ni-playerbar__singer"></p>' +
+      '</div>' +
+      '<button class="ni-playerbar__btn" aria-label="播放/暂停">' + NI_ICONS.play + '</button>' +
+      '<button class="ni-playerbar__btn ni-playerbar__btn--list" aria-label="播放列表">' + NI_ICONS.list + '</button>';
+    document.body.appendChild(niBar);
+    niBarEls = {
+      cover: niBar.querySelector('.ni-playerbar__cover'),
+      title: niBar.querySelector('.ni-playerbar__name'),
+      singer: niBar.querySelector('.ni-playerbar__singer'),
+      play: niBar.querySelector('.ni-playerbar__btn')
+    };
+    niRefreshPlayerBar();
+    niBarEls.play.addEventListener('click', niTogglePlay);
+    niBar.querySelector('.ni-playerbar__btn--list').addEventListener('click', function () {
+      niToast('播放列表开发中');
+    });
+    niBar.querySelector('.ni-playerbar__info').addEventListener('click', function () {
+      var niSong = niGetNow();
+      if (niSong) location.href = 'song-detail.html?id=' + niSong.ni_id;
+    });
+    // 播放条占高度，抵消页脚与播放条重叠
+    var niMain = document.querySelector('.ni-main');
+    if (niMain) niMain.style.paddingBottom = '150px';
   }
 
   /* ================= 返回顶部（JS 效果：滚动监听显隐） ================= */
@@ -250,6 +342,7 @@
   /* ================= 页面初始化 ================= */
   document.addEventListener('DOMContentLoaded', function () {
     niRenderChrome();
+    niPlayerBar();
     niBackTop();
   });
 
@@ -268,4 +361,8 @@
   window.niFormatTime = niFormatTime;
   window.niEscapeHtml = niEscapeHtml;
   window.niToast = niToast;
+  window.niGetNow = niGetNow;
+  window.niSetNow = niSetNow;
+  window.niRefreshPlayerBar = niRefreshPlayerBar;
+  window.niTogglePlay = niTogglePlay;
 })();
