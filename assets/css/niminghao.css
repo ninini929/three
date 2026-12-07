@@ -549,3 +549,14 @@ input, select, textarea { font-family: inherit; outline: none; }
   font-size: 12px; color: #7a4a12;
 }
 .ni-promo__banner strong { color: #e0301e; font-weight: 400; margin-left: 8px; }
+
+/* ========== 列表页（T6：乐库/歌手/歌单） ========== */
+.ni-listhead { padding: 10px 12px 4px; background: var(--ni-bg); }
+.ni-listhead .ni-search-box { height: 36px; background: var(--ni-card); }
+.ni-listhead .ni-search-box svg { color: #999; }
+.ni-gridwrap { padding: 4px 12px 0; background: var(--ni-bg); }
+.ni-gridwrap .ni-card__sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ni-singercard__avatar {
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  background: var(--ni-line); border-radius: var(--ni-radius) var(--ni-radius) 0 0;
+}

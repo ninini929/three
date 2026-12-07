@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  文件名: playlist-list.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+  说明: 歌单列表页（T6）。分类 tab 切换（JS效果②）+ 防抖搜索（JS效果③）+ 分页，
+        2 列封面网格。数据走 Supabase ni_playlists（RLS 公开读）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-playlist-list.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>歌单 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="歌单" data-ni-back="true">
+  <div class="ni-page">
+    <main class="ni-main" style="padding-top:0;">
+
+      <div class="ni-listhead">
+        <div class="ni-search-box">
+          <span id="niSearchIcon"></span>
+          <input id="niSearchInput" type="search" placeholder="搜索歌单" autocomplete="off">
+        </div>
+        <div class="ni-tabs" id="niTabs"></div>
+      </div>
+
+      <div class="ni-gridwrap"><div class="ni-card-grid" id="niList"></div></div>
+      <div class="ni-pagination" id="niPager"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-playlist-list.js"></script>
+</body>
+</html>

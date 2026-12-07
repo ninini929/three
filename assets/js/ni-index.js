@@ -86,13 +86,12 @@
       });
       // 收藏切换（JS效果⑤）：未登录跳登录页
       niRow.querySelector('.ni-songrow__fav').addEventListener('click', function () {
-        if (!niIsLogin()) { niRequireLogin(); return; }
-        niToggleFav(this, niSong.ni_id);
+        niToggleFavSong(this, niSong.ni_id);
       });
       niBox.appendChild(niRow);
     });
     // 登录态：回显本人已有收藏（避免重复 insert 撞唯一约束）
-    niMarkFavs(niBox, niSongs);
+    niMarkSongFavs(niBox, niSongs);
     // 首次进入：默认选播放条歌曲（还原“手写的从前”常驻播放条效果）
     if (!niGetNow()) {
       var niFirst = niSongs[0];
@@ -103,51 +102,6 @@
         ni_cover: niFirst.ni_cover,
         ni_audio: niFirst.ni_audio
       });
-    }
-  }
-
-  /** 批量查询当前用户对列表歌曲的收藏，回显红心 */
-  function niMarkFavs(niBox, niSongs) {
-    var niUser = niGetUser();
-    if (!niUser || !niUser.id) return;
-    window.NI_SB.from('ni_favorites')
-      .select('ni_song_id')
-      .eq('ni_user_id', niUser.id)
-      .in('ni_song_id', niSongs.map(function (niS) { return niS.ni_id; }))
-      .then(function (niRes) {
-        if (niRes.error || !niRes.data) return;
-        var niSet = {};
-        niRes.data.forEach(function (niF) { niSet[niF.ni_song_id] = true; });
-        niBox.querySelectorAll('.ni-songrow').forEach(function (niRow, niIdx) {
-          if (niSet[niSongs[niIdx].ni_id]) {
-            niRow.querySelector('.ni-songrow__fav').classList.add('ni-songrow__fav--active');
-          }
-        });
-      });
-  }
-
-  /** 收藏/取消收藏（写 ni_favorites，RLS 仅本人） */
-  function niToggleFav(niBtn, niSongId) {
-    var niUser = niGetUser();
-    if (!niUser || !niUser.id) { niRequireLogin(); return; }
-    var niActive = niBtn.classList.contains('ni-songrow__fav--active');
-    var niQuery = window.NI_SB.from('ni_favorites');
-    if (niActive) {
-      niQuery.delete()
-        .eq('ni_user_id', niUser.id)
-        .eq('ni_song_id', niSongId)
-        .then(function (niRes) {
-          if (niRes.error) { niToast('取消收藏失败', 'error'); return; }
-          niBtn.classList.remove('ni-songrow__fav--active');
-          niToast('已取消收藏');
-        });
-    } else {
-      niQuery.insert({ ni_user_id: niUser.id, ni_song_id: niSongId })
-        .then(function (niRes) {
-          if (niRes.error) { niToast('收藏失败：' + niRes.error.message, 'error'); return; }
-          niBtn.classList.add('ni-songrow__fav--active');
-          niToast('已收藏');
-        });
     }
   }
 

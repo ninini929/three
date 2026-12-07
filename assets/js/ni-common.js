@@ -324,6 +324,52 @@
     if (niMain) niMain.style.paddingBottom = '150px';
   }
 
+  /* ================= 收藏工具（首页/乐库共用，RLS 仅本人） ================= */
+  /** 批量查询当前用户对列表歌曲的收藏，回显红心 */
+  function niMarkSongFavs(niBox, niSongs) {
+    var niUser = niGetUser();
+    if (!niUser || !niUser.id) return;
+    window.NI_SB.from('ni_favorites')
+      .select('ni_song_id')
+      .eq('ni_user_id', niUser.id)
+      .in('ni_song_id', niSongs.map(function (niS) { return niS.ni_id; }))
+      .then(function (niRes) {
+        if (niRes.error || !niRes.data) return;
+        var niSet = {};
+        niRes.data.forEach(function (niF) { niSet[niF.ni_song_id] = true; });
+        niBox.querySelectorAll('.ni-songrow').forEach(function (niRow, niIdx) {
+          if (niSet[niSongs[niIdx].ni_id]) {
+            niRow.querySelector('.ni-songrow__fav').classList.add('ni-songrow__fav--active');
+          }
+        });
+      });
+  }
+
+  /** 收藏/取消收藏切换（红心按钮） */
+  function niToggleFavSong(niBtn, niSongId) {
+    var niUser = niGetUser();
+    if (!niUser || !niUser.id) { niRequireLogin(); return; }
+    var niActive = niBtn.classList.contains('ni-songrow__fav--active');
+    var niQuery = window.NI_SB.from('ni_favorites');
+    if (niActive) {
+      niQuery.delete()
+        .eq('ni_user_id', niUser.id)
+        .eq('ni_song_id', niSongId)
+        .then(function (niRes) {
+          if (niRes.error) { niToast('取消收藏失败', 'error'); return; }
+          niBtn.classList.remove('ni-songrow__fav--active');
+          niToast('已取消收藏');
+        });
+    } else {
+      niQuery.insert({ ni_user_id: niUser.id, ni_song_id: niSongId })
+        .then(function (niRes) {
+          if (niRes.error) { niToast('收藏失败：' + niRes.error.message, 'error'); return; }
+          niBtn.classList.add('ni-songrow__fav--active');
+          niToast('已收藏');
+        });
+    }
+  }
+
   /* ================= 返回顶部（JS 效果：滚动监听显隐） ================= */
   function niBackTop() {
     var niBtn = document.createElement('button');
@@ -365,4 +411,6 @@
   window.niSetNow = niSetNow;
   window.niRefreshPlayerBar = niRefreshPlayerBar;
   window.niTogglePlay = niTogglePlay;
+  window.niMarkSongFavs = niMarkSongFavs;
+  window.niToggleFavSong = niToggleFavSong;
 })();
