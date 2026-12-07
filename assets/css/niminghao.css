@@ -1,0 +1,338 @@
+/*
+  文件名: assets/css/niminghao.css
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-05
+  说明: 全站唯一 CSS 文件。375px 基准固定布局（不做响应式）。
+        所有类名/变量以 ni 前缀。动画覆盖: 过渡/关键帧/加载动画（≥3 处）。
+*/
+
+/* ========== 变量与重置 ========== */
+:root {
+  --ni-primary: #3b8fe3;        /* 主色（酷狗蓝） */
+  --ni-primary-dark: #2f6fb8;
+  --ni-danger: #e05a4f;
+  --ni-bg: #f4f7fb;
+  --ni-card: #ffffff;
+  --ni-text: #222222;
+  --ni-text-sub: #888888;
+  --ni-line: #e8ecf1;
+  --ni-radius: 12px;
+  --ni-shadow: 0 2px 8px rgba(47, 111, 184, 0.10);
+  --ni-header-h: 48px;
+  --ni-footer-h: 52px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { background: #dfe6ee; }
+
+body {
+  width: 375px;                 /* 375px 基准，固定不做响应式 */
+  margin: 0 auto;
+  font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  font-size: 14px;
+  color: var(--ni-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ni-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--ni-bg);
+}
+
+.ni-main { flex: 1; padding: 12px 12px 68px; }
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
+button { font-family: inherit; border: none; background: none; cursor: pointer; }
+input, select, textarea { font-family: inherit; outline: none; }
+
+/* ========== 页头 ========== */
+.ni-header {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--ni-header-h);
+  display: flex; align-items: center;
+  padding: 0 12px;
+  background: var(--ni-card);
+  border-bottom: 1px solid var(--ni-line);
+}
+.ni-header__back {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.ni-header__back:active { background: var(--ni-line); }
+.ni-header__back svg { width: 20px; height: 20px; }
+.ni-header__title {
+  flex: 1; text-align: center;
+  font-size: 16px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ni-header__search {
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+}
+.ni-header__search svg { width: 20px; height: 20px; }
+
+/* ========== 页脚导航 ========== */
+.ni-footer {
+  position: fixed; bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 375px; height: var(--ni-footer-h);
+  display: flex;
+  background: var(--ni-card);
+  border-top: 1px solid var(--ni-line);
+  z-index: 100;
+}
+.ni-footer__item {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 2px;
+  font-size: 11px; color: var(--ni-text-sub);
+  transition: color 0.2s;
+}
+.ni-footer__item svg { width: 22px; height: 22px; }
+.ni-footer__item--active { color: var(--ni-primary); }
+
+/* ========== 按钮 ========== */
+.ni-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 18px;
+  border-radius: 20px; font-size: 15px;
+  transition: transform 0.15s, opacity 0.2s;
+}
+.ni-btn:active { transform: scale(0.96); }
+.ni-btn--primary { background: var(--ni-primary); color: #fff; }
+.ni-btn--primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.ni-btn--ghost { border: 1px solid var(--ni-primary); color: var(--ni-primary); background: transparent; }
+.ni-btn--danger { background: var(--ni-danger); color: #fff; }
+.ni-btn--block { width: 100%; }
+
+/* ========== 表单 ========== */
+.ni-form { padding: 8px 4px; }
+.ni-field { margin-bottom: 16px; }
+.ni-label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--ni-text-sub); }
+.ni-input {
+  width: 100%; height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--ni-line); border-radius: 8px;
+  background: var(--ni-card); font-size: 15px;
+  transition: border-color 0.2s;
+}
+.ni-input:focus { border-color: var(--ni-primary); }
+.ni-field__error { margin-top: 5px; font-size: 12px; color: var(--ni-danger); min-height: 15px; }
+
+/* ========== 卡片网格（首页/歌单/歌手） ========== */
+.ni-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.ni-card {
+  background: var(--ni-card); border-radius: var(--ni-radius);
+  overflow: hidden; box-shadow: var(--ni-shadow);
+  transition: transform 0.25s;
+}
+.ni-card:hover, .ni-card:active { transform: scale(0.97); }
+.ni-card__cover { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--ni-line); }
+.ni-card__body { padding: 8px 10px 10px; }
+.ni-card__title { font-size: 13px; font-weight: 600; }
+.ni-card__sub { margin-top: 3px; font-size: 11px; color: var(--ni-text-sub); }
+
+/* ========== 列表项 ========== */
+.ni-list-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px;
+  background: var(--ni-card); border-radius: 10px;
+  margin-bottom: 10px;
+  transition: transform 0.2s;
+}
+.ni-list-item:hover { transform: translateX(2px); }
+.ni-list-item__cover {
+  width: 52px; height: 52px; border-radius: 8px;
+  object-fit: cover; background: var(--ni-line); flex-shrink: 0;
+}
+.ni-list-item__info { flex: 1; min-width: 0; }
+.ni-list-item__title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ni-list-item__sub { margin-top: 4px; font-size: 12px; color: var(--ni-text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ni-list-item__action { flex-shrink: 0; }
+
+/* ========== 选项卡 ========== */
+.ni-tabs {
+  display: flex; gap: 8px;
+  overflow-x: auto; padding: 4px 0 10px;
+  scrollbar-width: none;
+}
+.ni-tabs::-webkit-scrollbar { display: none; }
+.ni-tab {
+  flex-shrink: 0;
+  padding: 6px 16px; border-radius: 16px;
+  font-size: 13px; color: var(--ni-text-sub);
+  background: var(--ni-card);
+  transition: all 0.2s;
+}
+.ni-tab--active { background: var(--ni-primary); color: #fff; }
+
+/* ========== 分页 ========== */
+.ni-pagination { display: flex; justify-content: center; align-items: center; gap: 10px; padding: 14px 0; }
+.ni-pagination__btn {
+  min-width: 32px; height: 32px; padding: 0 8px;
+  border-radius: 8px; background: var(--ni-card);
+  border: 1px solid var(--ni-line); font-size: 13px;
+  transition: all 0.2s;
+}
+.ni-pagination__btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ni-pagination__btn--active { background: var(--ni-primary); color: #fff; border-color: var(--ni-primary); }
+.ni-pagination__info { font-size: 12px; color: var(--ni-text-sub); }
+
+/* ========== 搜索框 ========== */
+.ni-search-box {
+  display: flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 14px;
+  background: var(--ni-card); border-radius: 20px;
+  border: 1px solid var(--ni-line);
+}
+.ni-search-box svg { width: 18px; height: 18px; flex-shrink: 0; }
+.ni-search-box input { flex: 1; border: none; background: transparent; font-size: 14px; }
+
+/* ========== 播放条 ========== */
+.ni-player {
+  position: fixed; bottom: var(--ni-footer-h); left: 50%;
+  transform: translateX(-50%);
+  width: 375px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  background: var(--ni-card);
+  border-top: 1px solid var(--ni-line);
+  z-index: 99;
+}
+.ni-player__cover { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.ni-player__cover--playing { animation: ni-cover-rotate 6s linear infinite; }
+.ni-player__info { flex: 1; min-width: 0; }
+.ni-player__title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ni-player__progress { margin-top: 4px; height: 3px; background: var(--ni-line); border-radius: 2px; overflow: hidden; }
+.ni-player__progress-inner { height: 100%; width: 0; background: var(--ni-primary); transition: width 0.3s linear; }
+.ni-player__ctrl { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+.ni-player__ctrl svg { width: 24px; height: 24px; }
+
+/* ========== 弹窗（后台管理） ========== */
+.ni-modal-mask {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+}
+.ni-modal {
+  width: 320px; max-height: 80vh; overflow-y: auto;
+  background: var(--ni-card); border-radius: var(--ni-radius);
+  padding: 18px;
+  animation: ni-slide-up 0.25s ease-out;
+}
+.ni-modal__title { font-size: 16px; font-weight: 600; margin-bottom: 14px; }
+.ni-modal__ops { display: flex; gap: 10px; margin-top: 16px; }
+.ni-modal__ops .ni-btn { flex: 1; }
+
+/* ========== 轻提示 ========== */
+.ni-toast {
+  position: fixed; left: 50%; bottom: 90px;
+  transform: translateX(-50%);
+  max-width: 300px;
+  padding: 10px 18px;
+  background: rgba(34, 34, 34, 0.88); color: #fff;
+  border-radius: 8px; font-size: 13px;
+  z-index: 300;
+  animation: ni-fade-in 0.2s ease-out;
+}
+.ni-toast--error { background: rgba(224, 90, 79, 0.92); }
+
+/* ========== 返回顶部 ========== */
+.ni-backtop {
+  position: fixed; right: 16px; bottom: 110px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--ni-card); box-shadow: var(--ni-shadow);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 98;
+}
+.ni-backtop--show { opacity: 1; pointer-events: auto; }
+.ni-backtop svg { width: 20px; height: 20px; }
+
+/* ========== 加载与骨架 ========== */
+.ni-loading {
+  display: flex; align-items: center; justify-content: center;
+  padding: 30px 0;
+}
+.ni-loading__spinner {
+  width: 28px; height: 28px;
+  border: 3px solid var(--ni-line);
+  border-top-color: var(--ni-primary);
+  border-radius: 50%;
+  animation: ni-spin 0.8s linear infinite;
+}
+.ni-skeleton {
+  background: linear-gradient(90deg, #eef1f5 25%, #e3e8ee 50%, #eef1f5 75%);
+  background-size: 200% 100%;
+  animation: ni-shimmer 1.2s infinite;
+  border-radius: 8px;
+}
+.ni-empty { text-align: center; padding: 40px 0; color: var(--ni-text-sub); font-size: 13px; }
+
+/* ========== 动画（≥3 处：过渡/关键帧/加载/旋转） ========== */
+@keyframes ni-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ni-slide-up { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes ni-spin { to { transform: rotate(360deg); } }
+@keyframes ni-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes ni-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes ni-cover-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.ni-anim-fade { animation: ni-fade-in 0.4s ease-out; }
+.ni-anim-slide { animation: ni-slide-up 0.35s ease-out; }
+.ni-anim-pulse { animation: ni-pulse 1.6s ease-in-out infinite; }
+
+/* ========== 工具类 ========== */
+.ni-line-1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ni-line-2 {
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.ni-text-sub { color: var(--ni-text-sub); font-size: 12px; }
+.ni-mt-8 { margin-top: 8px; }
+.ni-mt-16 { margin-top: 16px; }
+.ni-mb-16 { margin-bottom: 16px; }
+.ni-section-title {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 16px 0 10px;
+  font-size: 16px; font-weight: 600;
+}
+.ni-section-title__more { font-size: 12px; color: var(--ni-text-sub); font-weight: 400; }
+.ni-hidden { display: none !important; }
+
+/* ========== 登录/注册页（T4） ========== */
+.ni-auth-logo { padding: 40px 0 22px; text-align: center; }
+.ni-auth-logo__icon {
+  width: 64px; height: 64px; margin: 0 auto 12px;
+  border-radius: 16px;
+  background: var(--ni-primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--ni-shadow);
+  animation: ni-pulse 1.6s ease-in-out infinite;
+}
+.ni-auth-logo__icon svg { width: 34px; height: 34px; }
+.ni-auth-logo__name { font-size: 18px; font-weight: 600; }
+.ni-auth-logo__sub { margin-top: 4px; font-size: 12px; color: var(--ni-text-sub); }
+.ni-auth-switch { margin-top: 18px; text-align: center; font-size: 13px; color: var(--ni-text-sub); }
+.ni-auth-switch a { color: var(--ni-primary); margin-left: 4px; font-weight: 600; }
+.ni-auth-tip {
+  margin-top: 14px; padding: 10px 12px;
+  background: #eaf3fd; border-radius: 8px;
+  font-size: 12px; color: var(--ni-primary-dark); line-height: 1.6;
+  display: none;
+}
+.ni-auth-tip--show { display: block; }
+.ni-auth-form { margin-top: 8px; background: var(--ni-card); border-radius: var(--ni-radius); padding: 16px 12px 20px; box-shadow: var(--ni-shadow); }

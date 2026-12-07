@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  文件名: login.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+  说明: 登录页。接入 Supabase Auth（邮箱+密码），登录态 token 存 localStorage。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-login.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>登录 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="登录" data-ni-search="false" data-ni-footer="false">
+  <div class="ni-page">
+    <main class="ni-main">
+      <div class="ni-auth-logo">
+        <div class="ni-auth-logo__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <p class="ni-auth-logo__name">酷狗音乐</p>
+        <p class="ni-auth-logo__sub">就是歌多 · 登录后同步你的收藏</p>
+      </div>
+
+      <form class="ni-auth-form" id="niLoginForm" novalidate>
+        <div class="ni-field">
+          <label class="ni-label" for="niEmail">邮箱</label>
+          <input class="ni-input" id="niEmail" name="niEmail" type="email"
+                 placeholder="请输入邮箱" autocomplete="email">
+          <p class="ni-field__error" id="niEmailError"></p>
+        </div>
+
+        <div class="ni-field">
+          <label class="ni-label" for="niPassword">密码</label>
+          <input class="ni-input" id="niPassword" name="niPassword" type="password"
+                 placeholder="请输入密码（至少 6 位）" autocomplete="current-password">
+          <p class="ni-field__error" id="niPasswordError"></p>
+        </div>
+
+        <button class="ni-btn ni-btn--primary ni-btn--block" id="niSubmitBtn" type="submit">登 录</button>
+
+        <p class="ni-auth-tip" id="niAuthTip"></p>
+        <p class="ni-auth-switch">还没有账号？<a href="register.html">立即注册</a></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-login.js"></script>
+</body>
+</html>

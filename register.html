@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  文件名: register.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+  说明: 注册页。接入 Supabase Auth（邮箱+密码注册），昵称写入 user_metadata，
+        登录后由 niSyncProfile 同步到 ni_profiles 表。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-register.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>注册 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="注册" data-ni-search="false" data-ni-footer="false">
+  <div class="ni-page">
+    <main class="ni-main">
+      <div class="ni-auth-logo">
+        <div class="ni-auth-logo__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <p class="ni-auth-logo__name">创建账号</p>
+        <p class="ni-auth-logo__sub">注册后即可收藏歌曲与生成听歌报告</p>
+      </div>
+
+      <form class="ni-auth-form" id="niRegisterForm" novalidate>
+        <div class="ni-field">
+          <label class="ni-label" for="niNickname">昵称</label>
+          <input class="ni-input" id="niNickname" name="niNickname" type="text"
+                 placeholder="2-16 个字符" maxlength="16" autocomplete="nickname">
+          <p class="ni-field__error" id="niNicknameError"></p>
+        </div>
+
+        <div class="ni-field">
+          <label class="ni-label" for="niEmail">邮箱</label>
+          <input class="ni-input" id="niEmail" name="niEmail" type="email"
+                 placeholder="请输入邮箱" autocomplete="email">
+          <p class="ni-field__error" id="niEmailError"></p>
+        </div>
+
+        <div class="ni-field">
+          <label class="ni-label" for="niPassword">密码</label>
+          <input class="ni-input" id="niPassword" name="niPassword" type="password"
+                 placeholder="至少 6 位" autocomplete="new-password">
+          <p class="ni-field__error" id="niPasswordError"></p>
+        </div>
+
+        <div class="ni-field">
+          <label class="ni-label" for="niConfirm">确认密码</label>
+          <input class="ni-input" id="niConfirm" name="niConfirm" type="password"
+                 placeholder="请再次输入密码" autocomplete="new-password">
+          <p class="ni-field__error" id="niConfirmError"></p>
+        </div>
+
+        <button class="ni-btn ni-btn--primary ni-btn--block" id="niSubmitBtn" type="submit">注 册</button>
+
+        <p class="ni-auth-tip" id="niAuthTip"></p>
+        <p class="ni-auth-switch">已有账号？<a href="login.html">去登录</a></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-register.js"></script>
+</body>
+</html>
