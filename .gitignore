@@ -1,0 +1,17 @@
+# 依赖与生成物
+node_modules/
+npm-debug.log*
+
+# 环境变量与密钥（严禁提交）
+.env
+server/.env
+*.key
+server/data/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.db
+*.sqlite
+.trae-html-share-packages/
+.screenshots/
