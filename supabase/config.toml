@@ -1,0 +1,4 @@
+# 文件名: supabase/config.toml
+# 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+# 说明: Supabase CLI 项目配置（functions deploy 需要 project_id）
+project_id = "three"
