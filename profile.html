@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+  文件名: profile.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+  说明: 个人中心页（T8，还原酷狗「我的」页 design-ref/ref-05-profile.jpg）。
+        真实数据：昵称(ni_user)、累计听歌时长(ni_play_logs join ni_songs 聚合)、
+        我喜欢数(ni_favorites count)、最近播放(日志倒序去重)、我的收藏(可取消)。
+        未登录 niRequireLogin 跳登录页；退出登录清 Supabase session。
+        顶栏自绘（data-ni-chrome="none"）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-profile.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>我的 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="我的" data-ni-chrome="none" data-ni-nav="profile">
+  <div class="ni-page">
+    <main class="ni-main" style="padding-top:0;">
+
+      <!-- 顶栏（自绘） -->
+      <nav class="ni-mytop">
+        <span class="ni-mytop__tab ni-mytop__tab--active">音乐</span>
+        <span class="ni-mytop__tab">关注</span>
+        <div class="ni-mytop__icons" id="niMyIcons"></div>
+      </nav>
+
+      <div id="niMyBody" class="ni-anim-fade"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-profile.js"></script>
+</body>
+</html>

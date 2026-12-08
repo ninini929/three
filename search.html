@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  文件名: search.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+  说明: 搜索页（T8）。关键词防抖搜索（JS效果③）：歌曲/歌手/歌单三区结果；
+        AI 搜歌入口（ai.html T9 上线后接入，先提示）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-search.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>搜索 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="搜索" data-ni-back="true">
+  <div class="ni-page">
+    <main class="ni-main" style="padding-top:0;">
+
+      <div class="ni-searchpage">
+        <div class="ni-search-box">
+          <span id="niSearchIcon"></span>
+          <input id="niSearchInput" type="search" placeholder="搜索歌曲 / 歌手 / 歌单" autocomplete="off" autofocus>
+        </div>
+      </div>
+
+      <!-- AI 搜歌入口 -->
+      <div class="ni-ai-banner" id="niAiBanner">
+        <span class="ni-ai-banner__icon" id="niAiIcon"></span>
+        <div>
+          <p class="ni-ai-banner__title">AI 搜歌</p>
+          <p class="ni-ai-banner__sub">说出你的心情，AI 帮你找歌 · 听歌报告 / 推荐音乐</p>
+        </div>
+      </div>
+
+      <!-- 热门搜索（默认态） -->
+      <div class="ni-hots" id="niHots">
+        <p class="ni-hots__title">热门搜索</p>
+        <div class="ni-hots__chips" id="niHotChips"></div>
+      </div>
+
+      <!-- 搜索结果 -->
+      <div id="niResults"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-search.js"></script>
+</body>
+</html>

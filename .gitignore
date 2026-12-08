@@ -18,3 +18,5 @@ Thumbs.db
 
 # 酷狗原图参考（版权素材，仅本地还原用，不入仓库）
 design-ref/
+
+supabase/.temp/
