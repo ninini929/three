@@ -783,3 +783,76 @@ input, select, textarea { font-family: inherit; outline: none; }
 }
 .ni-ai-send svg { width: 20px; height: 20px; }
 .ni-ai-send:disabled { opacity: 0.5; }
+
+/* ========== 管理后台（T11） ========== */
+.ni-admguard {
+  margin: 40px auto 0; width: 300px;
+  text-align: center; color: var(--ni-text-sub); font-size: 14px;
+}
+.ni-admtop {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px; background: var(--ni-card);
+}
+.ni-admtop__title { font-size: 16px; font-weight: 700; flex: 1; }
+.ni-admtop__logout { font-size: 12px; color: var(--ni-danger); }
+.ni-admstats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  padding: 12px;
+}
+.ni-admstat {
+  background: var(--ni-card); border-radius: 10px;
+  padding: 10px 6px; text-align: center; box-shadow: var(--ni-shadow);
+}
+.ni-admstat strong { display: block; font-size: 18px; color: var(--ni-primary); }
+.ni-admstat span { display: block; margin-top: 3px; font-size: 11px; color: var(--ni-text-sub); }
+.ni-chart {
+  margin: 0 12px 12px; height: 190px;
+  background: var(--ni-card); border-radius: 10px; box-shadow: var(--ni-shadow);
+}
+.ni-admtabs { display: flex; gap: 8px; padding: 0 12px 10px; }
+.ni-admtabs button {
+  flex: 1; height: 34px; border-radius: 17px;
+  font-size: 13px; background: var(--ni-card); color: var(--ni-text);
+  border: 1px solid var(--ni-line);
+}
+.ni-admtabs button.ni-admtabs__on {
+  background: var(--ni-primary); color: #fff; border-color: var(--ni-primary);
+}
+.ni-admbar { display: flex; gap: 8px; padding: 0 12px 10px; }
+.ni-admbar .ni-search-box { flex: 1; }
+.ni-admbar__add {
+  height: 40px; padding: 0 16px; border-radius: 20px;
+  background: var(--ni-primary); color: #fff; font-size: 13px; flex-shrink: 0;
+}
+.ni-admlist { padding: 0 12px; }
+.ni-admrow {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--ni-card); border-radius: 10px;
+  padding: 10px; margin-bottom: 8px; box-shadow: var(--ni-shadow);
+}
+.ni-admrow__img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: var(--ni-line); flex-shrink: 0; }
+.ni-admrow__main { flex: 1; min-width: 0; }
+.ni-admrow__name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ni-admrow__sub { margin-top: 3px; font-size: 11px; color: var(--ni-text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ni-admrow__id { flex-shrink: 0; font-size: 10px; color: #b0b8c4; }
+.ni-admrow__act { display: flex; gap: 6px; flex-shrink: 0; }
+.ni-admrow__btn {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ni-line);
+}
+.ni-admrow__btn svg { width: 16px; height: 16px; }
+.ni-admrow__btn--del { color: var(--ni-danger); }
+.ni-admform { width: 320px; }
+.ni-admform__title { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+.ni-admform label { display: block; margin: 8px 0 4px; font-size: 12px; color: var(--ni-text-sub); }
+.ni-admform input, .ni-admform select, .ni-admform textarea {
+  width: 100%; height: 36px; border-radius: 8px;
+  border: 1px solid var(--ni-line); padding: 0 10px;
+  font-size: 13px; background: var(--ni-bg); color: var(--ni-text);
+}
+.ni-admform textarea { height: 60px; padding-top: 8px; }
+.ni-admform__btns { display: flex; gap: 8px; margin-top: 14px; }
+.ni-admform__btns button { flex: 1; height: 38px; border-radius: 19px; font-size: 14px; }
+.ni-admform__btns .ni-admform__save { background: var(--ni-primary); color: #fff; }
+.ni-admform__btns .ni-admform__cancel { background: var(--ni-bg); color: var(--ni-text-sub); }

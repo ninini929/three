@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  文件名: admin.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 管理后台页（T11）。登录守卫 + 管理员判定（ni_profiles.ni_role）；
+        stats 卡片（真实统计）+ 本地 ECharts（分类分布饼图/近7日播放折线）；
+        歌曲/歌手/歌单三实体管理：分页列表 + 搜索 + 弹窗表单新增/编辑 + 删除确认。
+        数据全部经 ni-admin Edge Function（统一响应 {code,message,data}）。
+        脚本加载顺序: supabase.js -> echarts.min.js -> ni-config.js -> ni-common.js -> ni-admin.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>后台管理 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="后台管理" data-ni-chrome="none" data-ni-nav="none">
+  <div class="ni-page">
+    <main class="ni-main" style="padding-top:0;">
+
+      <!-- 顶栏（自绘） -->
+      <nav class="ni-admtop">
+        <a href="index.html" class="ni-admtop__back" style="font-size:20px;line-height:1;">‹</a>
+        <span class="ni-admtop__title">后台管理</span>
+        <a href="javascript:void(0)" class="ni-admtop__logout" id="niLogoutBtn">退出登录</a>
+      </nav>
+
+      <!-- 守卫提示（非管理员/未登录） -->
+      <div class="ni-admguard ni-hidden" id="niGuard">校验中…</div>
+
+      <div id="niAdminBody" class="ni-anim-fade ni-hidden">
+        <!-- 统计卡片 -->
+        <div class="ni-admstats" id="niStats"></div>
+        <!-- ECharts：分类分布 / 近7日播放 -->
+        <div class="ni-chart" id="niChartCat"></div>
+        <div class="ni-chart" id="niChartDaily"></div>
+
+        <!-- 实体 tabs -->
+        <div class="ni-admtabs" id="niTabs">
+          <button class="ni-admtabs__on" data-ni-entity="songs">歌曲</button>
+          <button data-ni-entity="singers">歌手</button>
+          <button data-ni-entity="playlists">歌单</button>
+        </div>
+
+        <!-- 搜索 + 新增 -->
+        <div class="ni-admbar">
+          <div class="ni-search-box">
+            <input id="niKwInput" type="search" placeholder="搜索…" autocomplete="off">
+          </div>
+          <button class="ni-admbar__add" id="niAddBtn">+ 新增</button>
+        </div>
+
+        <!-- 列表 -->
+        <div class="ni-admlist" id="niList"></div>
+
+        <!-- 分页 -->
+        <div class="ni-pagination" id="niPager"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- 弹窗表单 -->
+  <div class="ni-modal-mask ni-hidden" id="niModalMask">
+    <div class="ni-modal ni-admform">
+      <p class="ni-admform__title" id="niFormTitle">新增</p>
+      <div id="niFormBody"></div>
+      <div class="ni-admform__btns">
+        <button class="ni-admform__cancel" id="niFormCancel">取消</button>
+        <button class="ni-admform__save" id="niFormSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/lib/echarts.min.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-admin.js"></script>
+</body>
+</html>
