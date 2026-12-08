@@ -856,3 +856,4 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-admform__btns button { flex: 1; height: 38px; border-radius: 19px; font-size: 14px; }
 .ni-admform__btns .ni-admform__save { background: var(--ni-primary); color: #fff; }
 .ni-admform__btns .ni-admform__cancel { background: var(--ni-bg); color: var(--ni-text-sub); }
+.ni-admnote { margin: -6px 12px 12px; font-size: 11px; color: var(--ni-text-sub); }

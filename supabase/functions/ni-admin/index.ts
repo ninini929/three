@@ -130,7 +130,13 @@ async function niHandleDelete(niAdmin: any, niTable: string, niP: any) {
   const niId = Number(niP.ni_id);
   if (!niId) return { code: 400, message: '缺少 ni_id', data: null };
   const niRes = await niAdmin.from(niTable).delete().eq('ni_id', niId).select().single();
-  if (niRes.error) return { code: 400, message: '删除失败：' + niRes.error.message, data: null };
+  if (niRes.error) {
+    // 评审修复#3：外键引用冲突（23503）给出明确中文提示（评审问题#3）
+    if (niRes.error.code === '23503') {
+      return { code: 400, message: '删除失败：该记录仍被歌曲/歌单/收藏等其他数据引用，请先解除关联后再删除', data: null };
+    }
+    return { code: 400, message: '删除失败：' + niRes.error.message, data: null };
+  }
   return { code: 0, message: '删除成功', data: { row: niRes.data } };
 }
 
@@ -167,12 +173,18 @@ async function niHandleStats(niAdmin: any) {
     .order('ni_played_at', { ascending: false })
     .limit(2000);
   const niDayMap: Record<string, number> = {};
+  // 评审修复#1：timestamptz 序列化为 UTC，需 +8h 换算为北京时间分桶（评审问题#1）
+  const NI_TZ_OFFSET = 8 * 3600000;
+  const niLocalDay = (niTs: string) => {
+    if (!niTs) return '';
+    return new Date(new Date(niTs).getTime() + NI_TZ_OFFSET).toISOString().slice(0, 10);
+  };
   for (let niI = 6; niI >= 0; niI--) {
-    const niD = new Date(Date.now() - niI * 86400000).toISOString().slice(0, 10);
+    const niD = new Date(Date.now() - niI * 86400000 + NI_TZ_OFFSET).toISOString().slice(0, 10);
     niDayMap[niD] = 0;
   }
   (niLogRes.data || []).forEach((niR: any) => {
-    const niD = (niR.ni_played_at || '').slice(0, 10);
+    const niD = niLocalDay(niR.ni_played_at || '');
     if (niD in niDayMap) niDayMap[niD]++;
   });
 
@@ -183,6 +195,8 @@ async function niHandleStats(niAdmin: any) {
       ni_totals: niTotals,
       ni_category_dist: Object.entries(niCatMap).map(([niK, niV]) => ({ ni_category: niK, ni_count: niV })),
       ni_daily_plays: Object.entries(niDayMap).map(([niK, niV]) => ({ ni_date: niK, ni_count: niV })),
+      // 评审修复#4：趋势基于最近2000条日志聚合，超量时前端提示截断（评审问题#4）
+      ni_trend_truncated: (niLogRes.data || []).length >= 2000,
     },
   };
 }

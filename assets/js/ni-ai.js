@@ -117,9 +117,11 @@
       }
       if (niAction === 'report') {
         var niStats = niR.niJ.data.stats || {};
+        // 评审修复#4：截断时提示统计基于最近500条日志（评审问题#4）
+        var niTrunc = niR.niJ.data.ni_truncated ? '\n（日志较多，统计基于最近 500 条）' : '';
         niAddBubble('ai', '📊 你的听歌报告\n播放 ' + niStats.ni_play_count + ' 次 · 累计 ' +
           niStats.ni_total_hours + ' 小时 ' + niStats.ni_total_minutes % 60 + ' 分钟\n最爱歌手：' +
-          niStats.ni_top_singer, null);
+          niStats.ni_top_singer + niTrunc, null);
         niAddBubble('ai', niR.niJ.data.reply, null);
       } else {
         niAddBubble('ai', niR.niJ.data.reply, niR.niJ.data.songs);

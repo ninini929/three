@@ -177,6 +177,8 @@ async function niHandleReport(niAdmin: any, niUserId: string) {
     data: {
       reply: niAiRes.text || `本期你共播放 ${niStats.ni_play_count} 次、累计聆听 ${niStats.ni_total_hours} 小时 ${niStats.ni_total_minutes % 60} 分钟。最常陪伴你的歌手是 ${niStats.ni_top_singer}，愿你继续在音乐里被治愈。`,
       stats: niStats,
+      // 评审修复#4：日志超过500条时统计基于最近500条，前端据此提示（评审问题#4）
+      ni_truncated: niLogs.length >= 500,
       kimi_error: niAiRes.text ? null : (niAiRes.error || null),
     },
   };

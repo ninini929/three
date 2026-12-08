@@ -74,6 +74,11 @@
         .order('ni_play_count', { ascending: false })
         .limit(10)
         .then(function (niSongsRes) {
+          // 评审修复#2：查询失败时明确提示，不伪装成无结果（评审问题#2）
+          if (niSongsRes.error) {
+            niResultsEl.innerHTML = '<div class="ni-empty">搜索失败，请稍后重试</div>';
+            return;
+          }
           var niSongs = niSongsRes.data || [];
           if (!niSongs.length && !niSingers.length && !niPlaylists.length) {
             niResultsEl.innerHTML = '<div class="ni-empty">没有找到与「' + niEscapeHtml(niKw) + '」相关的内容</div>';
@@ -84,6 +89,8 @@
           if (niSingers.length) niRenderSingers(niSingers);
           if (niPlaylists.length) niRenderPlaylists(niPlaylists);
         });
+    }).catch(function () {
+      niResultsEl.innerHTML = '<div class="ni-empty">网络异常，请稍后重试</div>';
     });
   }
 

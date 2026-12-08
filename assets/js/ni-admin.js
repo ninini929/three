@@ -118,6 +118,14 @@
         itemStyle: { color: '#3b8fe3' }, areaStyle: { opacity: 0.12 }
       }]
     });
+
+    // 评审修复#4：趋势基于最近2000条日志，超量时在图表下提示（评审问题#4）
+    if (niStats.ni_trend_truncated) {
+      var niNote = document.createElement('p');
+      niNote.className = 'ni-admnote';
+      niNote.textContent = '※ 日志较多，趋势统计基于最近 2000 条日志';
+      document.getElementById('niChartDaily').parentNode.insertBefore(niNote, document.getElementById('niChartDaily').nextSibling);
+    }
   }
 
   /* ---------- tabs 切换 ---------- */
