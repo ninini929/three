@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!--
+  文件名: purchased.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 已购页（T16，「我的」页图标入口）。空状态引导（演示环境无真实订单）。
+        标准页头（data-ni-back）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-purchased.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>已购 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="已购" data-ni-back="true" data-ni-search="false" data-ni-nav="profile">
+  <div class="ni-page">
+    <main class="ni-main">
+      <div class="ni-cloudtabs">
+        <span class="ni-cloudtabs__item ni-cloudtabs__item--on">已购单曲</span>
+        <span class="ni-cloudtabs__item">已购专辑</span>
+        <span class="ni-cloudtabs__item">已购会员</span>
+      </div>
+      <div class="ni-cloudempty">
+        <span class="ni-cloudempty__icon" id="niBoughtIcon"></span>
+        <p class="ni-cloudempty__title">暂无已购内容</p>
+        <p class="ni-cloudempty__sub">购买的单曲/专辑/会员会在这里永久保存</p>
+        <a class="ni-btn ni-btn--primary" href="vip.html">去开通会员</a>
+        <a class="ni-btn ni-btn--ghost" href="song-list.html">去乐库逛逛</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-purchased.js"></script>
+</body>
+</html>

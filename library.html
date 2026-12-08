@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  文件名: library.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 乐库页（T16，还原酷狗「乐库」tab design-ref/ref-14-songlist.jpg）。
+        顶栏 tab（乐库高亮）/搜索条/大 banner（CSS 渐变还原）/五个快捷入口/
+        编辑精选（Supabase 真实歌曲随机卡）。顶栏自绘（data-ni-chrome="none"）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-library.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>乐库 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="乐库" data-ni-chrome="none" data-ni-nav="index">
+  <div class="ni-page">
+    <main class="ni-main" style="padding:0 0 68px;">
+
+      <!-- 顶部导航（乐库高亮） -->
+      <nav class="ni-topnav">
+        <a class="ni-topnav__item" href="shuage.html">刷歌<i class="ni-topnav__free">免费</i></a>
+        <a class="ni-topnav__item" href="index.html">推荐</a>
+        <span class="ni-topnav__item ni-topnav__item--active">乐库</span>
+        <a class="ni-topnav__item" href="listening.html">听书</a>
+        <a class="ni-topnav__item" href="welfare.html">福利</a>
+        <span class="ni-topnav__more" id="niTopMenu"></span>
+      </nav>
+
+      <!-- 搜索条 -->
+      <div class="ni-searchrow">
+        <a class="ni-searchbar" href="search.html">
+          <span id="niSearchIcon"></span>
+          <span>爱情废柴 为你推荐</span>
+          <span class="ni-searchbar__scan" id="niScanIcon"></span>
+        </a>
+        <div class="ni-searchside">
+          <span class="ni-searchside__free">免</span>
+          <span class="ni-searchside__set" id="niSetIcon"></span>
+        </div>
+      </div>
+
+      <!-- 大 banner（CSS 渐变还原活动图） -->
+      <a class="ni-libbanner" href="vip.html">
+        <p class="ni-libbanner__main">629 家族靓号<br>专属福利活动开启</p>
+        <p class="ni-libbanner__sub">策划 | 领取专属靓号解锁万人目标 &gt;&gt;</p>
+        <span class="ni-libbanner__dots"><i class="on"></i><i></i><i></i></span>
+      </a>
+
+      <!-- 五个快捷入口（真实页面） -->
+      <div class="ni-quickrow" id="niQuickRow">
+        <a class="ni-quickrow__item" href="song-list.html">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c1" id="niQkSort"></span><span>分类</span>
+        </a>
+        <a class="ni-quickrow__item" href="song-list.html?sort=hot">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c2" id="niQkRank"></span><span>排行榜</span>
+        </a>
+        <a class="ni-quickrow__item" href="singer-list.html">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c3" id="niQkSinger"></span><span>歌手</span>
+        </a>
+        <a class="ni-quickrow__item" href="song-list.html">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c4" id="niQkFree"></span><span>免费听</span>
+        </a>
+        <a class="ni-quickrow__item" href="playlist-list.html">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c5" id="niQkPl"></span><span>歌单</span>
+        </a>
+      </div>
+
+      <!-- 编辑精选（真实数据随机卡） -->
+      <div class="ni-sechead">
+        <span class="ni-sechead__title">编辑精选</span>
+        <span class="ni-sechead__more">换一换 ›</span>
+      </div>
+      <div class="ni-editorgrid ni-editorgrid--wide" id="niLibGrid"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-library.js"></script>
+</body>
+</html>

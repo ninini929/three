@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  文件名: fav.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 我喜欢页（T16，还原酷狗「我喜欢」design-ref/ref-20-fav.jpg）。
+        顶栏（返回+标题+客服/搜索）/歌曲·专辑 tab/分类横滑卡（全部+按歌手分组）/
+        播放全部（整表写入播放队列并播第一首）/VIP 提示条/按收藏月份分组列表
+        （每行：封面/歌名/歌手/VIP徽章 + 铃铛下载占位 + 取消收藏红心）。
+        数据：ni_favorites join ni_songs join ni_singers（RLS 仅本人）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-fav.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>我喜欢 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="我喜欢" data-ni-chrome="none" data-ni-nav="profile">
+  <div class="ni-page">
+    <main class="ni-main" style="padding-top:0;">
+
+      <!-- 顶栏 -->
+      <nav class="ni-favtop">
+        <a class="ni-favtop__back" href="profile.html" aria-label="返回" id="niFavBack"></a>
+        <span class="ni-favtop__title">我喜欢</span>
+        <div class="ni-favtop__icons">
+          <span id="niFavHeadset"></span>
+          <a href="search.html" id="niFavSearch"></a>
+          <span id="niFavMore">…</span>
+        </div>
+      </nav>
+
+      <!-- 歌曲/专辑 tab -->
+      <div class="ni-favtabs">
+        <span class="ni-favtabs__item ni-favtabs__item--on">歌曲 <b id="niFavCount">0</b></span>
+        <span class="ni-favtabs__item">专辑</span>
+      </div>
+
+      <!-- 分类横滑卡 -->
+      <div class="ni-favcats" id="niFavCats"></div>
+
+      <!-- 播放全部 -->
+      <div class="ni-favops">
+        <button class="ni-favops__playall" id="niFavPlayAll">
+          <i class="ni-favops__playicon" id="niFavPlayIcon"></i>播放全部 <span id="niFavAllCount">0</span>
+        </button>
+        <span class="ni-favops__right">
+          <span id="niFavHeartAll"></span>
+          <span id="niFavFilter"></span>
+          <span id="niFavSort"></span>
+        </span>
+      </div>
+
+      <!-- VIP 提示条 -->
+      <div class="ni-favvip">
+        <i id="niFavVipCrown"></i>
+        <span>含 <b id="niFavVipN">0</b> 首VIP歌曲，开通会员享全曲</span>
+        <a class="ni-favvip__btn" href="vip.html">¥1.88开通 ›</a>
+      </div>
+
+      <!-- 按月分组列表 -->
+      <div id="niFavList"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-fav.js"></script>
+</body>
+</html>

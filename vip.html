@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+  文件名: vip.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 会员页（T16，还原酷狗「会员」tab design-ref/ref-18-vip.jpg）。
+        橙渐变背景/超级VIP·豪华VIP 品牌行/会员卡片（等级皇冠/成长值统计/开通按钮）/
+        权益 tab 切换/2 列促销卡网格。促销卡为 CSS 渐变自绘（无图片素材）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-vip.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>会员 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="会员" data-ni-chrome="none" data-ni-nav="vip">
+  <div class="ni-page ni-page--vipskin">
+    <main class="ni-main" style="padding:0 0 68px;">
+
+      <!-- 品牌行 -->
+      <div class="ni-viptop">
+        <span class="ni-viptop__brand"><i id="niVipCrown"></i>超级VIP</span>
+        <span class="ni-viptop__brand ni-viptop__brand--sub"><i id="niVipCrown2"></i>豪华VIP</span>
+        <span class="ni-viptop__book">听书会员</span>
+        <span class="ni-viptop__more">…</span>
+      </div>
+
+      <!-- 会员卡片 -->
+      <div class="ni-vipcard">
+        <div class="ni-vipcard__row">
+          <img class="ni-vipcard__avatar" src="assets/images/ni-avatar-demo.svg" alt="头像">
+          <div class="ni-vipcard__info">
+            <p class="ni-vipcard__name"><span id="niVipName">酷狗用户</span> <b class="ni-vipcard__svip">SVIP5</b></p>
+            <p class="ni-vipcard__meta">您还未开通超级VIP</p>
+          </div>
+          <div class="ni-vipcard__crown">
+            <div class="ni-vipcard__biglevel">5</div>
+            <div class="ni-vipcard__grade"><span>V5</span><i class="ni-vipcard__bar"><em></em></i><span>V6</span></div>
+          </div>
+        </div>
+        <div class="ni-vipcard__stats">
+          <div class="ni-vipcard__stat"><strong>1.9万</strong><span>成长值</span></div>
+          <div class="ni-vipcard__stat"><strong>0</strong><span>超级分</span></div>
+          <div class="ni-vipcard__stat"><strong>0</strong><span>兑换币</span></div>
+          <div class="ni-vipcard__stat"><strong>0</strong><span>卡券</span></div>
+          <button class="ni-vipcard__buy" id="niVipBuy">9.9元开通</button>
+        </div>
+      </div>
+
+      <!-- 权益 tab -->
+      <div class="ni-viptabs" id="niVipTabs">
+        <span class="ni-viptabs__item">甄选权益</span>
+        <span class="ni-viptabs__item ni-viptabs__item--on">热门活动</span>
+        <span class="ni-viptabs__item">联合会员</span>
+        <span class="ni-viptabs__item">领会员</span>
+        <span class="ni-viptabs__item">会员券</span>
+      </div>
+
+      <!-- 促销卡网格 -->
+      <div class="ni-vipgrid" id="niVipGrid"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-vip.js"></script>
+</body>
+</html>

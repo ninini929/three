@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!--
+  文件名: welcome.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 欢迎页（T16，还原酷狗 App 启动页 design-ref/ref-09-welcome.jpg）。
+        蓝色渐变全屏 + 居中「就是歌多」大字 + 底部酷狗 logo/出品行 + 底部加载条。
+        动画（JS效果）：文字缩放淡入 -> 底部进度条 2.2 秒走满后自动进入 index.html。
+        首次访问标记 sessionStorage.ni_welcomed，首页检测到未标记会先跳到本页。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-chrome="none" data-ni-footer="false" data-ni-title="欢迎">
+  <div class="ni-welcome">
+    <p class="ni-welcome__slogan">就是歌多</p>
+
+    <div class="ni-welcome__brand">
+      <span class="ni-welcome__logo">K</span>
+      <span class="ni-welcome__name">酷狗音乐</span>
+    </div>
+
+    <p class="ni-welcome__powered">Powered by <i>deepseek</i> · 锋稻谷汉 · 阿波罗声音实验室</p>
+
+    <div class="ni-welcome__bar"><i id="niWelcomeBar"></i></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      // 标记本会话已看过欢迎页（首页据此决定是否跳回）
+      try { sessionStorage.setItem('ni_welcomed', '1'); } catch (e) {}
+      // 底部加载条动画：CSS 过渡 2.2s 走满，随后进入首页
+      requestAnimationFrame(function () {
+        var niBar = document.getElementById('niWelcomeBar');
+        if (niBar) niBar.style.width = '100%';
+      });
+      setTimeout(function () { location.replace('index.html'); }, 2300);
+    })();
+  </script>
+</body>
+</html>

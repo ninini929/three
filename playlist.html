@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!--
+  文件名: playlist.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 播放列表页（T16，还原酷狗播放队列面板 design-ref/ref-13-playlist.jpg）。
+        顶部三个 tab（正在播放/单曲足迹/歌单足迹）/老用户专享金色横幅/
+        来源行（来自：xxx 已播 n/m）/队列列表（当前播放蓝色高亮+红心收藏+移除）/
+        底部操作行（顺序/编辑/最近/收起）。队列数据来自 ni-common 的 localStorage。
+        无底栏无迷你播放条（还原弹层形态，data-ni-footer="false"）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-playlist.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>播放列表 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="播放列表" data-ni-chrome="none" data-ni-footer="false" data-ni-playerbar="false">
+  <div class="ni-page ni-page--sheet">
+    <main class="ni-main" style="padding:0;">
+
+      <!-- 面板顶栏 -->
+      <div class="ni-qlist__tabs" id="niQTabs">
+        <span class="ni-qlist__tab ni-qlist__tab--on" data-ni-qtab="now">正在播放</span>
+        <span class="ni-qlist__tab" data-ni-qtab="song">单曲足迹</span>
+        <span class="ni-qlist__tab" data-ni-qtab="pl">歌单足迹</span>
+      </div>
+
+      <!-- 老用户专享横幅 -->
+      <div class="ni-qlist__vip">
+        <i class="ni-qlist__vip-crown" id="niQVipCrown"></i>
+        <span>老用户专享，3个月VIP仅18元</span>
+        <button class="ni-qlist__vip-btn" id="niQVipBtn">前往开通</button>
+      </div>
+
+      <!-- 来源行 -->
+      <div class="ni-qlist__source">
+        <span class="ni-qlist__link" id="niQSourceLink"></span>
+        <span class="ni-qlist__count" id="niQCount"></span>
+        <span class="ni-qlist__chain" id="niQChain">连播</span>
+        <span class="ni-qlist__free" id="niQFree">畅听</span>
+      </div>
+
+      <!-- 列表区 -->
+      <div class="ni-qlist__body" id="niQBody"></div>
+
+      <!-- 底部操作行 -->
+      <div class="ni-qlist__actions" id="niQActions">
+        <button class="ni-qlist__act" id="niQOrder"><span id="niQIconOrder"></span><i>顺序</i></button>
+        <button class="ni-qlist__act" id="niQEdit"><span id="niQIconEdit"></span><i>编辑</i></button>
+        <button class="ni-qlist__act" id="niQRecent"><span id="niQIconRecent"></span><i>最近</i></button>
+        <button class="ni-qlist__act" id="niQCollapse"><span id="niQIconDown"></span><i>收起</i></button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-playlist.js"></script>
+</body>
+</html>

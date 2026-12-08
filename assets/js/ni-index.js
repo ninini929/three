@@ -41,20 +41,30 @@
     });
   }
 
-  /* ---------- 加载热门歌曲（Supabase 真实数据） ---------- */
+  /* ---------- 随机洗牌（Fisher-Yates）：让首页每次进入内容都不同 ---------- */
+  function niShuffle(niArr) {
+    var niA = niArr.slice();
+    for (var niI = niA.length - 1; niI > 0; niI--) {
+      var niJ = Math.floor(Math.random() * (niI + 1));
+      var niT = niA[niI]; niA[niI] = niA[niJ]; niA[niJ] = niT;
+    }
+    return niA;
+  }
+
+  /* ---------- 加载热门歌曲（Supabase 真实数据，随机抽取 4 首） ---------- */
   function niLoadHotSongs() {
     var niBox = document.getElementById('niHotSongs');
     niBox.innerHTML = '<div class="ni-empty">加载中…</div>';
     window.NI_SB.from('ni_songs')
       .select('ni_id,ni_title,ni_cover,ni_audio,ni_category,ni_singers(ni_name)')
       .order('ni_play_count', { ascending: false })
-      .limit(4)
+      .limit(12)
       .then(function (niRes) {
         if (niRes.error || !niRes.data || !niRes.data.length) {
           niBox.innerHTML = '<div class="ni-empty">歌曲数据加载失败，请稍后重试</div>';
           return;
         }
-        niRenderHotSongs(niBox, niRes.data);
+        niRenderHotSongs(niBox, niShuffle(niRes.data).slice(0, 4));
       });
   }
 
@@ -105,6 +115,48 @@
     }
   }
 
+  /* ---------- 编辑精选：随机封面卡网格，每次进入都不同 ---------- */
+  function niLoadEditorGrid() {
+    var niBox = document.getElementById('niEditorGrid');
+    if (!niBox) return;
+    niBox.innerHTML = '<div class="ni-empty">加载中…</div>';
+    window.NI_SB.from('ni_songs')
+      .select('ni_id,ni_title,ni_cover,ni_audio,ni_play_count,ni_singers(ni_name)')
+      .limit(60)
+      .then(function (niRes) {
+        if (niRes.error || !niRes.data || !niRes.data.length) {
+          niBox.innerHTML = '<div class="ni-empty">数据加载失败</div>';
+          return;
+        }
+        niBox.innerHTML = '';
+        niShuffle(niRes.data).slice(0, 6).forEach(function (niSong) {
+          var niSinger = (niSong.ni_singers && niSong.ni_singers.ni_name) || '未知歌手';
+          var niWan = Math.round((niSong.ni_play_count || 0) / 10000);
+          var niCard = document.createElement('div');
+          niCard.className = 'ni-editorcard ni-anim-fade';
+          niCard.innerHTML =
+            '<div class="ni-editorcard__coverbox">' +
+              '<img class="ni-editorcard__cover" src="' + niSong.ni_cover + '" alt="封面">' +
+              '<span class="ni-editorcard__count">' + niWan + '万</span>' +
+              '<span class="ni-editorcard__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span>' +
+            '</div>' +
+            '<p class="ni-editorcard__title">' + niEscapeHtml(niSong.ni_title) + '</p>' +
+            '<p class="ni-editorcard__singer">' + niEscapeHtml(niSinger) + '</p>';
+          niCard.addEventListener('click', function () {
+            niSetNow({
+              ni_id: niSong.ni_id,
+              ni_title: niSong.ni_title,
+              ni_singer: niSinger,
+              ni_cover: niSong.ni_cover,
+              ni_audio: niSong.ni_audio
+            });
+            niToast('已选：「' + niSong.ni_title + '」，点播放条试听');
+          });
+          niBox.appendChild(niCard);
+        });
+      });
+  }
+
   /* ---------- 活动卡自动轮播（JS效果①）：每 4 秒平滑横滑一屏 ---------- */
   function niAutoCarousel() {
     var niBox = document.getElementById('niQuad');
@@ -120,8 +172,16 @@
 
   /* ---------- 初始化 ---------- */
   document.addEventListener('DOMContentLoaded', function () {
+    // 首次访问先看欢迎页（welcome.html 会写 ni_welcomed 标记后跳回）
+    try {
+      if (!sessionStorage.getItem('ni_welcomed')) {
+        location.replace('welcome.html');
+        return;
+      }
+    } catch (e) {}
     niFillIcons();
     niLoadHotSongs();
+    niLoadEditorGrid();
     niAutoCarousel();
   });
 })();

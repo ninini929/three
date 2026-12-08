@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  文件名: welfare.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 福利页（T16，首页顶栏第 5 个 tab）。参考图未提供该页，按酷狗福利页
+        常见版式自拟：顶部 tab（福利高亮）/签到领金币卡/会员免费听卡/听歌赚收益/
+        每日任务列表（点按有轻提示反馈）。顶栏自绘（data-ni-chrome="none"）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-welfare.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>福利 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="福利" data-ni-chrome="none" data-ni-nav="index">
+  <div class="ni-page">
+    <main class="ni-main" style="padding:0 0 68px;">
+
+      <!-- 顶部导航（福利高亮） -->
+      <nav class="ni-topnav">
+        <a class="ni-topnav__item" href="shuage.html">刷歌<i class="ni-topnav__free">免费</i></a>
+        <a class="ni-topnav__item" href="index.html">推荐</a>
+        <a class="ni-topnav__item" href="library.html">乐库</a>
+        <a class="ni-topnav__item" href="listening.html">听书</a>
+        <span class="ni-topnav__item ni-topnav__item--active">福利</span>
+        <span class="ni-topnav__more" id="niTopMenu"></span>
+      </nav>
+
+      <!-- 签到领金币 -->
+      <a class="ni-wlcard ni-wlcard--coin" href="money.html">
+        <div class="ni-wlcard__coin" id="niWlCoin"></div>
+        <div class="ni-wlcard__text">
+          <p class="ni-wlcard__title">连续签到 7 天领大额金币</p>
+          <p class="ni-wlcard__sub">金币可兑换红包、豪V、提现券</p>
+        </div>
+        <span class="ni-wlcard__go">去签到 ›</span>
+      </a>
+
+      <!-- 会员免费听 -->
+      <a class="ni-wlcard ni-wlcard--vip" href="vip.html">
+        <div class="ni-wlcard__crown" id="niWlCrown"></div>
+        <div class="ni-wlcard__text">
+          <p class="ni-wlcard__title">含 130 首 VIP 歌曲，开通享全曲</p>
+          <p class="ni-wlcard__sub">豪华 VIP 惊喜价低至 1 折起</p>
+        </div>
+        <span class="ni-wlcard__go">¥1.88 开通 ›</span>
+      </a>
+
+      <!-- 听歌赚收益 -->
+      <div class="ni-wlcard ni-wlcard--earn" id="niWlEarn">
+        <div class="ni-wlcard__note" id="niWlNote"></div>
+        <div class="ni-wlcard__text">
+          <p class="ni-wlcard__title">听歌赚金币</p>
+          <p class="ni-wlcard__sub">每听满 15 秒可开一次宝箱</p>
+        </div>
+        <span class="ni-wlcard__go">去听歌 ›</span>
+      </div>
+
+      <!-- 每日任务 -->
+      <div class="ni-sechead">
+        <span class="ni-sechead__title">每日任务</span>
+        <span class="ni-sechead__more">任务进度次日 0 点刷新</span>
+      </div>
+      <div class="ni-tasklist" id="niTaskList"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-welfare.js"></script>
+</body>
+</html>

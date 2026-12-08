@@ -20,11 +20,11 @@
 
       <!-- 顶部导航 -->
       <nav class="ni-topnav">
-        <span class="ni-topnav__item">刷歌<i class="ni-topnav__free">免费</i></span>
+        <a class="ni-topnav__item" href="shuage.html">刷歌<i class="ni-topnav__free">免费</i></a>
         <span class="ni-topnav__item ni-topnav__item--active">推荐</span>
-        <a class="ni-topnav__item" href="song-list.html">乐库</a>
-        <a class="ni-topnav__item" href="money.html">听书</a>
-        <a class="ni-topnav__item" href="vip.html">福利</a>
+        <a class="ni-topnav__item" href="library.html">乐库</a>
+        <a class="ni-topnav__item" href="listening.html">听书</a>
+        <a class="ni-topnav__item" href="welfare.html">福利</a>
         <span class="ni-topnav__more" id="niTopMenu"></span>
       </nav>
 
@@ -98,7 +98,7 @@
         </div>
       </div>
 
-      <!-- 热门歌曲列表（Supabase 真实数据） -->
+      <!-- 热门歌曲列表（Supabase 真实数据，每次加载随机抽取） -->
       <div class="ni-sechead">
         <span class="ni-sechead__icon" id="niSecIcon"></span>
         <span class="ni-sechead__title">那些陪您很久的歌</span>
@@ -106,6 +106,13 @@
         <span class="ni-sechead__more">⋯</span>
       </div>
       <div class="ni-songlist" id="niHotSongs"></div>
+
+      <!-- 编辑精选（随机封面卡，每次进入都不同） -->
+      <div class="ni-sechead">
+        <span class="ni-sechead__title">今日编辑精选</span>
+        <span class="ni-sechead__more">换一换 ›</span>
+      </div>
+      <div class="ni-editorgrid" id="niEditorGrid"></div>
 
       <!-- 运营位/广告占位 -->
       <div class="ni-promo">
@@ -124,7 +131,7 @@
 
   <script src="assets/lib/supabase.js"></script>
   <script src="assets/js/ni-config.js"></script>
-  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
   <script src="assets/js/ni-index.js"></script>
 </body>
 </html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  文件名: listening.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 听书页（T16，还原酷狗「听书」tab design-ref/ref-15-listening.jpg）。
+        顶栏 tab（听书高亮）/搜索条（男频女频切换/分类）/分类 tab（可切换）/
+        五个图标入口/听书会员倒计时横幅（每秒跳动）/每日推荐 4 列卡片/
+        精选子标签。听书数据为前端演示数组（真实音频试听复用歌曲 wav）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-listening.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>听书 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="听书" data-ni-chrome="none" data-ni-nav="index">
+  <div class="ni-page">
+    <main class="ni-main" style="padding:0 0 68px;">
+
+      <!-- 顶部导航（听书高亮） -->
+      <nav class="ni-topnav">
+        <a class="ni-topnav__item" href="index.html">推荐</a>
+        <a class="ni-topnav__item" href="library.html">乐库</a>
+        <span class="ni-topnav__item ni-topnav__item--active">听书</span>
+        <a class="ni-topnav__item" href="welfare.html">福利</a>
+        <a class="ni-topnav__item" href="ai.html">AI写</a>
+        <span class="ni-topnav__more" id="niTopMenu"></span>
+      </nav>
+
+      <!-- 搜索条 + 男频/女频/分类 -->
+      <div class="ni-searchrow">
+        <a class="ni-searchbar" href="search.html">
+          <span id="niSearchIcon"></span>
+          <span>九门 为你推荐</span>
+          <span class="ni-searchbar__scan" id="niScanIcon"></span>
+        </a>
+        <button class="ni-freqbtn ni-freqbtn--on" id="niFreqMale">男频</button>
+        <button class="ni-freqbtn" id="niFreqFemale">女频</button>
+        <button class="ni-catebtn" id="niCateBtn"><span id="niCateIcon"></span>分类</button>
+      </div>
+
+      <!-- 分类 tab -->
+      <div class="ni-subtabs" id="niBookTabs">
+        <span class="ni-subtabs__item" data-ni-cat="精选">精选</span>
+        <span class="ni-subtabs__item ni-subtabs__item--on" data-ni-cat="小说">小说</span>
+        <span class="ni-subtabs__item" data-ni-cat="看书">看书</span>
+        <span class="ni-subtabs__item" data-ni-cat="相声">相声</span>
+        <span class="ni-subtabs__item" data-ni-cat="解压">解压</span>
+        <span class="ni-subtabs__item" data-ni-cat="评书">评书</span>
+        <span class="ni-subtabs__item" data-ni-cat="人文">人文</span>
+      </div>
+
+      <!-- 五个图标入口 -->
+      <div class="ni-quickrow" id="niBookQuick">
+        <a class="ni-quickrow__item" href="javascript:void(0)" data-ni-filter="hot">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c1" id="niBkRank"></span><span>排行榜</span>
+        </a>
+        <a class="ni-quickrow__item" href="javascript:void(0)" data-ni-filter="free">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c2" id="niBkFree"></span><span>免费</span>
+        </a>
+        <a class="ni-quickrow__item" href="javascript:void(0)" data-ni-filter="done">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c3" id="niBkDone"></span><span>完结</span>
+        </a>
+        <a class="ni-quickrow__item" href="javascript:void(0)" data-ni-filter="jianlai">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c4" id="niBkJianlai"></span><span>剑来10</span>
+        </a>
+        <a class="ni-quickrow__item" href="javascript:void(0)" data-ni-filter="drama">
+          <span class="ni-quickrow__icon ni-quickrow__icon--c5" id="niBkDrama"></span><span>漫剧</span>
+        </a>
+      </div>
+
+      <!-- 听书会员倒计时横幅 -->
+      <div class="ni-vipcount">
+        <span class="ni-vipcount__badge">VP</span>
+        <div class="ni-vipcount__text">
+          <p>听书会员惊喜特惠</p>
+          <p class="ni-vipcount__limit">限时优惠 <b id="niVipDays">2天</b> <span id="niVipClock">23 : 59 : 37</span></p>
+        </div>
+        <a class="ni-vipcount__btn" href="vip.html">立即开通</a>
+      </div>
+
+      <!-- 每日推荐 -->
+      <p class="ni-recommtitle">檀香味头发的女孩的每日推荐</p>
+      <div class="ni-bookgrid" id="niBookGrid"></div>
+
+      <!-- 精选子标签 -->
+      <div class="ni-subtabs ni-subtabs--row2" id="niFineTabs">
+        <span class="ni-subtabs__item ni-subtabs__item--on">免费新品</span>
+        <span class="ni-subtabs__item">悬疑推理</span>
+        <span class="ni-subtabs__item">玄幻异界</span>
+        <span class="ni-subtabs__item">都市</span>
+        <span class="ni-subtabs__item">武侠仙侠</span>
+      </div>
+      <div class="ni-bookgrid" id="niFineGrid"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-listening.js"></script>
+</body>
+</html>

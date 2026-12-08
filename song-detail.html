@@ -1,22 +1,26 @@
 <!DOCTYPE html>
 <!--
   文件名: song-detail.html
-  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
-  说明: 歌曲详情/播放页（T7）。URL 传参 ?id=N 加载（铁律8）。
-        播放器 JS效果④：播放/暂停真实音频 + 封面旋转 + 进度条推进与点击跳转 + 时长显示。
-        登录态播放写 ni_play_logs；红心收藏复用 ni-common 共享逻辑。
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 播放器/歌词页（T16，还原酷狗播放器 design-ref/ref-12-player.jpg；T7 升级版）。
+        URL ?id=N 加载（铁律8）。布局：模糊封面背景/顶栏（下拉箭头+页点+功能图标）/
+        大专辑封面+旋转唱片（JS效果④）/「歌手 - 歌名」/词作者行/
+        白卡（歌名+标签+操作行）/进度条（timeupdate 推进/点击跳转）/
+        播控（顺序/上一曲/播放/下一曲/播放列表，上下曲走播放队列）/
+        底部会员金条。登录态播放写 ni_play_logs；红心收藏复用共享逻辑。
+        顶栏自绘（data-ni-chrome="none"）。
         脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-song-detail.js
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=375, initial-scale=1">
-  <title>歌曲详情 - 酷狗音乐</title>
+  <title>正在播放 - 酷狗音乐</title>
   <link rel="stylesheet" href="assets/css/niminghao.css">
 </head>
-<body data-ni-title="正在播放" data-ni-back="true">
-  <div class="ni-page">
-    <main class="ni-main" style="padding-top:0;">
+<body data-ni-title="正在播放" data-ni-chrome="none" data-ni-footer="false" data-ni-playerbar="false">
+  <div class="ni-page ni-page--player">
+    <main class="ni-main" style="padding:0;">
       <div id="niDetailBody">
         <div class="ni-empty" style="padding-top:80px">加载中…</div>
       </div>
@@ -25,7 +29,7 @@
 
   <script src="assets/lib/supabase.js"></script>
   <script src="assets/js/ni-config.js"></script>
-  <script src="assets/js/ni-common.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
   <script src="assets/js/ni-song-detail.js"></script>
 </body>
 </html>

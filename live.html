@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  文件名: live.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 直播页（T16，还原酷狗「直播」tab design-ref/ref-17-live.jpg）。
+        顶栏（推荐/视频/语音/歌 + 搜索/奖杯/头像）/二级 tab（关注/推荐/大屏/附近/新秀）/
+        才艺头条横幅（实时TOP1）/双列主播卡片网格（城市角标+分类+昵称+试看文案）。
+        主播数据为前端演示数组（封面复用 64 张 SVG，渐变占位）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-live.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>直播 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="直播" data-ni-chrome="none" data-ni-nav="live">
+  <div class="ni-page">
+    <main class="ni-main" style="padding:0 0 68px;">
+
+      <!-- 顶栏 -->
+      <nav class="ni-livetop">
+        <span class="ni-livetop__tab" data-ni-vtab="推荐">推荐</span>
+        <span class="ni-livetop__tab ni-livetop__tab--on" data-ni-vtab="视频">视频</span>
+        <span class="ni-livetop__tab" data-ni-vtab="语音">语音</span>
+        <span class="ni-livetop__tab" data-ni-vtab="歌">歌</span>
+        <div class="ni-livetop__icons">
+          <span id="niLvSearch"></span>
+          <span id="niLvTrophy"></span>
+          <span id="niLvUser"></span>
+          <span id="niLvMenu"></span>
+        </div>
+      </nav>
+
+      <!-- 二级 tab -->
+      <div class="ni-livesubtabs" id="niLiveSub">
+        <span class="ni-livesubtabs__item">关注</span>
+        <span class="ni-livesubtabs__item ni-livesubtabs__item--on">推荐</span>
+        <span class="ni-livesubtabs__item">大屏</span>
+        <span class="ni-livesubtabs__item">附近</span>
+        <span class="ni-livesubtabs__item">新秀</span>
+        <span class="ni-livesubtabs__item">颜值</span>
+      </div>
+
+      <!-- 才艺头条横幅 -->
+      <div class="ni-liverow-head">
+        <div class="ni-livetoutiao">
+          <img class="ni-livetoutiao__avatar" src="assets/images/ni-avatar-demo.svg" alt="头像">
+          <div class="ni-livetoutiao__text">
+            <p class="ni-livetoutiao__title">才艺头条争夺</p>
+            <p class="ni-livetoutiao__sub"><b>实时TOP1</b> Smile萌宝霓</p>
+          </div>
+          <span class="ni-livetoutiao__go">去看看</span>
+        </div>
+      </div>
+
+      <!-- 主播卡片网格 -->
+      <div class="ni-livegrid" id="niLiveGrid"></div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-live.js"></script>
+</body>
+</html>

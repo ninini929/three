@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!--
+  文件名: shuage.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 刷歌页（T16，还原酷狗「刷歌」tab design-ref/ref-16-shuage.jpg）。
+        顶栏 tab（刷歌高亮+免费角标）/模式选择胶囊/居中 CSS 卡带（随歌曲换色）/
+        歌名+标签/两行歌词/操作行/进度条+播放键。播放复用全局 niTogglePlay，
+        换一首随机写 niSetNow。无迷你播放条（还原 ref-16，data-ni-playerbar="false"）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-shuage.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>刷歌 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="刷歌" data-ni-chrome="none" data-ni-nav="index" data-ni-playerbar="false">
+  <div class="ni-page ni-page--tan">
+    <main class="ni-main" style="padding:0 0 68px;">
+
+      <!-- 顶部导航（刷歌高亮） -->
+      <nav class="ni-topnav ni-topnav--tan">
+        <span class="ni-topnav__item ni-topnav__item--active">刷歌<i class="ni-topnav__free">免费</i></span>
+        <a class="ni-topnav__item" href="index.html">推荐</a>
+        <a class="ni-topnav__item" href="library.html">乐库</a>
+        <a class="ni-topnav__item" href="listening.html">听书</a>
+        <a class="ni-topnav__item" href="welfare.html">福利</a>
+        <span class="ni-topnav__more" id="niTopMenu"></span>
+      </nav>
+
+      <!-- 模式选择 -->
+      <button class="ni-modepill" id="niModeBtn"><span id="niModeIcon"></span>模式选择</button>
+
+      <!-- 居中卡带 -->
+      <div class="ni-cassette" id="niCassette">
+        <div class="ni-cassette__label">
+          <p class="ni-cassette__song" id="niCasSong">寂寞寂寞不好</p>
+          <p class="ni-cassette__singer" id="niCasSinger">曹格 · 2019最猛打雷单曲</p>
+          <div class="ni-cassette__reels">
+            <i></i><i></i>
+          </div>
+        </div>
+        <div class="ni-cassette__bottom">
+          <span class="ni-cassette__side">A</span>
+          <p class="ni-cassette__album" id="niCasAlbum">Album · 酷狗音乐</p>
+        </div>
+      </div>
+
+      <!-- 歌名 + 标签 -->
+      <p class="ni-sgtitle" id="niSgTitle">寂寞寂寞不好</p>
+      <div class="ni-sgtags">
+        <span id="niSgSinger">曹格</span>
+        <span class="ni-sgtags__pill">免费</span>
+        <span class="ni-sgtags__pill">标准</span>
+        <span class="ni-sgtags__pill">耳机音效</span>
+      </div>
+
+      <!-- 两行歌词（演示文案） -->
+      <div class="ni-sglyric" id="niSgLyric">
+        <p>前奏一响就回到那年夏天</p>
+        <p>单曲循环的人却不肯说再见</p>
+      </div>
+
+      <!-- 操作行 -->
+      <div class="ni-sgactions">
+        <a class="ni-sgactions__item" href="playlist.html" id="niSgList"><span id="niSgIconList"></span></a>
+        <button class="ni-sgactions__item" id="niSgLoop"><span id="niSgIconLoop"></span></button>
+        <button class="ni-sgactions__item" id="niSgFav"><span id="niSgIconFav"></span></button>
+        <button class="ni-sgactions__item" id="niSgComment"><span id="niSgIconComment"></span><i>5k</i></button>
+        <button class="ni-sgactions__item" id="niSgMore"><span id="niSgIconMore"></span></button>
+      </div>
+
+      <!-- 进度条 + 播放键 -->
+      <div class="ni-sgprogress">
+        <span id="niSgTimeNow">0:00</span>
+        <div class="ni-sgprogress__bar"><i id="niSgBar"></i></div>
+        <span id="niSgTimeAll">0:00</span>
+        <button class="ni-sgprogress__play" id="niSgPlay" aria-label="播放/暂停"></button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-shuage.js"></script>
+</body>
+</html>

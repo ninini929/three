@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!--
+  文件名: money.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 赚钱页（T16，还原酷狗「赚钱」tab design-ref/ref-19-money.jpg）。
+        橙渐变头部（金币中心/金币数≈可提现金额）/赚金币·兑好礼 tab/
+        7 天签到日历（「立即签到」写 localStorage，真实连续签到）/奖励卡/
+        任务宝箱行。签到状态存 ni_sign_state（本地）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-money.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>赚钱 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="赚钱" data-ni-chrome="none" data-ni-nav="money">
+  <div class="ni-page ni-page--coin">
+    <main class="ni-main" style="padding:0 0 68px;">
+
+      <!-- 头部 -->
+      <div class="ni-moneytop">
+        <span class="ni-moneytop__title">金币中心</span>
+        <span id="niMoneyHelp"></span>
+        <span id="niMoneyMenu"></span>
+      </div>
+      <div class="ni-moneyhead">
+        <div class="ni-moneyhead__col">
+          <p class="ni-moneyhead__num" id="niCoinNum">0</p>
+          <p class="ni-moneyhead__label"><i class="ni-moneyhead__coin" id="niCoinIcon"></i>我的金币 ›</p>
+        </div>
+        <span class="ni-moneyhead__eq">≈</span>
+        <div class="ni-moneyhead__col ni-moneyhead__col--right">
+          <p class="ni-moneyhead__num"><span id="niCashNum">0.00</span><small>元</small></p>
+          <p class="ni-moneyhead__label">✓ 可提现金额 ›</p>
+        </div>
+      </div>
+
+      <!-- 白面板 -->
+      <div class="ni-moneypanel">
+        <div class="ni-moneytabs">
+          <span class="ni-moneytabs__item ni-moneytabs__item--on" data-ni-mtab="earn">赚金币</span>
+          <span class="ni-moneytabs__item" data-ni-mtab="gift">兑好礼<i class="ni-moneytabs__badge">商品上新</i></span>
+        </div>
+
+        <!-- 签到卡 -->
+        <div class="ni-signcard">
+          <p class="ni-signcard__title">连续签到7天领大额金币</p>
+          <p class="ni-signcard__sub">当前已签到 <b id="niSignDays">0</b> 天</p>
+          <div class="ni-signrow" id="niSignRow"></div>
+          <button class="ni-signbtn" id="niSignBtn">立即签到</button>
+        </div>
+
+        <!-- 奖品卡 -->
+        <div class="ni-giftsec">
+          <p class="ni-giftsec__title">惊喜好礼随心选</p>
+          <span class="ni-giftsec__tip">任务进度次日0点刷新</span>
+        </div>
+        <div class="ni-giftrow" id="niGiftRow"></div>
+
+        <!-- 任务宝箱 -->
+        <div class="ni-taskbox" id="niTaskBox">
+          <div class="ni-taskbox__gift" id="niTaskGift"></div>
+          <div class="ni-taskbox__text">
+            <p class="ni-taskbox__title">浏览福利推荐官15秒</p>
+            <p class="ni-taskbox__sub">黑松露牛肝菌风味大皇堡三件套39.9元起</p>
+          </div>
+          <span class="ni-taskbox__go">开宝箱领金币</span>
+        </div>
+        <div class="ni-moneysteps"><i class="on">1</i><i>2</i><i>3</i></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-money.js"></script>
+</body>
+</html>

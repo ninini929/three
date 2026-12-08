@@ -44,6 +44,7 @@
       '<div class="ni-usercard" id="niUserCard"></div>' +
       '<div class="ni-iconrow" id="niIconRow"></div>' +
       '<div class="ni-recents" id="niRecents"></div>' +
+      '<div id="niPlSec"></div>' +
       '<div id="niFavSec"></div>' +
       '<button class="ni-logout" id="niLogoutBtn">退出登录</button>';
     document.getElementById('niLogoutBtn').addEventListener('click', niLogout);
@@ -86,6 +87,7 @@
 
     niLoadIconRow(niUser);
     niLoadRecents(niUser);
+    niLoadPlaylists(niUser);
     niLoadFavorites(niUser);
   }
 
@@ -119,11 +121,69 @@
       .then(function (niRes) {
         niRow.querySelector('[data-ni-count="all"]').textContent = niRes.count || 0;
       });
-    // 我喜欢格 → 滚动到收藏区
-    niRow.querySelector('[data-ni-key="fav"]').addEventListener('click', function () {
-      var niFavSec = document.getElementById('niFavSec');
-      if (niFavSec) niFavSec.scrollIntoView({ behavior: 'smooth' });
+    // 我喜欢格 → 我喜欢页；其余格 → 对应真实页面
+    var niNavMap = {
+      fav: 'fav.html',
+      local: 'local.html',
+      book: 'listening.html',
+      bought: 'purchased.html',
+      all: 'song-list.html'
+    };
+    Object.keys(niNavMap).forEach(function (niKey) {
+      niRow.querySelector('[data-ni-key="' + niKey + '"]').addEventListener('click', function () {
+        location.href = niNavMap[niKey];
+      });
     });
+  }
+
+  /* ---------- 自建歌单（真实 ni_playlists，还原 ref-11 自建歌单区） ---------- */
+  function niLoadPlaylists(niUser) {
+    var niSec = document.getElementById('niPlSec');
+    window.NI_SB.from('ni_playlists')
+      .select('ni_id,ni_title,ni_cover,ni_category')
+      .order('ni_id', { ascending: true })
+      .limit(4)
+      .then(function (niRes) {
+        if (niRes.error) return;
+        var niPls = niRes.data || [];
+        var niHtml =
+          '<div class="ni-sechead ni-sechead--pltabs">' +
+            '<span class="ni-pltabs"><span class="ni-pltabs__item ni-pltabs__item--on">创建 2</span><span class="ni-pltabs__item">收藏 ' + Math.max(0, niPls.length - 2) + '</span></span>' +
+            '<span class="ni-sechead__more">「 + 」</span>' +
+          '</div>';
+        niPls.forEach(function (niPl) {
+          niHtml +=
+            '<a class="ni-plrow" href="playlist-detail.html?id=' + niPl.ni_id + '">' +
+              '<img class="ni-plrow__cover" src="' + niPl.ni_cover + '" alt="封面">' +
+              '<div class="ni-plrow__info">' +
+                '<p class="ni-plrow__title">' + niEscapeHtml(niPl.ni_title) + '</p>' +
+                '<p class="ni-plrow__sub">' + niEscapeHtml(niPl.ni_category || '歌单') + '</p>' +
+              '</div>' +
+            '</a>';
+        });
+        niHtml +=
+          '<div class="ni-plrow ni-plrow--action" id="niPlNew">' +
+            '<span class="ni-plrow__plus">＋</span>' +
+            '<div class="ni-plrow__info"><p class="ni-plrow__title">新建歌单</p></div>' +
+          '</div>' +
+          '<div class="ni-plrow ni-plrow--action" id="niPlImport">' +
+            '<span class="ni-plrow__plus ni-plrow__plus--box">▤</span>' +
+            '<div class="ni-plrow__info"><p class="ni-plrow__title">一键导入外部歌单</p></div>' +
+          '</div>';
+        niSec.innerHTML = niHtml;
+        document.getElementById('niPlNew').addEventListener('click', function () {
+          niToast('新建歌单（演示）');
+        });
+        document.getElementById('niPlImport').addEventListener('click', function () {
+          niToast('一键导入外部歌单（演示）');
+        });
+        niSec.querySelector('.ni-pltabs').addEventListener('click', function (niEv) {
+          var niT = niEv.target.closest('.ni-pltabs__item');
+          if (!niT) return;
+          niSec.querySelectorAll('.ni-pltabs__item').forEach(function (x) { x.classList.remove('ni-pltabs__item--on'); });
+          niT.classList.add('ni-pltabs__item--on');
+        });
+      });
   }
 
   /* ---------- 最近播放（真实日志，按歌曲去重取前 6） ---------- */

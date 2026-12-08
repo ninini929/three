@@ -249,6 +249,7 @@
 
   /* ================= 全局迷你播放条（还原酷狗底部播放条） ================= */
   var NI_NOW_KEY = 'ni_now_playing';
+  var NI_QUEUE_KEY = 'ni_queue';   // 播放队列（播放列表页/上下曲共用）
   var niAudio = null;          // 全局唯一 Audio 对象（真实播放本地 wav）
   var niBarEls = null;         // 播放条 DOM 引用
 
@@ -262,6 +263,59 @@
   function niSetNow(niSong) {
     localStorage.setItem(NI_NOW_KEY, JSON.stringify(niSong || null));
     niRefreshPlayerBar();
+  }
+
+  /* ---------- 播放队列（播放列表页 / 播放器上下一曲共用） ---------- */
+  /** 读队列：[{ni_id,ni_title,ni_singer,ni_cover,ni_audio}, ...] */
+  function niGetQueue() {
+    try {
+      var niVal = JSON.parse(localStorage.getItem(NI_QUEUE_KEY)) || {};
+      return niVal.ni_list || (Array.isArray(niVal) ? niVal : []);
+    }
+    catch (e) { return []; }
+  }
+
+  /** 写队列（上限 200 条，配合「来自：xxx」一起存来源标题） */
+  function niSetQueue(niList, niSource) {
+    localStorage.setItem(NI_QUEUE_KEY, JSON.stringify({
+      ni_source: niSource || '',
+      ni_list: (niList || []).slice(0, 200)
+    }));
+  }
+
+  function niGetQueueSource() {
+    try { return (JSON.parse(localStorage.getItem(NI_QUEUE_KEY)) || {}).ni_source || ''; }
+    catch (e) { return ''; }
+  }
+
+  /** 立即播放某歌：写播放条 + 直接出声（供队列切歌/上一曲/下一曲） */
+  function niPlaySong(niSong) {
+    if (!niSong || !niSong.ni_audio) { niToast('请从歌曲列表选择播放', 'error'); return; }
+    if (!niAudio) niAudio = new Audio();
+    if (niAudio.dataset.niSrc !== niSong.ni_audio) {
+      niAudio.src = niSong.ni_audio;
+      niAudio.dataset.niSrc = niSong.ni_audio;
+    }
+    niAudio.currentTime = 0;
+    niAudio.play().catch(function () {});
+    niSetNow(niSong);
+    if (niBarEls) {
+      niBarEls.cover.classList.add('ni-playerbar__cover--playing');
+      niBarEls.play.innerHTML = NI_ICONS.pause;
+    }
+  }
+
+  /** 队列内切歌：niDir=1 下一曲 / -1 上一曲（无队列时给提示） */
+  function niSkipSong(niDir) {
+    var niQueue = niGetQueue();
+    if (!niQueue.length) { niToast('播放队列为空，先播放一首歌吧'); return; }
+    var niCur = niGetNow();
+    var niIdx = -1;
+    for (var niI = 0; niI < niQueue.length; niI++) {
+      if (niCur && niQueue[niI].ni_id === niCur.ni_id) { niIdx = niI; break; }
+    }
+    var niNext = niQueue[(niIdx + niDir + niQueue.length) % niQueue.length];
+    niPlaySong(niNext);
   }
 
   function niRefreshPlayerBar() {
@@ -293,6 +347,7 @@
 
   function niPlayerBar() {
     if (document.body.getAttribute('data-ni-footer') === 'false') return; // 登录/注册页无播放条
+    if (document.body.getAttribute('data-ni-playerbar') === 'false') return; // 刷歌页等自绘播放界面的页面无迷你播放条
     var niBar = document.createElement('div');
     niBar.className = 'ni-playerbar';
     niBar.innerHTML =
@@ -313,7 +368,7 @@
     niRefreshPlayerBar();
     niBarEls.play.addEventListener('click', niTogglePlay);
     niBar.querySelector('.ni-playerbar__btn--list').addEventListener('click', function () {
-      niToast('播放列表开发中');
+      location.href = 'playlist.html';
     });
     niBar.querySelector('.ni-playerbar__info').addEventListener('click', function () {
       var niSong = niGetNow();
@@ -409,6 +464,11 @@
   window.niToast = niToast;
   window.niGetNow = niGetNow;
   window.niSetNow = niSetNow;
+  window.niGetQueue = niGetQueue;
+  window.niSetQueue = niSetQueue;
+  window.niGetQueueSource = niGetQueueSource;
+  window.niPlaySong = niPlaySong;
+  window.niSkipSong = niSkipSong;
   window.niRefreshPlayerBar = niRefreshPlayerBar;
   window.niTogglePlay = niTogglePlay;
   window.niMarkSongFavs = niMarkSongFavs;

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!--
+  文件名: local.html
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  说明: 本地/云盘页（T16，「我的」页图标入口）。空状态引导上传（演示环境无真实
+        本地文件扫描能力）。标准页头（data-ni-back）。
+        脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-local.js
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1">
+  <title>本地/云盘 - 酷狗音乐</title>
+  <link rel="stylesheet" href="assets/css/niminghao.css">
+</head>
+<body data-ni-title="本地/云盘" data-ni-back="true" data-ni-search="false" data-ni-nav="profile">
+  <div class="ni-page">
+    <main class="ni-main">
+      <div class="ni-cloudtabs">
+        <span class="ni-cloudtabs__item ni-cloudtabs__item--on">本地音乐</span>
+        <span class="ni-cloudtabs__item">云盘</span>
+      </div>
+      <div class="ni-cloudempty">
+        <span class="ni-cloudempty__icon" id="niCloudIcon"></span>
+        <p class="ni-cloudempty__title">还没有本地歌曲</p>
+        <p class="ni-cloudempty__sub">把手机里的音乐导入，随时随地畅听</p>
+        <button class="ni-btn ni-btn--primary" id="niCloudScan">扫描本地音乐</button>
+        <button class="ni-btn ni-btn--ghost" id="niCloudUpload">上传到云盘</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/lib/supabase.js"></script>
+  <script src="assets/js/ni-config.js"></script>
+  <script src="assets/js/ni-common.js?v=1208"></script>
+  <script src="assets/js/ni-local.js"></script>
+</body>
+</html>
