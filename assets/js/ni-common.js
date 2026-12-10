@@ -337,7 +337,7 @@
   function niRefreshPlayerBar() {
     if (!niBarEls) return;
     var niSong = niGetNow();
-    niBarEls.cover.src = niSong ? niSong.ni_cover : 'assets/images/ni-song-1.svg';
+    niBarEls.cover.src = niSong ? niSong.ni_cover : 'assets/images/covers/ni-cover-1.jpg';
     niBarEls.title.textContent = niSong ? niSong.ni_title : '暂无播放';
     niBarEls.singer.textContent = niSong ? niSong.ni_singer : '酷狗音乐';
   }
