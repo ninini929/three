@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <!--
   文件名: register.html
-  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
-  说明: 注册页。接入 Supabase Auth（邮箱+密码注册），昵称写入 user_metadata，
-        登录后由 niSyncProfile 同步到 ni_profiles 表。
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+  说明: 注册页。版式对齐 design-ref/ref-06、ref-08（品牌蓝渐变 + 大 logo +
+        大圆角输入区 + 协议勾选）。接入 Supabase Auth（邮箱+密码注册），
+        昵称写入 user_metadata，登录后由 niSyncProfile 同步到 ni_profiles 表。
         脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-register.js
 -->
 <html lang="zh-CN">
@@ -14,49 +15,56 @@
   <link rel="stylesheet" href="assets/css/niminghao.css">
 </head>
 <body data-ni-title="注册" data-ni-search="false" data-ni-footer="false">
-  <div class="ni-page">
+  <div class="ni-page ni-page--auth">
     <main class="ni-main">
-      <div class="ni-auth-logo">
-        <div class="ni-auth-logo__icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <!-- 品牌区（ref-06 版式） -->
+      <div class="ni-auth-hero">
+        <div class="ni-auth-hero__brand">
+          <span class="ni-auth-hero__logo">K</span>
+          <span class="ni-auth-hero__name">创建账号</span>
         </div>
-        <p class="ni-auth-logo__name">创建账号</p>
-        <p class="ni-auth-logo__sub">注册后即可收藏歌曲与生成听歌报告</p>
+        <p class="ni-auth-hero__sub">注册后即可收藏歌曲与生成听歌报告</p>
       </div>
 
       <form class="ni-auth-form" id="niRegisterForm" novalidate>
-        <div class="ni-field">
-          <label class="ni-label" for="niNickname">昵称</label>
-          <input class="ni-input" id="niNickname" name="niNickname" type="text"
+        <div class="ni-auth-field">
+          <span class="ni-auth-field__label">昵称</span>
+          <input class="ni-auth-field__input" id="niNickname" name="niNickname" type="text"
                  placeholder="2-16 个字符" maxlength="16" autocomplete="nickname">
-          <p class="ni-field__error" id="niNicknameError"></p>
         </div>
+        <p class="ni-field__error ni-auth-error" id="niNicknameError"></p>
 
-        <div class="ni-field">
-          <label class="ni-label" for="niEmail">邮箱</label>
-          <input class="ni-input" id="niEmail" name="niEmail" type="email"
+        <div class="ni-auth-field">
+          <span class="ni-auth-field__label">邮箱</span>
+          <input class="ni-auth-field__input" id="niEmail" name="niEmail" type="email"
                  placeholder="请输入邮箱" autocomplete="email">
-          <p class="ni-field__error" id="niEmailError"></p>
         </div>
+        <p class="ni-field__error ni-auth-error" id="niEmailError"></p>
 
-        <div class="ni-field">
-          <label class="ni-label" for="niPassword">密码</label>
-          <input class="ni-input" id="niPassword" name="niPassword" type="password"
+        <div class="ni-auth-field">
+          <span class="ni-auth-field__label">密码</span>
+          <input class="ni-auth-field__input" id="niPassword" name="niPassword" type="password"
                  placeholder="至少 6 位" autocomplete="new-password">
-          <p class="ni-field__error" id="niPasswordError"></p>
         </div>
+        <p class="ni-field__error ni-auth-error" id="niPasswordError"></p>
 
-        <div class="ni-field">
-          <label class="ni-label" for="niConfirm">确认密码</label>
-          <input class="ni-input" id="niConfirm" name="niConfirm" type="password"
+        <div class="ni-auth-field">
+          <span class="ni-auth-field__label">确认</span>
+          <input class="ni-auth-field__input" id="niConfirm" name="niConfirm" type="password"
                  placeholder="请再次输入密码" autocomplete="new-password">
-          <p class="ni-field__error" id="niConfirmError"></p>
         </div>
+        <p class="ni-field__error ni-auth-error" id="niConfirmError"></p>
 
-        <button class="ni-btn ni-btn--primary ni-btn--block" id="niSubmitBtn" type="submit">注 册</button>
+        <button class="ni-btn ni-btn--primary ni-btn--block ni-auth-submit" id="niSubmitBtn" type="submit">注 册</button>
 
         <p class="ni-auth-tip" id="niAuthTip"></p>
         <p class="ni-auth-switch">已有账号？<a href="login.html">去登录</a></p>
+
+        <!-- 协议勾选（ref-06/08 底部协议行） -->
+        <label class="ni-auth-agree">
+          <input type="checkbox" id="niAgree">
+          <span>同意 <a>《用户协议》</a>、<a>《隐私政策》</a> 与 <a>《第三方信息共享清单》</a></span>
+        </label>
       </form>
     </main>
   </div>
@@ -64,6 +72,6 @@
   <script src="assets/lib/supabase.js"></script>
   <script src="assets/js/ni-config.js"></script>
   <script src="assets/js/ni-common.js?v=1210"></script>
-  <script src="assets/js/ni-register.js"></script>
+  <script src="assets/js/ni-register.js?v=1211"></script>
 </body>
 </html>

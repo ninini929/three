@@ -313,20 +313,21 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-section-title__more { font-size: 12px; color: var(--ni-text-sub); font-weight: 400; }
 .ni-hidden { display: none !important; }
 
-/* ========== 登录/注册页（T4） ========== */
-.ni-auth-logo { padding: 40px 0 22px; text-align: center; }
-.ni-auth-logo__icon {
-  width: 64px; height: 64px; margin: 0 auto 12px;
-  border-radius: 16px;
-  background: var(--ni-primary); color: #fff;
+/* ========== 登录/注册页（T4，版式对齐 ref-06/ref-08） ========== */
+.ni-page--auth { background: linear-gradient(180deg, #cfe2f9 0%, #e9f2fc 34%, var(--ni-bg) 72%); }
+.ni-auth-hero { padding: 62px 0 30px; text-align: center; }
+.ni-auth-hero__brand { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.ni-auth-hero__logo {
+  width: 54px; height: 54px; border-radius: 16px;
+  background: linear-gradient(150deg, #4d9cf0, #2f6fb8); color: #fff;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: var(--ni-shadow);
+  font-size: 28px; font-weight: 800;
+  box-shadow: 0 6px 16px rgba(47, 111, 184, 0.28);
   animation: ni-pulse 1.6s ease-in-out infinite;
 }
-.ni-auth-logo__icon svg { width: 34px; height: 34px; }
-.ni-auth-logo__name { font-size: 18px; font-weight: 600; }
-.ni-auth-logo__sub { margin-top: 4px; font-size: 12px; color: var(--ni-text-sub); }
-.ni-auth-switch { margin-top: 18px; text-align: center; font-size: 13px; color: var(--ni-text-sub); }
+.ni-auth-hero__name { font-size: 28px; font-weight: 800; color: #2f6fb8; letter-spacing: 2px; }
+.ni-auth-hero__sub { margin-top: 10px; font-size: 12px; color: #6d87a8; }
+.ni-auth-switch { margin-top: 16px; text-align: center; font-size: 13px; color: var(--ni-text-sub); }
 .ni-auth-switch a { color: var(--ni-primary); margin-left: 4px; font-weight: 600; }
 .ni-auth-tip {
   margin-top: 14px; padding: 10px 12px;
@@ -335,7 +336,37 @@ input, select, textarea { font-family: inherit; outline: none; }
   display: none;
 }
 .ni-auth-tip--show { display: block; }
-.ni-auth-form { margin-top: 8px; background: var(--ni-card); border-radius: var(--ni-radius); padding: 16px 12px 20px; box-shadow: var(--ni-shadow); }
+/* 大圆角输入条（ref-08：无边框浅底大圆角） */
+.ni-auth-form { margin: 0 20px; }
+.ni-auth-field {
+  display: flex; align-items: center; gap: 10px;
+  height: 54px; padding: 0 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  box-shadow: 0 1px 6px rgba(47, 111, 184, 0.10);
+  transition: box-shadow 0.2s;
+}
+.ni-auth-field:focus-within { box-shadow: 0 0 0 2px rgba(59, 143, 227, 0.45); }
+.ni-auth-field__label { font-size: 14px; font-weight: 600; color: var(--ni-text); flex-shrink: 0; }
+.ni-auth-field__input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 14px; }
+.ni-auth-error { margin: -6px 6px 10px; }
+.ni-auth-submit { height: 50px; border-radius: 25px; font-size: 17px; letter-spacing: 6px; margin-top: 10px; }
+/* 更多登录方式（ref-06：微信/QQ 演示图标） */
+.ni-auth-3rd { margin-top: 32px; text-align: center; }
+.ni-auth-3rd__title { font-size: 12px; color: #93a7c2; }
+.ni-auth-3rd__icons { margin-top: 14px; display: flex; justify-content: center; gap: 26px; }
+.ni-auth-3rd__btn { width: 44px; height: 44px; border-radius: 50%; transition: transform 0.15s; }
+.ni-auth-3rd__btn:active { transform: scale(0.92); }
+.ni-auth-3rd__btn svg { width: 44px; height: 44px; display: block; }
+/* 协议勾选行 */
+.ni-auth-agree {
+  display: flex; align-items: flex-start; gap: 6px;
+  margin-top: 24px; padding: 0 6px;
+  font-size: 11px; color: #8a99b0; line-height: 1.6;
+  cursor: pointer;
+}
+.ni-auth-agree input { width: 14px; height: 14px; margin-top: 2px; accent-color: var(--ni-primary); flex-shrink: 0; }
+.ni-auth-agree a { color: #4a7fc9; }
 
 /* ========== 全局迷你播放条（还原酷狗底栏上方播放条） ========== */
 .ni-playerbar {

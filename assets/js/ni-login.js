@@ -67,10 +67,22 @@
     if (niSession) niGoAfterLogin();
   });
 
+  /* ---------- 协议勾选 + 第三方登录演示（ref-06/08 版式配套） ---------- */
+  var niAgree = document.getElementById('niAgree');
+  var niWxBtn = document.getElementById('niWxBtn');
+  var niQqBtn = document.getElementById('niQqBtn');
+  if (niWxBtn) niWxBtn.addEventListener('click', function () { niToast('微信登录仅为演示，请使用邮箱登录'); });
+  if (niQqBtn) niQqBtn.addEventListener('click', function () { niToast('QQ 登录仅为演示，请使用邮箱登录'); });
+
   /* ---------- 提交登录 ---------- */
   niForm.addEventListener('submit', function (niEvt) {
     niEvt.preventDefault();
     niTip.classList.remove('ni-auth-tip--show');
+
+    if (niAgree && !niAgree.checked) {
+      niToast('请先勾选同意《用户协议》和《隐私政策》', 'error');
+      return;
+    }
 
     var niOkEmail = niCheckEmail();
     var niOkPwd = niCheckPassword();

@@ -1,8 +1,8 @@
 /**
  * 文件名: assets/js/ni-register.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
  * 说明: 注册页逻辑。Supabase Auth 邮箱+密码注册；实时表单校验
- *       （昵称 2-16 字符 / 邮箱格式 / 密码≥6位 / 两次密码一致）。
+ *       （昵称 2-16 字符 / 邮箱格式 / 密码≥6位 / 两次密码一致）+ 协议勾选。
  *       昵称写入 user_metadata.ni_nickname，登录后由 niSyncProfile 落库 ni_profiles。
  *       兼容“开启邮箱验证”（signUp 无 session）与“自动登录”两种模式。
  *       依赖: supabase.js / ni-config.js / ni-common.js
@@ -97,10 +97,18 @@
     niTip.classList.add('ni-auth-tip--show');
   }
 
+  /* ---------- 协议勾选（ref-06/08 版式配套） ---------- */
+  var niAgree = document.getElementById('niAgree');
+
   /* ---------- 提交注册 ---------- */
   niForm.addEventListener('submit', function (niEvt) {
     niEvt.preventDefault();
     niTip.classList.remove('ni-auth-tip--show');
+
+    if (niAgree && !niAgree.checked) {
+      niToast('请先勾选同意《用户协议》和《隐私政策》', 'error');
+      return;
+    }
 
     // 验收点5: 校验全部通过才发请求
     var niOk =
