@@ -1,11 +1,35 @@
 /**
  * 文件名: assets/js/ni-welfare.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
- * 说明: 福利页逻辑（T16）。填充图标 + 渲染每日任务列表（演示数据，
- *       点「去完成」给轻提示反馈；听歌赚金币卡跳 index）。
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 福利页逻辑（T16）。填充图标 + 渲染每日任务列表；任务领取状态按日期
+ *       写入 localStorage（ni_welfare_claims，P2#15 真交互：刷新/次日不丢、当日不重领）；
+ *       听歌赚金币卡跳 index。
  */
 (function () {
   'use strict';
+
+  var NI_CLAIM_KEY = 'ni_welfare_claims';   // 领取记录 { date:'YYYY-MM-DD', done:[任务序号] }
+
+  /** 读当日领取记录（非当日返回空） */
+  function niGetClaims() {
+    try {
+      var niVal = JSON.parse(localStorage.getItem(NI_CLAIM_KEY) || '{}');
+      var niToday = new Date().toISOString().slice(0, 10);
+      return (niVal && niVal.date === niToday && niVal.done) || [];
+    } catch (e) { return []; }
+  }
+
+  /** 写当日领取记录 */
+  function niSaveClaim(niIdx) {
+    var niDone = niGetClaims();
+    niDone.push(niIdx);
+    try {
+      localStorage.setItem(NI_CLAIM_KEY, JSON.stringify({
+        date: new Date().toISOString().slice(0, 10),
+        done: niDone
+      }));
+    } catch (e) {}
+  }
 
   function niFillIcons() {
     var niIcons = {
@@ -22,16 +46,18 @@
 
   /* ---------- 每日任务列表 ---------- */
   var NI_TASKS = [
-    { niTitle: '浏览福利推荐官 15 秒', niReward: '+100金币', niDone: false },
-    { niTitle: '分享一首歌给好友', niReward: '+200金币', niDone: false },
-    { niTitle: '收听一本听书章节', niReward: '+150金币', niDone: false },
-    { niTitle: '开通/续费会员', niReward: '+3000金币', niDone: false }
+    { niTitle: '浏览福利推荐官 15 秒', niReward: '+100金币' },
+    { niTitle: '分享一首歌给好友', niReward: '+200金币' },
+    { niTitle: '收听一本听书章节', niReward: '+150金币' },
+    { niTitle: '开通/续费会员', niReward: '+3000金币' }
   ];
 
   function niRenderTasks() {
     var niBox = document.getElementById('niTaskList');
+    var niClaims = niGetClaims();          // 当日已领取任务（localStorage 持久化）
     niBox.innerHTML = '';
     NI_TASKS.forEach(function (niTask, niIdx) {
+      var niIsDone = niClaims.indexOf(niIdx) > -1;
       var niRow = document.createElement('div');
       niRow.className = 'ni-taskrow';
       niRow.innerHTML =
@@ -42,10 +68,11 @@
           '<p class="ni-taskrow__title">' + niEscapeHtml(niTask.niTitle) + '</p>' +
           '<p class="ni-taskrow__reward">' + niEscapeHtml(niTask.niReward) + '</p>' +
         '</div>' +
-        '<button class="ni-taskrow__btn">' + (niTask.niDone ? '已完成' : '去完成') + '</button>';
+        '<button class="ni-taskrow__btn' + (niIsDone ? ' ni-taskrow__btn--done' : '') + '">' +
+          (niIsDone ? '已完成' : '去完成') + '</button>';
       niRow.querySelector('.ni-taskrow__btn').addEventListener('click', function () {
-        if (NI_TASKS[niIdx].niDone) { niToast('明天再来吧'); return; }
-        NI_TASKS[niIdx].niDone = true;
+        if (niGetClaims().indexOf(niIdx) > -1) { niToast('今天已完成，明天再来吧'); return; }
+        niSaveClaim(niIdx);                // 领取记录落 localStorage，刷新后仍可见
         this.textContent = '已完成';
         this.classList.add('ni-taskrow__btn--done');
         niToast('任务完成 ' + niTask.niReward);

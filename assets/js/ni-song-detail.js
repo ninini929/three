@@ -93,7 +93,7 @@
         '<div class="ni-playpage__topbar">' +
           '<a class="ni-playpage__topbtn" href="javascript:history.back()" aria-label="收起">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>' +
-          '<span class="ni-playpage__dots"><i></i><i class="on"></i><i></i></span>' +
+          '<span class="ni-playpage__dots"><i></i><i class="ni-on"></i><i></i></span>' +
           '<div class="ni-playpage__topicons">' +
             '<span>免</span>' +
             '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="7" width="10" height="10" rx="2"/><path d="M14 10l6-3v10l-6-3"/></svg></span>' +

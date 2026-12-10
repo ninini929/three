@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <!--
   文件名: welcome.html
-  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
   说明: 欢迎页（T16，还原酷狗 App 启动页 design-ref/ref-09-welcome.jpg）。
         蓝色渐变全屏 + 居中「就是歌多」大字 + 底部酷狗 logo/出品行 + 底部加载条。
-        动画（JS效果）：文字缩放淡入 -> 底部进度条 2.2 秒走满后自动进入 index.html。
-        首次访问标记 sessionStorage.ni_welcomed，首页检测到未标记会先跳到本页。
+        动画（JS效果）：文字缩放淡入 -> 底部进度条 1.1 秒走满后自动进入 index.html。
+        首次访问标记 sessionStorage.ni_welcomed，首页检测到未标记会先跳到本页（每会话仅一次）。
 -->
 <html lang="zh-CN">
 <head>
@@ -33,12 +33,12 @@
       'use strict';
       // 标记本会话已看过欢迎页（首页据此决定是否跳回）
       try { sessionStorage.setItem('ni_welcomed', '1'); } catch (e) {}
-      // 底部加载条动画：CSS 过渡 2.2s 走满，随后进入首页
+      // 底部加载条动画：CSS 过渡 1.1s 走满，随后进入首页（停留约 1.2s，避免误判打不开）
       requestAnimationFrame(function () {
         var niBar = document.getElementById('niWelcomeBar');
         if (niBar) niBar.style.width = '100%';
       });
-      setTimeout(function () { location.replace('index.html'); }, 2300);
+      setTimeout(function () { location.replace('index.html'); }, 1200);
     })();
   </script>
 </body>

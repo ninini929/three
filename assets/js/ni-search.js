@@ -64,6 +64,31 @@
         return;
       }
       niResultsEl.innerHTML = '';
+      // 分类 tab（P2#14）：全部/歌曲/歌手/歌单，带每类总数
+      var niTabData = [
+        { niType: 'all', niLabel: '全部', niCount: niSongs.length + niSingers.length + niPlaylists.length },
+        { niType: 'songs', niLabel: '歌曲', niCount: niSongs.length },
+        { niType: 'singers', niLabel: '歌手', niCount: niSingers.length },
+        { niType: 'playlists', niLabel: '歌单', niCount: niPlaylists.length }
+      ].filter(function (niT) { return niT.niType === 'all' || niT.niCount > 0; });
+      var niTabBar = document.createElement('div');
+      niTabBar.className = 'ni-tabs ni-searchtabs';
+      niTabBar.innerHTML = niTabData.map(function (niT, niI) {
+        return '<span class="ni-tab' + (niI === 0 ? ' ni-tab--active' : '') +
+          '" data-ni-type="' + niT.niType + '">' + niT.niLabel + ' ' + niT.niCount + '</span>';
+      }).join('');
+      niResultsEl.appendChild(niTabBar);
+      niTabBar.querySelectorAll('.ni-tab').forEach(function (niTab) {
+        niTab.addEventListener('click', function () {
+          niTabBar.querySelectorAll('.ni-tab').forEach(function (niT) { niT.classList.remove('ni-tab--active'); });
+          this.classList.add('ni-tab--active');
+          var niType = this.getAttribute('data-ni-type');
+          niResultsEl.querySelectorAll('.ni-secresult').forEach(function (niSec) {
+            niSec.classList.toggle('ni-hidden',
+              niType !== 'all' && niSec.getAttribute('data-ni-type') !== niType);
+          });
+        });
+      });
       if (niSongs.length) niRenderSongs(niSongs);
       if (niSingers.length) niRenderSingers(niSingers);
       if (niPlaylists.length) niRenderPlaylists(niPlaylists);
@@ -82,6 +107,7 @@
   function niRenderSongs(niSongs) {
     var niSec = document.createElement('div');
     niSec.className = 'ni-secresult';
+    niSec.setAttribute('data-ni-type', 'songs');
     niSec.appendChild(niSecTitle('歌曲'));
     niSongs.forEach(function (niSong) {
       var niSinger = (niSong.ni_singers && niSong.ni_singers.ni_name) || '未知歌手';
@@ -102,6 +128,7 @@
   function niRenderSingers(niSingers) {
     var niSec = document.createElement('div');
     niSec.className = 'ni-secresult';
+    niSec.setAttribute('data-ni-type', 'singers');
     niSec.appendChild(niSecTitle('歌手'));
     niSingers.forEach(function (niS) {
       var niRow = document.createElement('a');
@@ -121,6 +148,7 @@
   function niRenderPlaylists(niPlaylists) {
     var niSec = document.createElement('div');
     niSec.className = 'ni-secresult';
+    niSec.setAttribute('data-ni-type', 'playlists');
     niSec.appendChild(niSecTitle('歌单'));
     niPlaylists.forEach(function (niP) {
       var niRow = document.createElement('a');

@@ -367,6 +367,8 @@ input, select, textarea { font-family: inherit; outline: none; }
 }
 .ni-auth-agree input { width: 14px; height: 14px; margin-top: 2px; accent-color: var(--ni-primary); flex-shrink: 0; }
 .ni-auth-agree a { color: #4a7fc9; }
+/* 登录/注册页底部版权行 */
+.ni-auth-copyright { margin: 26px 0 4px; text-align: center; font-size: 11px; color: #9db0c9; }
 
 /* ========== 全局迷你播放条（还原酷狗底栏上方播放条） ========== */
 .ni-playerbar {
@@ -939,7 +941,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-welcome__bar i {
   display: block; width: 0; height: 100%; border-radius: 3px;
   background: #ffffff;
-  transition: width 2.2s linear;
+  transition: width 1.1s linear;
 }
 
 /* ========== 首页编辑精选网格（还原 ref-14 编辑精选） ========== */
@@ -992,7 +994,7 @@ input, select, textarea { font-family: inherit; outline: none; }
   display: inline-block; width: 5px; height: 5px; border-radius: 50%;
   background: rgba(255, 255, 255, 0.4); margin-left: 4px;
 }
-.ni-libbanner__dots i.on { width: 12px; border-radius: 3px; background: #ffffff; }
+.ni-libbanner__dots i.ni-on { width: 12px; border-radius: 3px; background: #ffffff; }
 .ni-quickrow {
   display: flex; justify-content: space-between;
   padding: 16px 4px 6px;
@@ -1569,7 +1571,7 @@ input, select, textarea { font-family: inherit; outline: none; }
   border: 1px solid #c8d0da; color: #98a2b0;
   display: flex; align-items: center; justify-content: center;
 }
-.ni-moneysteps i.on { border-color: #e89a2e; color: #e89a2e; }
+.ni-moneysteps i.ni-on { border-color: #e89a2e; color: #e89a2e; }
 .ni-moneysteps i + i { margin-left: 60px; }
 .ni-moneysteps i:first-child + i { position: relative; }
 
@@ -1808,7 +1810,7 @@ input, select, textarea { font-family: inherit; outline: none; }
   display: inline-block; width: 5px; height: 5px; border-radius: 50%;
   background: rgba(255, 255, 255, 0.4); margin: 0 3px;
 }
-.ni-playpage__dots i.on { width: 14px; border-radius: 3px; background: #ffffff; }
+.ni-playpage__dots i.ni-on { width: 14px; border-radius: 3px; background: #ffffff; }
 .ni-playpage__topicons { display: flex; align-items: center; }
 .ni-playpage__topicons span {
   width: 24px; height: 24px; margin-left: 14px;
