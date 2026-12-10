@@ -1,8 +1,8 @@
 /**
  * 文件名: assets/js/ni-library.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
- * 说明: 乐库页逻辑（T16）。填充静态图标 + 编辑精选随机歌曲卡（Supabase 真实数据，
- *       Fisher-Yates 洗牌，每次进入不同）。点击卡片写入全局播放条。
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 乐库页逻辑（T16）。填充静态图标 + 编辑精选随机歌曲卡（ni-api 统一接口真实数据，
+ *       P1#5 方案A；Fisher-Yates 洗牌，每次进入不同）。点击卡片写入全局播放条。
  */
 (function () {
   'use strict';
@@ -38,16 +38,13 @@
   function niLoadGrid() {
     var niBox = document.getElementById('niLibGrid');
     niBox.innerHTML = '<div class="ni-empty">加载中…</div>';
-    window.NI_SB.from('ni_songs')
-      .select('ni_id,ni_title,ni_cover,ni_audio,ni_play_count,ni_singers(ni_name)')
-      .limit(60)
-      .then(function (niRes) {
-        if (niRes.error || !niRes.data || !niRes.data.length) {
-          niBox.innerHTML = '<div class="ni-empty">歌曲数据加载失败，请稍后重试</div>';
-          return;
-        }
-        niBox.innerHTML = '';
-        niShuffle(niRes.data).slice(0, 9).forEach(function (niSong) {
+    niApiFn('list', 'songs', { page: 1, page_size: 60 }).then(function (niRes) {
+      if (niRes.code !== 0 || !niRes.data.list || !niRes.data.list.length) {
+        niBox.innerHTML = '<div class="ni-empty">歌曲数据加载失败，请稍后重试</div>';
+        return;
+      }
+      niBox.innerHTML = '';
+      niShuffle(niRes.data.list).slice(0, 9).forEach(function (niSong) {
           var niSinger = (niSong.ni_singers && niSong.ni_singers.ni_name) || '未知歌手';
           var niWan = Math.round((niSong.ni_play_count || 0) / 10000);
           var niCard = document.createElement('div');

@@ -1,7 +1,8 @@
 /**
  * 文件名: assets/js/ni-common.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-05
- * 说明: 全站公共 JS。统一 API 封装、登录态(token)、页头/页脚注入、返回顶部、
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 全站公共 JS。统一 API 封装（niApi + 公开数据统一入口 niApiFn→ni-api
+ *       Edge Function）、登录态(token)、页头/页脚注入、返回顶部、
  *       防抖、轻提示、URL 传参解析等工具。所有函数/变量 ni 前缀。
  *       页面用法: <body data-ni-title="首页" data-ni-nav="index"> 并引入本文件。
  */
@@ -162,6 +163,20 @@
           return { code: 500, message: '服务繁忙，请稍后再试', data: null };
         });
       });
+  }
+
+  /**
+   * 公开数据统一入口（P1#5 方案A）：全部公开读取走 ni-api Edge Function，
+   * 统一响应 {code,message,data}。list/search → data:{list,total,page,page_size}；
+   * detail → data:{item,songs?}。页面不再直接 .from() PostgREST。
+   * 用法: niApiFn('list','songs',{page:1,page_size:10,ni_category:'华语流行',kw:'…'})
+   *       niApiFn('detail','songs',{ni_id:1}) / niApiFn('search','singers',{kw:'…',limit:6})
+   */
+  function niApiFn(niAction, niEntity, niParams) {
+    return niApi((window.NI_SUPABASE_URL || '') + '/functions/v1/ni-api', {
+      method: 'POST',
+      body: { ni_action: niAction, ni_entity: niEntity, ni_params: niParams || {} }
+    });
   }
 
   /* ================= 工具函数 ================= */
@@ -449,6 +464,7 @@
 
   // 挂到 window 供页面脚本使用
   window.niApi = niApi;
+  window.niApiFn = niApiFn;
   window.niGetToken = niGetToken;
   window.niGetUser = niGetUser;
   window.niSetAuth = niSetAuth;

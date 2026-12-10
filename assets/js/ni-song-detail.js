@@ -49,25 +49,21 @@
     return String(niNum);
   }
 
-  /* ---------- 加载歌曲 ---------- */
+  /* ---------- 加载歌曲（统一接口，P1#5 方案A） ---------- */
   function niLoadSong() {
     var niId = niQuery('id');
     if (!niId) {
       niShowError('缺少歌曲 id 参数，请从列表页进入');
       return;
     }
-    window.NI_SB.from('ni_songs')
-      .select('ni_id,ni_title,ni_cover,ni_audio,ni_album,ni_category,ni_duration,ni_play_count,ni_lyric,ni_singers(ni_id,ni_name)')
-      .eq('ni_id', niId)
-      .maybeSingle()
-      .then(function (niRes) {
-        if (niRes.error || !niRes.data) {
-          niShowError('歌曲不存在或已下架（id=' + niEscapeHtml(niId) + '）');
-          return;
-        }
-        niSong = niRes.data;
-        niRenderPage();
-      });
+    niApiFn('detail', 'songs', { ni_id: niId }).then(function (niRes) {
+      if (niRes.code !== 0 || !niRes.data || !niRes.data.item) {
+        niShowError(niRes.message || ('歌曲不存在或已下架（id=' + niEscapeHtml(niId) + '）'));
+        return;
+      }
+      niSong = niRes.data.item;
+      niRenderPage();
+    });
   }
 
   function niShowError(niMsg) {
@@ -175,25 +171,21 @@
       ni_audio: niSong.ni_audio
     });
 
-    // 队列保障：队列中没有这首歌时，用全曲库生成队列（供播放列表页/上下一曲）
+    // 队列保障：队列中没有这首歌时，用全曲库生成队列（统一接口取全量，供播放列表页/上下一曲）
     var niHasSong = niGetQueue().some(function (s) { return s.ni_id === niSong.ni_id; });
     if (!niHasSong) {
-      window.NI_SB.from('ni_songs')
-        .select('ni_id,ni_title,ni_cover,ni_audio,ni_singers(ni_name)')
-        .order('ni_id')
-        .limit(200)
-        .then(function (niQRes) {
-          var niQueue = (niQRes.data || []).map(function (s) {
-            return {
-              ni_id: s.ni_id,
-              ni_title: s.ni_title,
-              ni_singer: (s.ni_singers && s.ni_singers.ni_name) || '未知歌手',
-              ni_cover: s.ni_cover,
-              ni_audio: s.ni_audio
-            };
-          });
-          if (niQueue.length) niSetQueue(niQueue, '乐库');
+      niApiFn('list', 'songs', { page: 1, page_size: 100 }).then(function (niQRes) {
+        var niQueue = ((niQRes.code === 0 && niQRes.data.list) || []).map(function (s) {
+          return {
+            ni_id: s.ni_id,
+            ni_title: s.ni_title,
+            ni_singer: (s.ni_singers && s.ni_singers.ni_name) || '未知歌手',
+            ni_cover: s.ni_cover,
+            ni_audio: s.ni_audio
+          };
         });
+        if (niQueue.length) niSetQueue(niQueue, '乐库');
+      });
     }
 
     // 操作行反馈

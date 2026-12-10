@@ -1,8 +1,8 @@
 /**
  * 文件名: assets/js/ni-playlist-detail.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
- * 说明: 歌单详情页逻辑（T7）。URL ?id=N 加载 ni_playlists 资料与曲目
- *       （ni_playlist_songs join ni_songs，按 ni_sort 排序），曲目行跳 song-detail.html?id=N。
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 歌单详情页逻辑（T7）。URL ?id=N 经 ni-api 统一接口加载歌单资料与曲目
+ *       （P1#5 方案A，按 ni_sort 排序），曲目行跳 song-detail.html?id=N。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
 (function () {
@@ -11,22 +11,18 @@
   var niHeadEl = document.getElementById('niDetailBody');
   var niListEl = document.getElementById('niSongList');
 
-  /* ---------- 加载歌单 ---------- */
+  /* ---------- 加载歌单（统一接口：详情+曲目一次返回） ---------- */
   function niLoadPlaylist() {
     var niId = niQuery('id');
     if (!niId) { niShowError('缺少歌单 id 参数，请从歌单列表进入'); return; }
-    window.NI_SB.from('ni_playlists')
-      .select('*')
-      .eq('ni_id', niId)
-      .maybeSingle()
-      .then(function (niRes) {
-        if (niRes.error || !niRes.data) {
-          niShowError('歌单不存在（id=' + niEscapeHtml(niId) + '）');
-          return;
-        }
-        niRenderHead(niRes.data);
-        niLoadSongs(niRes.data.ni_id);
-      });
+    niApiFn('detail', 'playlists', { ni_id: niId }).then(function (niRes) {
+      if (niRes.code !== 0 || !niRes.data || !niRes.data.item) {
+        niShowError(niRes.message || ('歌单不存在（id=' + niEscapeHtml(niId) + '）'));
+        return;
+      }
+      niRenderHead(niRes.data.item);
+      niRenderSongs(niRes.data.songs || []);
+    });
   }
 
   function niShowError(niMsg) {
@@ -50,24 +46,14 @@
       '</div>';
   }
 
-  /* ---------- 加载曲目（join 排序） ---------- */
-  function niLoadSongs(niPlaylistId) {
-    window.NI_SB.from('ni_playlist_songs')
-      .select('ni_sort,ni_songs(ni_id,ni_title,ni_cover,ni_audio,ni_category,ni_singers(ni_name))')
-      .eq('ni_playlist_id', niPlaylistId)
-      .order('ni_sort', { ascending: true })
-      .then(function (niRes) {
-        if (niRes.error) {
-          niListEl.innerHTML = '<div class="ni-empty">曲目加载失败：' + niEscapeHtml(niRes.error.message) + '</div>';
-          return;
-        }
-        var niRows = (niRes.data || []).map(function (niR) { return niR.ni_songs; }).filter(Boolean);
-        if (!niRows.length) {
-          niListEl.innerHTML = '<div class="ni-empty">该歌单暂无曲目</div>';
-          return;
-        }
-        niListEl.innerHTML = '';
-        niRows.forEach(function (niSong, niIdx) {
+  /* ---------- 渲染曲目列表 ---------- */
+  function niRenderSongs(niRows) {
+    if (!niRows.length) {
+      niListEl.innerHTML = '<div class="ni-empty">该歌单暂无曲目</div>';
+      return;
+    }
+    niListEl.innerHTML = '';
+    niRows.forEach(function (niSong, niIdx) {
           var niSinger = (niSong.ni_singers && niSong.ni_singers.ni_name) || '未知歌手';
           var niRow = document.createElement('a');
           niRow.className = 'ni-songrow ni-anim-fade';
@@ -80,8 +66,7 @@
               '<p class="ni-songrow__singer">' + niEscapeHtml(niSinger) + '</p>' +
             '</div>';
           niListEl.appendChild(niRow);
-        });
-      });
+    });
   }
 
   niLoadPlaylist();

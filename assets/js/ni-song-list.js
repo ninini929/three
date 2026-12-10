@@ -1,8 +1,8 @@
 /**
  * 文件名: assets/js/ni-song-list.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
  * 说明: 乐库列表页逻辑（T6）。分类 tab（JS效果②）+ 防抖搜索（JS效果③）+ 分页。
- *       查询 ni_songs join ni_singers，按播放量排序；支持 URL 传参 ?tab=类别。
+ *       数据统一走 ni-api Edge Function（P1#5 方案A），按播放量排序；URL 传参 ?tab=类别。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
 (function () {
@@ -39,27 +39,24 @@
     });
   }
 
-  /* ---------- 加载列表（分页 + 过滤 + 搜索） ---------- */
+  /* ---------- 加载列表（统一接口：分页 + 过滤 + 搜索） ---------- */
   function niLoad() {
     niListEl.innerHTML = '<div class="ni-empty">加载中…</div>';
-    var niFrom = (niState.niPage - 1) * NI_PAGE_SIZE;
-    var niQ = window.NI_SB
-      .from('ni_songs')
-      .select('ni_id,ni_title,ni_cover,ni_audio,ni_category,ni_singers(ni_name)', { count: 'exact' });
-    if (niState.niTab !== '全部') niQ = niQ.eq('ni_category', niState.niTab);
-    if (niState.niKw) niQ = niQ.ilike('ni_title', '*' + niState.niKw + '*');
-    niQ.order('ni_play_count', { ascending: false })
-      .range(niFrom, niFrom + NI_PAGE_SIZE - 1)
-      .then(function (niRes) {
-        if (niRes.error) {
-          niListEl.innerHTML = '<div class="ni-empty">加载失败：' + niEscapeHtml(niRes.error.message) + '</div>';
-          niRenderPager();
-          return;
-        }
-        niState.niTotal = niRes.count || 0;
-        niRenderList(niRes.data || []);
+    niApiFn('list', 'songs', {
+      page: niState.niPage,
+      page_size: NI_PAGE_SIZE,
+      ni_category: niState.niTab === '全部' ? '' : niState.niTab,
+      kw: niState.niKw
+    }).then(function (niRes) {
+      if (niRes.code !== 0) {
+        niListEl.innerHTML = '<div class="ni-empty">加载失败：' + niEscapeHtml(niRes.message || '未知错误') + '</div>';
         niRenderPager();
-      });
+        return;
+      }
+      niState.niTotal = niRes.data.total || 0;
+      niRenderList(niRes.data.list || []);
+      niRenderPager();
+    });
   }
 
   function niRenderList(niSongs) {

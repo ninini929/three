@@ -1,7 +1,7 @@
 /**
  * 文件名: assets/js/ni-index.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
- * 说明: 首页逻辑。热门歌曲列表走 Supabase 真实数据（ni_songs join ni_singers），
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 首页逻辑。热门歌曲走 ni-api 统一接口真实数据（P1#5 方案A），
  *       收藏切换（JS效果⑤，未登录跳登录页），活动卡自动轮播（JS效果①），
  *       默认播放歌曲写入全局播放条。依赖 ni-common.js 的 NI_SB 工具。
  */
@@ -55,17 +55,13 @@
   function niLoadHotSongs() {
     var niBox = document.getElementById('niHotSongs');
     niBox.innerHTML = '<div class="ni-empty">加载中…</div>';
-    window.NI_SB.from('ni_songs')
-      .select('ni_id,ni_title,ni_cover,ni_audio,ni_category,ni_singers(ni_name)')
-      .order('ni_play_count', { ascending: false })
-      .limit(12)
-      .then(function (niRes) {
-        if (niRes.error || !niRes.data || !niRes.data.length) {
-          niBox.innerHTML = '<div class="ni-empty">歌曲数据加载失败，请稍后重试</div>';
-          return;
-        }
-        niRenderHotSongs(niBox, niShuffle(niRes.data).slice(0, 4));
-      });
+    niApiFn('list', 'songs', { page: 1, page_size: 12 }).then(function (niRes) {
+      if (niRes.code !== 0 || !niRes.data.list || !niRes.data.list.length) {
+        niBox.innerHTML = '<div class="ni-empty">歌曲数据加载失败，请稍后重试</div>';
+        return;
+      }
+      niRenderHotSongs(niBox, niShuffle(niRes.data.list).slice(0, 4));
+    });
   }
 
   function niRenderHotSongs(niBox, niSongs) {
@@ -120,16 +116,13 @@
     var niBox = document.getElementById('niEditorGrid');
     if (!niBox) return;
     niBox.innerHTML = '<div class="ni-empty">加载中…</div>';
-    window.NI_SB.from('ni_songs')
-      .select('ni_id,ni_title,ni_cover,ni_audio,ni_play_count,ni_singers(ni_name)')
-      .limit(60)
-      .then(function (niRes) {
-        if (niRes.error || !niRes.data || !niRes.data.length) {
-          niBox.innerHTML = '<div class="ni-empty">数据加载失败</div>';
-          return;
-        }
-        niBox.innerHTML = '';
-        niShuffle(niRes.data).slice(0, 6).forEach(function (niSong) {
+    niApiFn('list', 'songs', { page: 1, page_size: 60 }).then(function (niRes) {
+      if (niRes.code !== 0 || !niRes.data.list || !niRes.data.list.length) {
+        niBox.innerHTML = '<div class="ni-empty">数据加载失败</div>';
+        return;
+      }
+      niBox.innerHTML = '';
+      niShuffle(niRes.data.list).slice(0, 6).forEach(function (niSong) {
           var niSinger = (niSong.ni_singers && niSong.ni_singers.ni_name) || '未知歌手';
           var niWan = Math.round((niSong.ni_play_count || 0) / 10000);
           var niCard = document.createElement('div');

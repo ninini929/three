@@ -1,8 +1,8 @@
 /**
  * 文件名: assets/js/ni-singer-detail.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
- * 说明: 歌手详情页逻辑（T7）。URL ?id=N 加载 ni_singers 资料与 ni_songs 歌曲列表，
- *       歌曲行点击跳 song-detail.html?id=N（URL 传参铁律8）。
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 歌手详情页逻辑（T7）。URL ?id=N 经 ni-api 统一接口加载歌手资料与歌曲列表
+ *       （P1#5 方案A），歌曲行跳 song-detail.html?id=N（URL 传参铁律8）。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
 (function () {
@@ -12,22 +12,18 @@
   var niHeadEl = document.getElementById('niDetailBody');
   var niListEl = document.getElementById('niSongList');
 
-  /* ---------- 加载歌手 ---------- */
+  /* ---------- 加载歌手（统一接口：详情+歌曲一次返回） ---------- */
   function niLoadSinger() {
     var niId = niQuery('id');
     if (!niId) { niShowError('缺少歌手 id 参数，请从歌手列表进入'); return; }
-    window.NI_SB.from('ni_singers')
-      .select('*')
-      .eq('ni_id', niId)
-      .maybeSingle()
-      .then(function (niRes) {
-        if (niRes.error || !niRes.data) {
-          niShowError('歌手不存在（id=' + niEscapeHtml(niId) + '）');
-          return;
-        }
-        niRenderHead(niRes.data);
-        niLoadSongs(niRes.data.ni_id);
-      });
+    niApiFn('detail', 'singers', { ni_id: niId }).then(function (niRes) {
+      if (niRes.code !== 0 || !niRes.data || !niRes.data.item) {
+        niShowError(niRes.message || ('歌手不存在（id=' + niEscapeHtml(niId) + '）'));
+        return;
+      }
+      niRenderHead(niRes.data.item);
+      niRenderSongs(niRes.data.songs || []);
+    });
   }
 
   function niShowError(niMsg) {
@@ -52,40 +48,34 @@
       '</div>';
   }
 
-  /* ---------- 加载歌手歌曲 ---------- */
-  function niLoadSongs(niSingerId) {
-    window.NI_SB.from('ni_songs')
-      .select('ni_id,ni_title,ni_cover,ni_audio,ni_category,ni_singers(ni_name)')
-      .eq('ni_singer_id', niSingerId)
-      .order('ni_play_count', { ascending: false })
-      .then(function (niRes) {
-        if (niRes.error || !niRes.data || !niRes.data.length) {
-          niListEl.innerHTML = '<div class="ni-empty">该歌手暂无歌曲</div>';
-          return;
-        }
-        niListEl.innerHTML = '';
-        niRes.data.forEach(function (niSong, niIdx) {
-          var niRow = document.createElement('a');
-          niRow.className = 'ni-songrow ni-anim-fade';
-          niRow.href = 'song-detail.html?id=' + niSong.ni_id;
-          niRow.innerHTML =
-            '<img class="ni-songrow__cover" src="' + niSong.ni_cover + '" alt="封面">' +
-            '<div class="ni-songrow__info">' +
-              '<p class="ni-songrow__title">' + niEscapeHtml(niSong.ni_title) +
-                '<span class="ni-songrow__tag">"' + NI_TAG_POOL[niIdx % NI_TAG_POOL.length] + '"</span></p>' +
-              '<p class="ni-songrow__singer">' + niEscapeHtml(niSong.ni_category) + '</p>' +
-            '</div>';
-          niListEl.appendChild(niRow);
-        });
-        // 补收藏红心按钮（跳转页为主入口，这里只展示收藏状态）
-        niListEl.querySelectorAll('.ni-songrow').forEach(function (niRow) {
-          var niBtn = document.createElement('span');
-          niBtn.className = 'ni-songrow__fav';
-          niBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.5 7.4 3.7 4.5 6.9 4.5c2 0 3.6 1.1 4.6 2.7a5.5 5.5 0 0 1 4.6-2.7c3.2 0 5.4 2.9 4.2 6.2C19.5 15.4 12 20 12 20z"/></svg>';
-          niRow.appendChild(niBtn);
-        });
-        niMarkSongFavs(niListEl, niRes.data);
-      });
+  /* ---------- 渲染歌手歌曲列表 ---------- */
+  function niRenderSongs(niSongs) {
+    if (!niSongs.length) {
+      niListEl.innerHTML = '<div class="ni-empty">该歌手暂无歌曲</div>';
+      return;
+    }
+    niListEl.innerHTML = '';
+    niSongs.forEach(function (niSong, niIdx) {
+      var niRow = document.createElement('a');
+      niRow.className = 'ni-songrow ni-anim-fade';
+      niRow.href = 'song-detail.html?id=' + niSong.ni_id;
+      niRow.innerHTML =
+        '<img class="ni-songrow__cover" src="' + niSong.ni_cover + '" alt="封面">' +
+        '<div class="ni-songrow__info">' +
+          '<p class="ni-songrow__title">' + niEscapeHtml(niSong.ni_title) +
+            '<span class="ni-songrow__tag">"' + NI_TAG_POOL[niIdx % NI_TAG_POOL.length] + '"</span></p>' +
+          '<p class="ni-songrow__singer">' + niEscapeHtml(niSong.ni_category) + '</p>' +
+        '</div>';
+      niListEl.appendChild(niRow);
+    });
+    // 补收藏红心按钮（跳转页为主入口，这里只展示收藏状态）
+    niListEl.querySelectorAll('.ni-songrow').forEach(function (niRow) {
+      var niBtn = document.createElement('span');
+      niBtn.className = 'ni-songrow__fav';
+      niBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-9.3-9.3C1.5 7.4 3.7 4.5 6.9 4.5c2 0 3.6 1.1 4.6 2.7a5.5 5.5 0 0 1 4.6-2.7c3.2 0 5.4 2.9 4.2 6.2C19.5 15.4 12 20 12 20z"/></svg>';
+      niRow.appendChild(niBtn);
+    });
+    niMarkSongFavs(niListEl, niSongs);
   }
 
   niLoadSinger();

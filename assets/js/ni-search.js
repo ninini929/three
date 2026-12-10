@@ -1,9 +1,9 @@
 /**
  * 文件名: assets/js/ni-search.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
- * 说明: 搜索页逻辑（T8）。防抖搜索（JS效果③）：并行查询 ni_songs（标题）/
- *       ni_singers（名字）/ ni_playlists（标题）三区渲染；结果行跳对应详情页。
- *       AI 搜歌入口 T9 上线后跳 ai.html。
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 搜索页逻辑（T8）。防抖搜索（JS效果③）：并行调用 ni-api 统一接口搜索
+ *       ni_songs / ni_singers / ni_playlists 三区渲染（P1#5 方案A）；结果行跳对应详情页。
+ *       AI 搜歌入口跳 ai.html。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
 (function () {
@@ -37,7 +37,7 @@
     location.href = 'ai.html';
   });
 
-  /* ---------- 搜索（先查歌手拿 id，歌曲按标题或歌手匹配） ---------- */
+  /* ---------- 搜索（统一接口：并行搜歌曲/歌手/歌单三实体） ---------- */
   function niDoSearch(niKw) {
     if (!niKw) {
       niHotsEl.classList.remove('ni-hidden');
@@ -47,48 +47,26 @@
     niHotsEl.classList.add('ni-hidden');
     niResultsEl.innerHTML = '<div class="ni-empty">搜索中…</div>';
 
-    // kw 清理（or 条件不含逗号/括号字符，避免破坏语法）
-    var niSafeKw = niKw.replace(/[,()]/g, '');
-
     Promise.all([
-      window.NI_SB.from('ni_singers')
-        .select('ni_id,ni_name,ni_avatar,ni_region')
-        .ilike('ni_name', '*' + niKw + '*')
-        .limit(6),
-      window.NI_SB.from('ni_playlists')
-        .select('ni_id,ni_title,ni_cover,ni_category')
-        .ilike('ni_title', '*' + niKw + '*')
-        .limit(6)
+      niApiFn('search', 'songs', { kw: niKw, limit: 10 }),
+      niApiFn('search', 'singers', { kw: niKw, limit: 6 }),
+      niApiFn('search', 'playlists', { kw: niKw, limit: 6 })
     ]).then(function (niArr) {
-      var niSingers = niArr[0].data || [];
-      var niPlaylists = niArr[1].data || [];
-
-      // 歌曲：标题匹配 或 属于匹配到的歌手（同表 or）
-      var niOr = ['ni_title.ilike.*' + niSafeKw + '*'];
-      var niIds = niSingers.map(function (niS) { return niS.ni_id; });
-      if (niIds.length) niOr.push('ni_singer_id.in.(' + niIds.join(',') + ')');
-
-      return window.NI_SB.from('ni_songs')
-        .select('ni_id,ni_title,ni_cover,ni_audio,ni_category,ni_singers(ni_name)')
-        .or(niOr.join(','))
-        .order('ni_play_count', { ascending: false })
-        .limit(10)
-        .then(function (niSongsRes) {
-          // 评审修复#2：查询失败时明确提示，不伪装成无结果（评审问题#2）
-          if (niSongsRes.error) {
-            niResultsEl.innerHTML = '<div class="ni-empty">搜索失败，请稍后重试</div>';
-            return;
-          }
-          var niSongs = niSongsRes.data || [];
-          if (!niSongs.length && !niSingers.length && !niPlaylists.length) {
-            niResultsEl.innerHTML = '<div class="ni-empty">没有找到与「' + niEscapeHtml(niKw) + '」相关的内容</div>';
-            return;
-          }
-          niResultsEl.innerHTML = '';
-          if (niSongs.length) niRenderSongs(niSongs);
-          if (niSingers.length) niRenderSingers(niSingers);
-          if (niPlaylists.length) niRenderPlaylists(niPlaylists);
-        });
+      var niSongs = (niArr[0].code === 0 && niArr[0].data.list) || [];
+      var niSingers = (niArr[1].code === 0 && niArr[1].data.list) || [];
+      var niPlaylists = (niArr[2].code === 0 && niArr[2].data.list) || [];
+      if (niArr[0].code !== 0 && niArr[1].code !== 0 && niArr[2].code !== 0) {
+        niResultsEl.innerHTML = '<div class="ni-empty">搜索失败，请稍后重试</div>';
+        return;
+      }
+      if (!niSongs.length && !niSingers.length && !niPlaylists.length) {
+        niResultsEl.innerHTML = '<div class="ni-empty">没有找到与「' + niEscapeHtml(niKw) + '」相关的内容</div>';
+        return;
+      }
+      niResultsEl.innerHTML = '';
+      if (niSongs.length) niRenderSongs(niSongs);
+      if (niSingers.length) niRenderSingers(niSingers);
+      if (niPlaylists.length) niRenderPlaylists(niPlaylists);
     }).catch(function () {
       niResultsEl.innerHTML = '<div class="ni-empty">网络异常，请稍后重试</div>';
     });

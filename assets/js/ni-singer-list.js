@@ -1,8 +1,8 @@
 /**
  * 文件名: assets/js/ni-singer-list.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
  * 说明: 歌手列表页逻辑（T6）。地区 tab（JS效果②）+ 防抖搜索（JS效果③）+ 分页，
- *       2 列头像网格。查询 ni_singers；详情入口 T7 上线后跳 singer-detail.html?id=N。
+ *       2 列头像网格。数据统一走 ni-api Edge Function（P1#5）；详情跳 singer-detail.html?id=N。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
 (function () {
@@ -38,27 +38,24 @@
     });
   }
 
-  /* ---------- 加载列表 ---------- */
+  /* ---------- 加载列表（统一接口） ---------- */
   function niLoad() {
     niListEl.innerHTML = '<div class="ni-empty" style="grid-column:1/-1">加载中…</div>';
-    var niFrom = (niState.niPage - 1) * NI_PAGE_SIZE;
-    var niQ = window.NI_SB
-      .from('ni_singers')
-      .select('ni_id,ni_name,ni_avatar,ni_region', { count: 'exact' });
-    if (niState.niTab !== '全部') niQ = niQ.eq('ni_region', niState.niTab);
-    if (niState.niKw) niQ = niQ.ilike('ni_name', '*' + niState.niKw + '*');
-    niQ.order('ni_id', { ascending: true })
-      .range(niFrom, niFrom + NI_PAGE_SIZE - 1)
-      .then(function (niRes) {
-        if (niRes.error) {
-          niListEl.innerHTML = '<div class="ni-empty" style="grid-column:1/-1">加载失败：' + niEscapeHtml(niRes.error.message) + '</div>';
-          niRenderPager();
-          return;
-        }
-        niState.niTotal = niRes.count || 0;
-        niRenderList(niRes.data || []);
+    niApiFn('list', 'singers', {
+      page: niState.niPage,
+      page_size: NI_PAGE_SIZE,
+      ni_region: niState.niTab === '全部' ? '' : niState.niTab,
+      kw: niState.niKw
+    }).then(function (niRes) {
+      if (niRes.code !== 0) {
+        niListEl.innerHTML = '<div class="ni-empty" style="grid-column:1/-1">加载失败：' + niEscapeHtml(niRes.message || '未知错误') + '</div>';
         niRenderPager();
-      });
+        return;
+      }
+      niState.niTotal = niRes.data.total || 0;
+      niRenderList(niRes.data.list || []);
+      niRenderPager();
+    });
   }
 
   function niRenderList(niSingers) {
