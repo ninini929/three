@@ -8,7 +8,7 @@
  *       点击封面页歌词条/页点 → 进入歌词页；点击歌词页 ↓ 按钮/页点 → 返回封面页。
  *       播放器：播放/暂停 + 进度条（timeupdate 推进/点击跳转）+ 时长显示 + ended 复位；
  *       上一曲/下一曲走播放队列（niSkipSong）；
- *       样音 < 15s 时按比例映射歌词时间轴；原版 30 秒试听按真实时间轴同步；
+ *       样音/试听片段时长小于歌词时间轴时按播放进度等比例映射（进度与歌词滚动对齐）；
  *       操作行红心/评论角标由 ni_play_count 派生；登录态播放写 ni_play_logs；红心收藏。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
@@ -260,10 +260,12 @@
   }
 
   /**
-   * 歌词滚动同步（JS效果⑤）：按播放时间定位当前行。
+   * 歌词滚动同步（JS效果⑤）：进度与歌词滚动保持一致。
+   * 原版试听为 30 秒片段、歌词时间轴覆盖整首（3-5 分钟）：当歌词时间轴超出音频
+   * 时长时，按播放进度等比例映射到歌词时间轴——进度条走到 p%，歌词同步滚到整首
+   * 的 p% 处，两者始终对齐（完整原曲按真实时间轴同步，不受影响）。
    * 页1（封面页歌词条）：更新「当前句 + 下一句」两行文本；
    * 页2（全歌词页）：逐行高亮并居中滚动（仅歌词页可见时计算滚动位置）。
-   * 样音时长 < 15 秒时按比例映射到歌词时间轴；原版 30 秒试听按真实时间轴同步。
    */
   function niSyncLyric(niCur, niDur) {
     if (!niEls.lineBar) return;
@@ -272,9 +274,9 @@
       niEls.lNext.textContent = '';
       return;
     }
+    var niLast = niLyricLines[niLyricLines.length - 1].t;
     var niT = niCur;
-    if (niDur && niDur < 15) {
-      var niLast = niLyricLines[niLyricLines.length - 1].t;
+    if (niDur && niLast > niDur) {
       niT = (niCur / niDur) * (niLast + 4);
     }
     var niIdx = 0;
