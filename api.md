@@ -1,9 +1,10 @@
 <!--
   文件名: api.md
-  作者: 倪铭浩 (niminghao)
-  学号: 24001010611
-  时间: 2026-12-05
-  说明: 接口文档（骨架，随 T3/T9/T10 实现逐个补全请求/响应示例）
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+  说明: 接口文档（与代码实现对齐）。后端为 Supabase（路径 B）：
+        公开读取统一走 ni-api Edge Function；后台管理走 ni-admin；
+        AI 走 ni-ai；登录注册用 Supabase Auth；收藏/播放日志由前端经 PostgREST
+        直写（RLS 仅本人）。所有响应统一 {code, message, data}。
 -->
 
 # API 接口文档
@@ -11,54 +12,140 @@
 统一响应格式：
 
 ```json
-{ "code": 200, "message": "success", "data": {} }
+{ "code": 0, "message": "ok", "data": {} }
 ```
 
-code 约定：200 成功 / 400 参数错误 / 401 未登录 / 404 不存在 / 500 服务器错误。
+code 约定：0 成功 / 400 参数错误 / 401 未登录或登录态无效 / 403 无权限（非管理员）/
+404 不存在 / 405 方法不支持 / 500 服务异常。
 
-## 1. 公开接口（前台）
+Base URL（Supabase 项目）：`https://kcrtuxumkuvyygxsochv.supabase.co`
+Edge Function 路径：`/functions/v1/{ni-api|ni-admin|ni-ai}`，请求方式一律 `POST`，
+Content-Type: application/json，需要携带 anon key（公开客户端凭据）：
+`apikey: <SUPABASE_ANON_KEY>`。前端封装见 `assets/js/ni-common.js` 的 `niApiFn`。
 
-| 方法 | 路径 | 说明 | 状态 |
-|------|------|------|------|
-| GET | /api/songs | 歌曲列表（?page=&pageSize=&category=&keyword=） | 待实现 T6 |
-| GET | /api/songs/:id | 歌曲详情 | 待实现 T7 |
-| GET | /api/singers | 歌手列表（分页+搜索） | 待实现 T6 |
-| GET | /api/singers/:id | 歌手详情 | 待实现 T7 |
-| GET | /api/playlists | 歌单列表（分页+分类） | 待实现 T6 |
-| GET | /api/playlists/:id | 歌单详情（含曲目） | 待实现 T7 |
-| GET | /api/search | 全局搜索（?keyword=&type=song/singer/playlist） | 待实现 T8 |
-| POST | /api/auth/register | 注册（用户名/密码/昵称，服务端校验） | 已实现 T3 ✔ |
-| POST | /api/auth/login | 登录（返回 JWT token） | 已实现 T3 ✔ |
+## 1. 公开数据接口（ni-api，匿名可读，无需用户登录）
 
-## 2. 用户接口（需 JWT，未登录 401）
-
-| 方法 | 路径 | 说明 | 状态 |
-|------|------|------|------|
-| GET | /api/user/profile | 个人资料与收藏统计 | 已实现 T3 ✔ |
-| GET | /api/user/reports | 听歌报告数据 | 待实现 T8 |
-| POST | /api/favorites | 收藏/取消收藏歌曲 | 待实现 T8 |
-
-## 3. AI 接口（需 JWT，服务端代理 Kimi）
-
-| 方法 | 路径 | 说明 | 状态 |
-|------|------|------|------|
-| POST | /api/ai/chat | 听歌报告/推荐音乐/自然语言搜歌；Key 仅服务端环境变量；LLM 失败返回降级文案 | 待实现 T9 |
-
-请求示例（待实现后补全真实示例）：
+POST `/functions/v1/ni-api`，请求体：
 
 ```json
-{ "mode": "report", "question": "生成本周听歌报告" }
+{ "ni_action": "list | detail | search", "ni_entity": "songs | singers | playlists", "ni_params": {} }
 ```
 
-## 4. 后台接口（需管理员 JWT，未登录 401）
+| ni_action | ni_entity | ni_params | 说明 |
+|-----------|-----------|-----------|------|
+| list | songs | page, page_size(≤100), kw, ni_category, ni_singer_id | 歌曲分页列表，按播放量降序 |
+| list | singers | page, page_size, kw, ni_region | 歌手分页列表 |
+| list | playlists | page, page_size, kw, ni_category | 歌单分页列表 |
+| detail | songs | ni_id | 歌曲详情（含 ni_lyric LRC 歌词） |
+| detail | singers | ni_id | 歌手详情 + data.songs 该歌手全部歌曲 |
+| detail | playlists | ni_id | 歌单详情 + data.songs 曲目列表（按 ni_sort） |
+| search | songs/singers/playlists | kw, limit(≤50) | 关键词搜索（歌曲会连带匹配歌手名） |
 
-| 方法 | 路径 | 说明 | 状态 |
-|------|------|------|------|
-| POST | /api/admin/login | 后台登录 | 待实现 T10 |
-| GET | /api/admin/songs | 歌曲分页列表（?page=&pageSize=&keyword=） | 待实现 T10 |
-| POST | /api/admin/songs | 新增歌曲 | 待实现 T10 |
-| PUT | /api/admin/songs/:id | 修改歌曲 | 待实现 T10 |
-| DELETE | /api/admin/songs/:id | 删除歌曲 | 待实现 T10 |
-| GET/POST/PUT/DELETE | /api/admin/singers… | 歌手同上 | 待实现 T10 |
-| GET/POST/PUT/DELETE | /api/admin/playlists… | 歌单同上 | 待实现 T10 |
-| GET | /api/admin/stats | 仪表盘统计（ECharts 数据源，真实聚合） | 待实现 T10 |
+list/search 统一返回 `data:{list, total, page, page_size}`；detail 返回 `data:{item, songs?}`。
+
+请求示例（歌曲列表）：
+
+```json
+POST /functions/v1/ni-api
+{ "ni_action": "list", "ni_entity": "songs", "ni_params": { "page": 1, "page_size": 12 } }
+```
+
+响应示例（节选）：
+
+```json
+{
+  "code": 0, "message": "ok",
+  "data": {
+    "list": [
+      { "ni_id": 1, "ni_title": "手写的从前", "ni_cover": "assets/images/ni-song-1.svg",
+        "ni_audio": "assets/audio/ni-song-1.wav", "ni_category": "华语流行",
+        "ni_duration": 4, "ni_play_count": 98210, "ni_singers": { "ni_name": "周杰伦" } }
+    ],
+    "total": 81, "page": 1, "page_size": 12
+  }
+}
+```
+
+错误示例：`{ "code": 404, "message": "歌曲不存在或已下架", "data": null }`。
+
+## 2. 认证接口（Supabase Auth，前端 supabase-js 调用）
+
+| 接口 | 端点 | 说明 |
+|------|------|------|
+| 注册 | POST `/auth/v1/signup` | { email, password, data:{ ni_nickname } }；昵称写入 user_metadata，登录后同步 ni_profiles |
+| 登录 | POST `/auth/v1/token?grant_type=password` | { email, password }；返回 access_token（JWT），前端存 localStorage（ni_token/ni_user） |
+| 登出 | POST `/auth/v1/logout` | 携带 Bearer token |
+| 获取用户 | GET `/auth/v1/user` | 携带 Bearer token |
+
+前端逻辑见 `assets/js/ni-login.js` / `ni-register.js`；登录成功后支持
+`login.html?ni_redirect=admin.html` 回跳后台（P0#3）。
+
+## 3. 用户数据写入（PostgREST 直写，RLS 仅本人）
+
+前端 `ni-common.js` 持用户 JWT 直接调用 PostgREST（`/rest/v1/...`）：
+
+| 表 | 操作 | RLS 规则 |
+|----|------|----------|
+| ni_favorites | SELECT / INSERT / DELETE | 仅 ni_user_id = auth.uid() 的行 |
+| ni_play_logs | SELECT / INSERT / DELETE | 仅本人记录；匿名播放不落库 |
+| ni_profiles | SELECT / INSERT / UPDATE | 仅本人资料 |
+
+示例：新增收藏
+
+```
+POST /rest/v1/ni_favorites
+Headers: Authorization: Bearer <用户JWT>, apikey: <anon key>, Prefer: return=minimal
+Body: { "ni_song_id": 1 }
+冲突（重复收藏）返回 409，前端捕获后按取消收藏处理（DELETE）。
+```
+
+## 4. AI 接口（ni-ai，需用户登录）
+
+POST `/functions/v1/ni-ai`，Header 需 `Authorization: Bearer <用户JWT>`（未登录 401）。
+
+| ni_action | 说明 |
+|-----------|------|
+| chat | 自然语言搜歌/推荐音乐，body: { "ni_action": "chat", "ni_prompt": "想听安静的钢琴曲" } |
+| report | 听歌报告（基于本人 ni_play_logs 真实统计 + Kimi 生成文案），body: { "ni_action": "report" } |
+
+响应示例（chat，节选）：
+
+```json
+{ "code": 0, "message": "ok", "data": { "ni_reply": "为你推荐：《安静的夜》…", "ni_songs": [ ... ] } }
+```
+
+Kimi Key 仅存于 Supabase secrets（部署注入）与本地 .env，绝不进前端代码（铁律6）。
+
+## 5. 后台管理接口（ni-admin，需管理员 JWT，未登录 401 / 非管理员 403）
+
+POST `/functions/v1/ni-admin`，Header：`Authorization: Bearer <管理员JWT>`。
+管理员判定：ni_profiles.ni_role = 'admin'（service_role 查询）。
+
+| ni_action | ni_entity | ni_params | 说明 |
+|-----------|-----------|-----------|------|
+| list | songs/singers/playlists | page, page_size, kw | 后台分页列表 |
+| create | songs/singers/playlists | 各实体字段 | 新增 |
+| update | 同上 | ni_id + 字段 | 修改 |
+| delete | 同上 | ni_id | 删除 |
+| stats | （可省略） | — | 仪表盘统计（ECharts 数据源，真实聚合） |
+
+请求示例（新增歌曲）：
+
+```json
+{ "ni_action": "create", "ni_entity": "songs",
+  "ni_params": { "ni_title": "测试歌曲", "ni_singer_id": 1, "ni_category": "华语流行",
+                 "ni_cover": "assets/images/ni-song-40.svg", "ni_audio": "assets/audio/ni-song-40.wav",
+                 "ni_duration": 4 } }
+```
+
+stats 响应结构：
+
+```json
+{ "code": 0, "message": "ok", "data": {
+  "ni_totals": { "ni_songs": 81, "ni_singers": 15, "ni_playlists": 8,
+                 "ni_users": 3, "ni_favorites": 4, "ni_play_logs": 261 },
+  "ni_category_dist": [ { "ni_category": "华语流行", "ni_count": 30 } ],
+  "ni_daily_plays":   [ { "ni_date": "2026-12-04", "ni_count": 42 } ],
+  "ni_trend_truncated": false
+} }
+```
