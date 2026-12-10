@@ -34,6 +34,7 @@ create table if not exists public.ni_songs (
   ni_audio text not null default '',
   ni_category text not null default '华语流行',
   ni_play_count bigint not null default 0,
+  ni_lyric text not null default '',               -- LRC 歌词文本（[mm:ss.xx]行）
   ni_created_at timestamptz not null default now()
 );
 

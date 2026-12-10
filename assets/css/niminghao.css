@@ -1829,7 +1829,7 @@ input, select, textarea { font-family: inherit; outline: none; }
   margin: 26px 0 0; padding: 16px 14px 4px;
   background: rgba(255, 255, 255, 0.94);
   border-radius: 20px 20px 0 0;
-  flex: 1;
+  flex: 1 0 auto; min-height: 300px;
 }
 .ni-playpage__title { font-size: 21px; font-weight: 800; color: var(--ni-text); }
 .ni-playpage__tags {
@@ -1840,6 +1840,28 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-playpage__tag {
   font-size: 10px; color: #8a92a0;
   border: 1px solid #c8d0da; border-radius: 4px; padding: 1px 6px;
+}
+/* 歌词滚动区（P0#2，还原 ref-12 白卡内歌词列表，随播放逐行高亮居中） */
+.ni-lyric {
+  position: relative;
+  height: 132px; margin-top: 12px;
+  overflow-y: auto; text-align: center;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.ni-lyric::-webkit-scrollbar { display: none; }
+.ni-lyric__line {
+  font-size: 13px; line-height: 2.1; color: #9aa2ae;
+  transition: color 0.25s, transform 0.25s;
+}
+.ni-lyric__line--on { color: #3b8fe3; font-weight: 700; transform: scale(1.06); }
+.ni-lyric--empty { height: auto; overflow: hidden; }
+.ni-lyric--empty .ni-lyric__line { color: #b4bcc6; line-height: 4; }
+/* 操作行角标（收藏数/评论数，由播放量派生） */
+.ni-opbadge {
+  position: absolute; top: -5px; left: 21px;
+  font-size: 8px; font-weight: 400;
+  color: #e05a4f; background: #fdeaea;
+  border-radius: 7px; padding: 0 4px; line-height: 1.5;
 }
 .ni-playpage__ops {
   display: flex; align-items: center; justify-content: space-between;

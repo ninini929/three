@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <!--
   文件名: song-detail.html
-  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
-  说明: 播放器/歌词页（T16，还原酷狗播放器 design-ref/ref-12-player.jpg；T7 升级版）。
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+  说明: 播放器/歌词页（T16，还原酷狗播放器 design-ref/ref-12-player.jpg；P0#2 升级版）。
         URL ?id=N 加载（铁律8）。布局：模糊封面背景/顶栏（下拉箭头+页点+功能图标）/
         大专辑封面+旋转唱片（JS效果④）/「歌手 - 歌名」/词作者行/
-        白卡（歌名+标签+操作行）/进度条（timeupdate 推进/点击跳转）/
+        白卡（歌名+标签+歌词滚动区+操作行，播放时歌词逐行高亮居中滚动，JS效果⑤）/
+        进度条（timeupdate 推进/点击跳转）/
         播控（顺序/上一曲/播放/下一曲/播放列表，上下曲走播放队列）/
         底部会员金条。登录态播放写 ni_play_logs；红心收藏复用共享逻辑。
         顶栏自绘（data-ni-chrome="none"）。
@@ -30,6 +31,6 @@
   <script src="assets/lib/supabase.js"></script>
   <script src="assets/js/ni-config.js"></script>
   <script src="assets/js/ni-common.js?v=1208"></script>
-  <script src="assets/js/ni-song-detail.js"></script>
+  <script src="assets/js/ni-song-detail.js?v=1210"></script>
 </body>
 </html>
