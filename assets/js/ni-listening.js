@@ -1,7 +1,7 @@
 /**
  * 文件名: assets/js/ni-listening.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
- * 说明: 听书页逻辑（T16）。听书条目为演示数组（复用 64 张封面 SVG 与 40 段 wav 试听），
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 听书页逻辑（T16）。听书条目为演示数组（复用 40 张封面 SVG 与 40 段 wav 试听），
  *       点击卡片写入全局播放条并提示试听；男频/女频与分类 tab 切换过滤；
  *       会员倒计时每秒跳动（基于次日零点倒推）。
  */
@@ -29,7 +29,7 @@
   ];
 
   /* ---------- 封面/音频池（复用本地资源） ---------- */
-  function niCover(niIdx) { return 'assets/images/ni-song-' + ((niIdx - 1) % 64 + 1) + '.svg'; }
+  function niCover(niIdx) { return 'assets/images/ni-song-' + ((niIdx - 1) % 40 + 1) + '.svg'; }
   function niAudio(niIdx) { return 'assets/audio/ni-song-' + ((niIdx - 1) % 40 + 1) + '.wav'; }
 
   function niShuffle(niArr) {
