@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   文件名: index.html
-  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
   说明: 首页（还原酷狗 App 首页 design-ref/ref-01-index.jpg）。
         顶部导航/搜索条/VIP横幅/活动卡横滑（JS效果①轮播）/热门歌曲列表
         （Supabase 真实数据 + 收藏切换 JS效果⑤）。顶栏页面自绘（data-ni-chrome="none"）。
@@ -31,7 +31,7 @@
       <!-- 搜索条 -->
       <div class="ni-searchrow">
         <a class="ni-searchbar" href="search.html">
-          <span id="niSearchIcon"></span>
+          <span class="ni-searchbar__ai" id="niSearchIcon"></span>
           <span>等你下课 为你推荐</span>
           <span class="ni-searchbar__scan" id="niScanIcon"></span>
         </a>
@@ -107,14 +107,14 @@
       </div>
       <div class="ni-songlist" id="niHotSongs"></div>
 
-      <!-- 编辑精选（随机封面卡，每次进入都不同） -->
+      <!-- 编辑精选（自有扩展：ref-01 无此模块，为自创运营位，随机封面卡每次进入不同） -->
       <div class="ni-sechead">
         <span class="ni-sechead__title">今日编辑精选</span>
         <span class="ni-sechead__more">换一换 ›</span>
       </div>
       <div class="ni-editorgrid" id="niEditorGrid"></div>
 
-      <!-- 运营位/广告占位 -->
+      <!-- 运营位/广告占位（还原图1底部：酷狗会员） -->
       <div class="ni-promo">
         <div class="ni-promo__head">
           <span>酷狗会员</span>
@@ -126,12 +126,24 @@
         </a>
       </div>
 
+      <!-- 运营位/广告占位（还原图1底部：微粒贷，与酷狗会员同形态的第二条广告位） -->
+      <div class="ni-promo">
+        <div class="ni-promo__head">
+          <span>微粒贷</span>
+          <span class="ni-promo__close">✕</span>
+        </div>
+        <a class="ni-promo__banner ni-promo__banner--loan" href="welfare.html">
+          <span>线上借钱周转，最高额度20万，按日计息</span>
+          <strong>查看额度 ›</strong>
+        </a>
+      </div>
+
     </main>
   </div>
 
   <script src="assets/lib/supabase.js"></script>
   <script src="assets/js/ni-config.js"></script>
   <script src="assets/js/ni-common.js?v=1210"></script>
-  <script src="assets/js/ni-index.js"></script>
+  <script src="assets/js/ni-index.js?v=1210"></script>
 </body>
 </html>

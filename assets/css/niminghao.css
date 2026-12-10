@@ -1,6 +1,6 @@
 /*
   文件名: assets/css/niminghao.css
-  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-05
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
   说明: 全站唯一 CSS 文件。375px 基准固定布局（不做响应式）。
         所有类名/变量以 ni 前缀。动画覆盖: 过渡/关键帧/加载动画（≥3 处）。
 */
@@ -378,17 +378,17 @@ input, select, textarea { font-family: inherit; outline: none; }
 
 /* ========== 首页顶部导航（还原图1） ========== */
 .ni-topnav {
-  display: flex; align-items: center; gap: 18px;
+  display: flex; align-items: center; gap: 20px;
   padding: 12px 12px 8px;
   background: var(--ni-card);
   overflow-x: auto; white-space: nowrap;
 }
 .ni-topnav::-webkit-scrollbar { display: none; }
 .ni-topnav__item {
-  font-size: 16px; color: var(--ni-text); font-weight: 500;
+  font-size: 17px; color: var(--ni-text); font-weight: 500;
   position: relative; flex-shrink: 0;
 }
-.ni-topnav__item--active { color: var(--ni-primary); font-weight: 700; }
+.ni-topnav__item--active { color: var(--ni-primary); font-weight: 800; }
 .ni-topnav__item--active::after {
   content: ''; position: absolute; bottom: -5px; left: 50%;
   transform: translateX(-50%);
@@ -417,6 +417,7 @@ input, select, textarea { font-family: inherit; outline: none; }
   color: var(--ni-text-sub); font-size: 13px;
 }
 .ni-searchbar svg { width: 18px; height: 18px; color: var(--ni-primary); flex-shrink: 0; }
+.ni-searchbar__ai svg { width: 24px; height: 24px; }  /* 酷狗式 AI 吉祥物（自绘） */
 .ni-searchbar__scan { width: 18px; height: 18px; margin-left: auto; color: #333; }
 .ni-searchside { display: flex; align-items: center; gap: 12px; }
 .ni-searchside__free {
@@ -449,12 +450,13 @@ input, select, textarea { font-family: inherit; outline: none; }
 /* ========== 活动卡横滑区（还原图1：猜你喜欢/每日推荐/排行榜/百万收藏） ========== */
 .ni-quad {
   display: flex; gap: 8px;
-  padding: 8px 12px 12px;
+  padding: 8px 0 12px 12px;   /* 右侧不留 padding，让下一张卡露出约 12px（对齐 ref-01） */
   background: var(--ni-card);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
 }
 .ni-quad::-webkit-scrollbar { display: none; }
+.ni-quad > :last-child { margin-right: 12px; }  /* 滑到末尾时右端仍留 12px 边距 */
 .ni-quad__tall {
   width: 148px; height: 176px; flex-shrink: 0;
   border-radius: 14px; padding: 14px 12px;
@@ -549,6 +551,9 @@ input, select, textarea { font-family: inherit; outline: none; }
   font-size: 12px; color: #7a4a12;
 }
 .ni-promo__banner strong { color: #e0301e; font-weight: 400; margin-left: 8px; }
+/* 微粒贷广告位（还原图1底部第二条，与酷狗会员同形态） */
+.ni-promo__banner--loan { background: linear-gradient(90deg, #e7f1fd, #d3e6fb); color: #2a5a96; }
+.ni-promo__banner--loan strong { color: #2f6fb8; }
 
 /* ========== 列表页（T6：乐库/歌手/歌单） ========== */
 .ni-listhead { padding: 10px 12px 4px; background: var(--ni-bg); }
