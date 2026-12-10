@@ -32,9 +32,9 @@
     });
   });
 
-  /* ---------- AI 入口（T9 上线后跳 ai.html） ---------- */
+  /* ---------- AI 入口（跳 ai.html，T9 已上线） ---------- */
   document.getElementById('niAiBanner').addEventListener('click', function () {
-    niToast('AI 助手页开发中（T9）');
+    location.href = 'ai.html';
   });
 
   /* ---------- 搜索（先查歌手拿 id，歌曲按标题或歌手匹配） ---------- */
