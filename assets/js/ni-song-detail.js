@@ -244,6 +244,8 @@
     });
 
     niBindPlayer();
+    // 初始回显：未播放时歌词条显示第一句（进入页面即可见，不用等 timeupdate）
+    niSyncLyric(0, niSong.ni_duration || 1);
   }
 
   /** 单曲收藏状态回显 */

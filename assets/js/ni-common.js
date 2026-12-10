@@ -270,8 +270,17 @@
   var niBarEls = null;         // 播放条 DOM 引用
 
   /** 读取当前播放歌曲 {ni_id,ni_title,ni_singer,ni_cover,ni_audio} */
+  /** 读当前播放（带版本校验：封面源等数据变更时自动清掉旧缓存，如占位封面→专辑封面） */
+  var NI_NOW_VER = '1213';
   function niGetNow() {
-    try { return JSON.parse(localStorage.getItem(NI_NOW_KEY) || 'null'); }
+    try {
+      if (localStorage.getItem('ni_now_ver') !== NI_NOW_VER) {
+        localStorage.removeItem(NI_NOW_KEY);
+        localStorage.setItem('ni_now_ver', NI_NOW_VER);
+        return null;
+      }
+      return JSON.parse(localStorage.getItem(NI_NOW_KEY) || 'null');
+    }
     catch (e) { return null; }
   }
 

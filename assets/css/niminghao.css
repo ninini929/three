@@ -1795,13 +1795,13 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-playpage__bg {
   position: fixed; left: 0; top: 0; width: 375px; height: 100vh;
   object-fit: cover; z-index: 0;
-  filter: blur(52px) brightness(0.5) saturate(1.15);
+  filter: blur(52px) brightness(0.42) saturate(1.1);
   transform: scale(1.45);
 }
-/* 背景渐变遮罩：让封面/歌词"融入"背景（加深保证白色歌词可读） */
+/* 背景渐变遮罩：压暗白色/亮色封面，保证白色歌词可读 */
 .ni-playpage__bgmask {
   position: fixed; left: 0; top: 0; width: 375px; height: 100vh; z-index: 0;
-  background: linear-gradient(180deg, rgba(15, 12, 8, 0.44) 0%, rgba(15, 12, 8, 0.36) 40%, rgba(14, 11, 8, 0.74) 100%);
+  background: linear-gradient(180deg, rgba(12, 10, 8, 0.52) 0%, rgba(12, 10, 8, 0.44) 40%, rgba(10, 8, 6, 0.78) 100%);
 }
 .ni-playpage__topbar {
   position: relative; z-index: 1;
@@ -1970,6 +1970,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-playpage__fav-btn--active svg { fill: #e05a4f; stroke: #e05a4f; }
 .ni-playpage__progress {
   display: flex; align-items: center;
+  flex-shrink: 0;
   padding: 8px 2px;
 }
 .ni-playpage__time { font-size: 10px; color: rgba(255, 255, 255, 0.75); }
@@ -1985,6 +1986,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 }
 .ni-playpage__ctrls {
   display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
   padding: 6px 6px 12px;
 }
 .ni-playpage__ctrl { width: 40px; height: 40px; color: rgba(255, 255, 255, 0.9); }
@@ -1999,6 +2001,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-playpage__ctrl--main svg { width: 30px; height: 30px; margin-left: 3px; }
 .ni-playpage__vipbar {
   display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
   padding: 11px 0;
   background: linear-gradient(100deg, #fdf3d8, #fbe8b8);
   color: #7a4a10; font-size: 12px;
