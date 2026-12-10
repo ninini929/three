@@ -501,7 +501,7 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-quad__sub { margin-top: 5px; font-size: 11px; opacity: 0.95; }
 .ni-quad__cover {
   position: absolute; right: 8px; bottom: 8px;
-  width: 84px; height: 84px;
+  width: 112px; height: 112px;
   border-radius: 10px; object-fit: cover;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
@@ -1795,8 +1795,13 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-playpage__bg {
   position: fixed; left: 0; top: 0; width: 375px; height: 100vh;
   object-fit: cover; z-index: 0;
-  filter: blur(60px) brightness(0.55);
-  transform: scale(1.4);
+  filter: blur(52px) brightness(0.5) saturate(1.15);
+  transform: scale(1.45);
+}
+/* 背景渐变遮罩：让封面/歌词"融入"背景（还原参考图深色氛围） */
+.ni-playpage__bgmask {
+  position: fixed; left: 0; top: 0; width: 375px; height: 100vh; z-index: 0;
+  background: linear-gradient(180deg, rgba(20, 16, 12, 0.30) 0%, rgba(20, 16, 12, 0.18) 38%, rgba(18, 14, 10, 0.62) 100%);
 }
 .ni-playpage__topbar {
   position: relative; z-index: 1;
@@ -1851,35 +1856,39 @@ input, select, textarea { font-family: inherit; outline: none; }
   border-radius: 50%; background: #6a5a4a;
 }
 .ni-playpage__vinyl--playing { animation: ni-rotate 16s linear infinite; }
-.ni-playpage__line1 {
+/* 封面页歌词条（页1）：只显示当前句 + 下一句，点击切到全屏歌词页 */
+.ni-playpage__linebar {
   position: relative; z-index: 1;
-  margin-top: 46px; text-align: center;
-  color: rgba(255, 255, 255, 0.9); font-size: 17px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  margin-top: 30px; padding: 10px 22px;
+  text-align: center; cursor: pointer;
 }
-.ni-playpage__line2 {
-  position: relative; z-index: 1;
-  margin-top: 8px; text-align: center;
-  color: rgba(255, 255, 255, 0.6); font-size: 12px;
+.ni-playpage__lcur {
+  color: #ffffff; font-size: 19px; font-weight: 600;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.ni-playpage__lnext {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.55); font-size: 13px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* 白卡改深色融入：标题/标签/操作行直接叠在背景上（还原参考图） */
 .ni-playpage__card {
   position: relative; z-index: 1;
-  margin: 26px 0 0; padding: 16px 14px 4px;
-  background: rgba(255, 255, 255, 0.94);
-  border-radius: 20px 20px 0 0;
-  flex: 1 0 auto; min-height: 300px;
+  margin: 20px 0 0; padding: 0 22px 4px;
+  flex: 1 0 auto; min-height: 220px;
 }
-.ni-playpage__title { font-size: 21px; font-weight: 800; color: var(--ni-text); }
+.ni-playpage__title { font-size: 22px; font-weight: 800; color: #ffffff; }
 .ni-playpage__tags {
   display: flex; align-items: center; flex-wrap: wrap;
   margin-top: 10px;
 }
-.ni-playpage__tags > span { font-size: 12px; color: var(--ni-text); margin-right: 10px; }
+.ni-playpage__tags > span { font-size: 12px; color: rgba(255, 255, 255, 0.92); margin-right: 10px; }
 .ni-playpage__tag {
-  font-size: 10px; color: #8a92a0;
-  border: 1px solid #c8d0da; border-radius: 4px; padding: 1px 6px;
+  font-size: 10px; color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 4px; padding: 1px 6px;
 }
-/* 歌词滚动区（P0#2，还原 ref-12 白卡内歌词列表，随播放逐行高亮居中） */
+/* 歌词列表（全歌词页复用）：当前行白色高亮，其余半透明融入背景 */
 .ni-lyric {
   position: relative;
   height: 132px; margin-top: 12px;
@@ -1894,6 +1903,50 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-lyric__line--on { color: #3b8fe3; font-weight: 700; transform: scale(1.06); }
 .ni-lyric--empty { height: auto; overflow: hidden; }
 .ni-lyric--empty .ni-lyric__line { color: #b4bcc6; line-height: 4; }
+/* 全歌词页（页2）：点击封面页歌词条进入，隐去封面，只留歌词滚动（还原参考图2） */
+.ni-playpage__full {
+  position: relative; z-index: 1;
+  display: none;
+  flex: 1 0 auto;
+  flex-direction: column;
+  padding: 0 26px;
+  animation: ni-fade-in 0.25s ease-out;
+}
+.ni-playpage--lyric .ni-playpage__full { display: flex; }
+.ni-playpage--lyric .ni-playpage__stage,
+.ni-playpage--lyric .ni-playpage__linebar,
+.ni-playpage--lyric .ni-playpage__card { display: none; }
+.ni-playpage__fulltitle {
+  margin-top: 14px; text-align: center;
+  color: #ffffff; font-size: 21px; font-weight: 800;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+.ni-playpage__fulltags {
+  display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+  margin-top: 8px;
+}
+.ni-playpage__fulltags > span { font-size: 11px; color: rgba(255, 255, 255, 0.85); margin: 0 5px; }
+.ni-playpage__fulltags .ni-playpage__tag {
+  color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+.ni-lyric--full {
+  flex: 1 0 auto;
+  max-height: 405px;
+  margin-top: 10px;
+}
+.ni-lyric--full .ni-lyric__line {
+  font-size: 15px; line-height: 2.35; color: rgba(255, 255, 255, 0.45);
+}
+.ni-lyric--full .ni-lyric__line--on {
+  color: #ffffff; font-size: 17px;
+}
+.ni-playpage__downbtn {
+  display: block; margin: 4px auto 0;
+  width: 34px; height: 34px;
+  color: rgba(255, 255, 255, 0.65);
+}
+.ni-playpage__downbtn svg { width: 22px; height: 22px; }
 /* 操作行角标（收藏数/评论数，由播放量派生） */
 .ni-opbadge {
   position: absolute; top: -5px; left: 21px;
@@ -1905,9 +1958,9 @@ input, select, textarea { font-family: inherit; outline: none; }
   display: flex; align-items: center; justify-content: space-between;
   margin-top: 16px; padding-bottom: 8px;
 }
-.ni-playpage__ops button { width: 34px; height: 34px; color: #5a6470; position: relative; }
+.ni-playpage__ops button { width: 34px; height: 34px; color: rgba(255, 255, 255, 0.85); position: relative; }
 .ni-playpage__ops svg { width: 21px; height: 21px; }
-.ni-playpage__fav-btn { display: flex; flex-direction: column; align-items: center; color: #c0c8d4; }
+.ni-playpage__fav-btn { display: flex; flex-direction: column; align-items: center; color: rgba(255, 255, 255, 0.6); }
 .ni-playpage__fav-btn i { font-style: normal; font-size: 8px; }
 .ni-playpage__fav-btn--active { color: #e05a4f; }
 .ni-playpage__fav-btn--active svg { fill: #e05a4f; stroke: #e05a4f; }
@@ -1915,22 +1968,22 @@ input, select, textarea { font-family: inherit; outline: none; }
   display: flex; align-items: center;
   padding: 8px 2px;
 }
-.ni-playpage__time { font-size: 10px; color: var(--ni-text-sub); }
+.ni-playpage__time { font-size: 10px; color: rgba(255, 255, 255, 0.75); }
 .ni-playpage__bar {
   flex: 1; height: 3px; margin: 0 8px;
-  background: #e4e9ef; border-radius: 3px;
+  background: rgba(255, 255, 255, 0.25); border-radius: 3px;
   position: relative; cursor: pointer;
 }
 .ni-playpage__bar-inner {
   display: block; height: 100%; width: 0;
   border-radius: 3px;
-  background: linear-gradient(90deg, #58a8e8, #e05a4f);
+  background: #ffffff;
 }
 .ni-playpage__ctrls {
   display: flex; align-items: center; justify-content: space-between;
   padding: 6px 6px 12px;
 }
-.ni-playpage__ctrl { width: 40px; height: 40px; color: #4a5462; }
+.ni-playpage__ctrl { width: 40px; height: 40px; color: rgba(255, 255, 255, 0.9); }
 .ni-playpage__ctrl svg { width: 24px; height: 24px; }
 .ni-playpage__ctrl--main {
   width: 66px; height: 66px; border-radius: 50%;

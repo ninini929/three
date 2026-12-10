@@ -1,0 +1,650 @@
+[
+  {
+    "ni_id": 35,
+    "title": "Faded",
+    "singer": "Alan Walker",
+    "audio": "assets/audio/ni-audio-35.m4a",
+    "album": "Faded - EP",
+    "note": ""
+  },
+  {
+    "ni_id": 20,
+    "title": "Shape of You",
+    "singer": "Ed Sheeran",
+    "audio": "assets/audio/ni-audio-20.m4a",
+    "album": "Shape of You (Acoustic) - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 1,
+    "title": "晴天",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-1.m4a",
+    "album": "葉惠美",
+    "note": ""
+  },
+  {
+    "ni_id": 12,
+    "title": "孤勇者",
+    "singer": "陈奕迅",
+    "audio": "assets/audio/ni-audio-12.m4a",
+    "album": "孤勇者 (《英雄聯盟:雙城之戰》動畫劇集中文主題曲) - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 25,
+    "title": "海阔天空",
+    "singer": "Beyond",
+    "audio": "assets/audio/ni-audio-25.m4a",
+    "album": "Rock'n'Roll",
+    "note": ""
+  },
+  {
+    "ni_id": 113,
+    "title": "红玫瑰",
+    "singer": "陈奕迅",
+    "audio": "assets/audio/ni-audio-113.m4a",
+    "album": "認了吧 (台灣版)",
+    "note": ""
+  },
+  {
+    "ni_id": 38,
+    "title": "天空之城",
+    "singer": "久石让",
+    "audio": "assets/audio/ni-audio-38.m4a",
+    "album": "宮崎駿動畫配樂精選音樂盒",
+    "note": ""
+  },
+  {
+    "ni_id": 8,
+    "title": "光年之外",
+    "singer": "邓紫棋",
+    "audio": "assets/audio/ni-audio-8.m4a",
+    "album": "光年之外 (電影《Passengers》中國區主題曲) - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 103,
+    "title": "简单爱",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-103.m4a",
+    "album": "范特西",
+    "note": ""
+  },
+  {
+    "ni_id": 23,
+    "title": "Bad Guy",
+    "singer": "Billie Eilish",
+    "audio": "assets/audio/ni-audio-23.m4a",
+    "album": "WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
+    "note": ""
+  },
+  {
+    "ni_id": 2,
+    "title": "七里香",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-2.m4a",
+    "album": "七里香",
+    "note": ""
+  },
+  {
+    "ni_id": 39,
+    "title": "Dynamite",
+    "singer": "BTS 防弹少年团",
+    "audio": "assets/audio/ni-audio-39.m4a",
+    "album": "BE",
+    "note": ""
+  },
+  {
+    "ni_id": 14,
+    "title": "演员",
+    "singer": "薛之谦",
+    "audio": "assets/audio/ni-audio-14.m4a",
+    "album": "紳士 - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 117,
+    "title": "丑八怪",
+    "singer": "薛之谦",
+    "audio": "assets/audio/ni-audio-117.m4a",
+    "album": "意外",
+    "note": ""
+  },
+  {
+    "ni_id": 107,
+    "title": "小酒窝",
+    "singer": "林俊杰",
+    "audio": "assets/audio/ni-audio-107.m4a",
+    "album": "JJ陸",
+    "note": ""
+  },
+  {
+    "ni_id": 26,
+    "title": "光辉岁月",
+    "singer": "Beyond",
+    "audio": "assets/audio/ni-audio-26.m4a",
+    "album": "Beyond - 25th Anniversary",
+    "note": ""
+  },
+  {
+    "ni_id": 138,
+    "title": "千与千寻",
+    "singer": "久石让",
+    "audio": "assets/audio/ni-audio-138.m4a",
+    "album": "神隱少女 動畫電影原聲帶",
+    "note": ""
+  },
+  {
+    "ni_id": 114,
+    "title": "浮夸",
+    "singer": "陈奕迅",
+    "audio": "assets/audio/ni-audio-114.m4a",
+    "album": "U 87",
+    "note": ""
+  },
+  {
+    "ni_id": 112,
+    "title": "好久不见",
+    "singer": "陈奕迅",
+    "audio": "assets/audio/ni-audio-112.m4a",
+    "album": "認了吧 (台灣版)",
+    "note": ""
+  },
+  {
+    "ni_id": 37,
+    "title": "Summer",
+    "singer": "久石让",
+    "audio": "assets/audio/ni-audio-37.m4a",
+    "album": "Dream Songs: The Essential Joe Hisaishi",
+    "note": ""
+  },
+  {
+    "ni_id": 11,
+    "title": "十年",
+    "singer": "陈奕迅",
+    "audio": "assets/audio/ni-audio-11.m4a",
+    "album": "你的陳奕迅國語精選",
+    "note": ""
+  },
+  {
+    "ni_id": 140,
+    "title": "Permission to Dance",
+    "singer": "BTS 防弹少年团",
+    "audio": "assets/audio/ni-audio-140.m4a",
+    "album": "PERMISSION TO DANCE ON STAGE (LIVE)",
+    "note": ""
+  },
+  {
+    "ni_id": 28,
+    "title": "吻别",
+    "singer": "张学友",
+    "audio": "assets/audio/ni-audio-28.m4a",
+    "album": "吻別",
+    "note": ""
+  },
+  {
+    "ni_id": 3,
+    "title": "稻香",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-3.m4a",
+    "album": "魔杰座",
+    "note": ""
+  },
+  {
+    "ni_id": 32,
+    "title": "倔强",
+    "singer": "五月天",
+    "audio": "assets/audio/ni-audio-32.m4a",
+    "album": "神的孩子都在跳舞",
+    "note": ""
+  },
+  {
+    "ni_id": 21,
+    "title": "Perfect",
+    "singer": "Ed Sheeran",
+    "audio": "assets/audio/ni-audio-21.m4a",
+    "album": "Perfect (Acoustic) - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 111,
+    "title": "倒数",
+    "singer": "邓紫棋",
+    "audio": "assets/audio/ni-audio-111.m4a",
+    "album": "另一個童話 - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 116,
+    "title": "你还要我怎样",
+    "singer": "薛之谦",
+    "audio": "assets/audio/ni-audio-116.m4a",
+    "album": "意外",
+    "note": ""
+  },
+  {
+    "ni_id": 134,
+    "title": "恋爱ing",
+    "singer": "五月天",
+    "audio": "assets/audio/ni-audio-134.m4a",
+    "album": "知足 just my pride 最真傑作選",
+    "note": ""
+  },
+  {
+    "ni_id": 108,
+    "title": "曹操",
+    "singer": "林俊杰",
+    "audio": "assets/audio/ni-audio-108.m4a",
+    "album": "和自己對話",
+    "note": ""
+  },
+  {
+    "ni_id": 127,
+    "title": "情人",
+    "singer": "Beyond",
+    "audio": "assets/audio/ni-audio-127.m4a",
+    "album": "Beyond的精彩 Live & Basic",
+    "note": ""
+  },
+  {
+    "ni_id": 40,
+    "title": "Butter",
+    "singer": "BTS 防弹少年团",
+    "audio": "assets/audio/ni-audio-40.m4a",
+    "album": "Proof",
+    "note": ""
+  },
+  {
+    "ni_id": 33,
+    "title": "突然好想你",
+    "singer": "五月天",
+    "audio": "assets/audio/ni-audio-33.m4a",
+    "album": "後 青春期的詩",
+    "note": ""
+  },
+  {
+    "ni_id": 105,
+    "title": "一千年以后",
+    "singer": "林俊杰",
+    "audio": "assets/audio/ni-audio-105.m4a",
+    "album": "編號89757",
+    "note": ""
+  },
+  {
+    "ni_id": 27,
+    "title": "真的爱你",
+    "singer": "Beyond",
+    "audio": "assets/audio/ni-audio-27.m4a",
+    "album": "Beyond的精彩 Live & Basic",
+    "note": ""
+  },
+  {
+    "ni_id": 139,
+    "title": "Boy With Luv",
+    "singer": "BTS 防弹少年团",
+    "audio": "assets/audio/ni-audio-139.m4a",
+    "album": "PERMISSION TO DANCE ON STAGE (LIVE)",
+    "note": ""
+  },
+  {
+    "ni_id": 123,
+    "title": "Lovely",
+    "singer": "Billie Eilish",
+    "audio": "assets/audio/ni-audio-123.m4a",
+    "album": "lovely - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 133,
+    "title": "知足",
+    "singer": "五月天",
+    "audio": "assets/audio/ni-audio-133.m4a",
+    "album": "離開地球表面",
+    "note": ""
+  },
+  {
+    "ni_id": 102,
+    "title": "龙卷风",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-102.m4a",
+    "album": "同名專輯",
+    "note": ""
+  },
+  {
+    "ni_id": 4,
+    "title": "告白气球",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-4.m4a",
+    "album": "周杰倫的床邊故事",
+    "note": ""
+  },
+  {
+    "ni_id": 17,
+    "title": "Love Story",
+    "singer": "Taylor Swift",
+    "audio": "assets/audio/ni-audio-17.m4a",
+    "album": "Fearless (Taylor's Version)",
+    "note": ""
+  },
+  {
+    "ni_id": 36,
+    "title": "Alone",
+    "singer": "Alan Walker",
+    "audio": "assets/audio/ni-audio-36.m4a",
+    "album": "Different World",
+    "note": ""
+  },
+  {
+    "ni_id": 30,
+    "title": "红豆",
+    "singer": "王菲",
+    "audio": "assets/audio/ni-audio-30.m4a",
+    "album": "唱遊",
+    "note": ""
+  },
+  {
+    "ni_id": 129,
+    "title": "每天爱你多一些",
+    "singer": "张学友",
+    "audio": "assets/audio/ni-audio-129.m4a",
+    "album": "情不禁",
+    "note": ""
+  },
+  {
+    "ni_id": 109,
+    "title": "来自天堂的魔鬼",
+    "singer": "邓紫棋",
+    "audio": "assets/audio/ni-audio-109.m4a",
+    "album": "來自天堂的魔鬼 - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 122,
+    "title": "Photograph",
+    "singer": "Ed Sheeran",
+    "audio": "assets/audio/ni-audio-122.m4a",
+    "album": "x (Wembley Edition)",
+    "note": ""
+  },
+  {
+    "ni_id": 130,
+    "title": "容易受伤的女人",
+    "singer": "王菲",
+    "audio": "assets/audio/ni-audio-130.m4a",
+    "album": "國語真經典: 王菲",
+    "note": ""
+  },
+  {
+    "ni_id": 101,
+    "title": "安静",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-101.m4a",
+    "album": "范特西",
+    "note": ""
+  },
+  {
+    "ni_id": 136,
+    "title": "Sing Me To Sleep",
+    "singer": "Alan Walker",
+    "audio": "assets/audio/ni-audio-136.m4a",
+    "album": "Sing Me to Sleep - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 115,
+    "title": "动物世界",
+    "singer": "薛之谦",
+    "audio": "assets/audio/ni-audio-115.m4a",
+    "album": "渡 The Crossing",
+    "note": ""
+  },
+  {
+    "ni_id": 31,
+    "title": "传奇",
+    "singer": "王菲",
+    "audio": "assets/audio/ni-audio-31.m4a",
+    "album": "傳奇 - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 18,
+    "title": "Anti-Hero",
+    "singer": "Taylor Swift",
+    "audio": "assets/audio/ni-audio-18.m4a",
+    "album": "Midnights (3am Edition)",
+    "note": ""
+  },
+  {
+    "ni_id": 9,
+    "title": "泡沫",
+    "singer": "邓紫棋",
+    "audio": "assets/audio/ni-audio-9.m4a",
+    "album": "Xposed",
+    "note": ""
+  },
+  {
+    "ni_id": 100,
+    "title": "蒲公英的约定",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-100.m4a",
+    "album": "我很忙",
+    "note": ""
+  },
+  {
+    "ni_id": 34,
+    "title": "温柔",
+    "singer": "五月天",
+    "audio": "assets/audio/ni-audio-34.m4a",
+    "album": "愛情萬歲",
+    "note": ""
+  },
+  {
+    "ni_id": 19,
+    "title": "Blank Space",
+    "singer": "Taylor Swift",
+    "audio": "assets/audio/ni-audio-19.m4a",
+    "album": "1989 (Taylor's Version)",
+    "note": ""
+  },
+  {
+    "ni_id": 5,
+    "title": "江南",
+    "singer": "林俊杰",
+    "audio": "assets/audio/ni-audio-5.m4a",
+    "album": "第二天堂(江南)",
+    "note": ""
+  },
+  {
+    "ni_id": 29,
+    "title": "一千个伤心的理由",
+    "singer": "张学友",
+    "audio": "assets/audio/ni-audio-29.m4a",
+    "album": "真愛 新曲+真正精選",
+    "note": ""
+  },
+  {
+    "ni_id": 137,
+    "title": "龙猫",
+    "singer": "久石让",
+    "audio": "assets/audio/ni-audio-137.m4a",
+    "album": "龍貓 動畫電影原聲帶",
+    "note": ""
+  },
+  {
+    "ni_id": 118,
+    "title": "Style",
+    "singer": "Taylor Swift",
+    "audio": "assets/audio/ni-audio-118.m4a",
+    "album": "1989 (Taylor's Version) [Deluxe]",
+    "note": ""
+  },
+  {
+    "ni_id": 104,
+    "title": "搁浅",
+    "singer": "周杰伦",
+    "audio": "assets/audio/ni-audio-104.m4a",
+    "album": "七里香",
+    "note": ""
+  },
+  {
+    "ni_id": 128,
+    "title": "遥远的她",
+    "singer": "张学友",
+    "audio": "assets/audio/ni-audio-128.m4a",
+    "album": "Amour / 遙遠的她",
+    "note": ""
+  },
+  {
+    "ni_id": 110,
+    "title": "我的秘密",
+    "singer": "邓紫棋",
+    "audio": "assets/audio/ni-audio-110.m4a",
+    "album": "The Best of G.E.M. 2008 - 2012 (Deluxe Version)",
+    "note": ""
+  },
+  {
+    "ni_id": 22,
+    "title": "Thinking Out Loud",
+    "singer": "Ed Sheeran",
+    "audio": "assets/audio/ni-audio-22.m4a",
+    "album": "x (Wembley Edition)",
+    "note": ""
+  },
+  {
+    "ni_id": 6,
+    "title": "修炼爱情",
+    "singer": "林俊杰",
+    "audio": "assets/audio/ni-audio-6.m4a",
+    "album": "因你 而在",
+    "note": ""
+  },
+  {
+    "ni_id": 119,
+    "title": "Cardigan",
+    "singer": "Taylor Swift",
+    "audio": "assets/audio/ni-audio-119.m4a",
+    "album": "folklore",
+    "note": ""
+  },
+  {
+    "ni_id": 13,
+    "title": "富士山下",
+    "singer": "陈奕迅",
+    "audio": "assets/audio/ni-audio-13.m4a",
+    "album": "What's Going On...?",
+    "note": ""
+  },
+  {
+    "ni_id": 126,
+    "title": "谁伴我闯荡",
+    "singer": "Beyond",
+    "audio": "assets/audio/ni-audio-126.m4a",
+    "album": "誰伴我闖蕩 - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 135,
+    "title": "The Spectre",
+    "singer": "Alan Walker",
+    "audio": "assets/audio/ni-audio-135.m4a",
+    "album": "The Spectre - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 16,
+    "title": "暧昧",
+    "singer": "薛之谦",
+    "audio": "assets/audio/ni-audio-16.m4a",
+    "album": "渡 The Crossing",
+    "note": ""
+  },
+  {
+    "ni_id": 106,
+    "title": "背对背拥抱",
+    "singer": "林俊杰",
+    "audio": "assets/audio/ni-audio-106.m4a",
+    "album": "100天",
+    "note": ""
+  },
+  {
+    "ni_id": 124,
+    "title": "Everything I Wanted",
+    "singer": "Billie Eilish",
+    "audio": "assets/audio/ni-audio-124.m4a",
+    "album": "everything i wanted - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 24,
+    "title": "Ocean Eyes",
+    "singer": "Billie Eilish",
+    "audio": "assets/audio/ni-audio-24.m4a",
+    "album": "dont smile at me",
+    "note": ""
+  },
+  {
+    "ni_id": 7,
+    "title": "那些你很冒险的梦",
+    "singer": "林俊杰",
+    "audio": "assets/audio/ni-audio-7.m4a",
+    "album": "學不會",
+    "note": ""
+  },
+  {
+    "ni_id": 132,
+    "title": "拥抱",
+    "singer": "五月天",
+    "audio": "assets/audio/ni-audio-132.m4a",
+    "album": "我們是五月天",
+    "note": ""
+  },
+  {
+    "ni_id": 10,
+    "title": "句号",
+    "singer": "邓紫棋",
+    "audio": "assets/audio/ni-audio-10.m4a",
+    "album": "句號 - Single",
+    "note": ""
+  },
+  {
+    "ni_id": 131,
+    "title": "人间",
+    "singer": "王菲",
+    "audio": "assets/audio/ni-audio-131.m4a",
+    "album": "王菲97",
+    "note": ""
+  },
+  {
+    "ni_id": 120,
+    "title": "Willow",
+    "singer": "Taylor Swift",
+    "audio": "assets/audio/ni-audio-120.m4a",
+    "album": "evermore",
+    "note": ""
+  },
+  {
+    "ni_id": 15,
+    "title": "认真的雪",
+    "singer": "薛之谦",
+    "audio": "assets/audio/ni-audio-15.m4a",
+    "album": "薛之謙",
+    "note": ""
+  },
+  {
+    "ni_id": 121,
+    "title": "Castle on the Hill",
+    "singer": "Ed Sheeran",
+    "audio": "assets/audio/ni-audio-121.m4a",
+    "album": "÷ (Deluxe)",
+    "note": ""
+  },
+  {
+    "ni_id": 125,
+    "title": "岁月无声",
+    "singer": "Beyond",
+    "audio": "assets/audio/ni-audio-125.m4a",
+    "album": "Beyond音樂大全101",
+    "note": ""
+  }
+]

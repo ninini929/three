@@ -2,13 +2,14 @@
 <!--
   文件名: song-detail.html
   作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
-  说明: 播放器/歌词页（T16，还原酷狗播放器 design-ref/ref-12-player.jpg；P0#2 升级版）。
-        URL ?id=N 加载（铁律8）。布局：模糊封面背景/顶栏（下拉箭头+页点+功能图标）/
-        大专辑封面+旋转唱片（JS效果④）/「歌手 - 歌名」/词作者行/
-        白卡（歌名+标签+歌词滚动区+操作行，播放时歌词逐行高亮居中滚动，JS效果⑤）/
-        进度条（timeupdate 推进/点击跳转）/
+  说明: 播放器/歌词页（还原酷狗播放页参考图，046 深色融入两页版）。
+        URL ?id=N 加载（铁律8）。布局：模糊专辑封面背景+渐变遮罩（歌词融入背景）/
+        顶栏（下拉箭头+两页点+功能图标）/
+        页1: 专辑封面+旋转唱片（JS效果④）+「当前句/下一句」歌词条+歌名标签操作行；
+        页2: 全屏歌词页（隐去封面，全部歌词逐行高亮居中滚动，JS效果⑤）；
+        点击歌词条/页点/↓按钮两页切换。进度条（timeupdate 推进/点击跳转）/
         播控（顺序/上一曲/播放/下一曲/播放列表，上下曲走播放队列）/
-        底部会员金条。登录态播放写 ni_play_logs；红心收藏复用共享逻辑。
+        底部会员金条。音频为原版 30 秒试听（本地 m4a）。
         顶栏自绘（data-ni-chrome="none"）。
         脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-song-detail.js
 -->
@@ -31,6 +32,6 @@
   <script src="assets/lib/supabase.js"></script>
   <script src="assets/js/ni-config.js"></script>
   <script src="assets/js/ni-common.js?v=1210"></script>
-  <script src="assets/js/ni-song-detail.js?v=1210"></script>
+  <script src="assets/js/ni-song-detail.js?v=1211"></script>
 </body>
 </html>

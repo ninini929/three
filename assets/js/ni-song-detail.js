@@ -1,14 +1,15 @@
 /**
  * 文件名: assets/js/ni-song-detail.js
  * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
- * 说明: 播放器/歌词页逻辑（T16，还原 ref-12；P0#2 升级版）。URL ?id=N 加载；
- *       模糊封面背景 + 大专辑封面与右侧旋转唱片；歌名/歌手/标签/操作行；
- *       播放器 JS效果④：播放/暂停 + 封面旋转 + 进度条（timeupdate 推进/点击跳转）+
- *       时长显示 + ended 复位；上一曲/下一曲走播放队列（niSkipSong）；
- *       JS效果⑤ 歌词滚动同步：LRC 解析逐行渲染，播放时高亮当前行并居中滚动
- *       （演示音频为 4 秒样音，时长 < 15s 时按比例映射到歌词时间轴，效果可见）；
- *       操作行红心/评论角标由 ni_play_count 派生；「词：」署名改为占位说明；
- *       播放列表按钮跳 playlist.html；登录态播放写 ni_play_logs；红心收藏。
+ * 说明: 播放器/歌词页逻辑（还原酷狗播放页参考图，046 深色融入版）。URL ?id=N 加载；
+ *       模糊专辑封面背景（融入式深色氛围）+ 两页结构：
+ *       页1 = 专辑封面卡 + 右侧旋转唱片（JS效果④）+ 只显示「当前句/下一句」的歌词条；
+ *       页2 = 全屏歌词页（隐去封面，全部歌词逐行高亮居中滚动，JS效果⑤），
+ *       点击封面页歌词条/页点 → 进入歌词页；点击歌词页 ↓ 按钮/页点 → 返回封面页。
+ *       播放器：播放/暂停 + 进度条（timeupdate 推进/点击跳转）+ 时长显示 + ended 复位；
+ *       上一曲/下一曲走播放队列（niSkipSong）；
+ *       样音 < 15s 时按比例映射歌词时间轴；原版 30 秒试听按真实时间轴同步；
+ *       操作行红心/评论角标由 ni_play_count 派生；登录态播放写 ni_play_logs；红心收藏。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
 (function () {
@@ -72,51 +73,53 @@
       '<div style="margin-top:14px"><a class="ni-btn ni-btn--ghost" href="song-list.html">去乐库看看</a></div></div>';
   }
 
-  /* ---------- 渲染页面（还原 ref-12 播放器布局） ---------- */
+  /* ---------- 渲染页面（还原酷狗播放页参考图：两页结构 + 深色融入） ---------- */
   function niRenderPage() {
     document.title = niSong.ni_title + ' - 酷狗音乐';
-    // 歌词渲染（P0#2）：LRC 逐行渲染；无歌词时显示占位提示
+    // 歌词渲染：LRC 逐行；无歌词时显示占位提示
     niLyricLines = niParseLrc(niSong.ni_lyric || '');
     niLyricCur = -1;
     var niLyricHtml = niLyricLines.length
-      ? '<div class="ni-lyric" id="niLyricBox">' +
-        niLyricLines.map(function (niL) {
+      ? niLyricLines.map(function (niL) {
           return '<p class="ni-lyric__line">' + niEscapeHtml(niL.text) + '</p>';
-        }).join('') + '</div>'
-      : '<div class="ni-lyric ni-lyric--empty" id="niLyricBox"><p class="ni-lyric__line">暂无歌词，请欣赏旋律</p></div>';
+        }).join('')
+      : '<p class="ni-lyric__line">暂无歌词，请欣赏旋律</p>';
+    var niTagsHtml =
+      '<span>' + niEscapeHtml(niSong.ni_singers.ni_name) + '</span>' +
+      '<span class="ni-playpage__tag">原唱</span>' +
+      '<span class="ni-playpage__tag">VIP</span>' +
+      '<span class="ni-playpage__tag">标准</span>' +
+      '<span class="ni-playpage__tag">耳机音效</span>' +
+      '<span class="ni-playpage__tag">伴唱</span>';
     // 操作行角标：收藏数/评论数由播放量派生（演示口径）
     var niFavCount = niFmtCount(Math.round((niSong.ni_play_count || 0) / 50));
     var niCmtCount = niFmtCount(Math.round((niSong.ni_play_count || 0) / 20));
     niBodyEl.innerHTML =
-      '<div class="ni-playpage ni-anim-fade">' +
+      '<div class="ni-playpage ni-anim-fade" id="niPlayPage">' +
         '<img class="ni-playpage__bg" src="' + niSong.ni_cover + '" alt="">' +
+        '<div class="ni-playpage__bgmask"></div>' +
         '<div class="ni-playpage__topbar">' +
           '<a class="ni-playpage__topbtn" href="javascript:history.back()" aria-label="收起">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>' +
-          '<span class="ni-playpage__dots"><i></i><i class="ni-on"></i><i></i></span>' +
+          '<span class="ni-playpage__dots" id="niDots"><i class="ni-on"></i><i></i></span>' +
           '<div class="ni-playpage__topicons">' +
             '<span>免</span>' +
             '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="7" width="10" height="10" rx="2"/><path d="M14 10l6-3v10l-6-3"/></svg></span>' +
             '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7h7"/><path d="M4 19L20 4"/><path d="M14 4h6v6"/></svg></span>' +
           '</div>' +
         '</div>' +
+        /* 页1：封面 + 唱片 + 单句歌词 + 标题标签操作行 */
         '<div class="ni-playpage__stage">' +
           '<img class="ni-playpage__cover" id="niCover" src="' + niSong.ni_cover + '" alt="封面">' +
           '<div class="ni-playpage__vinyl"><img src="' + niSong.ni_cover + '" alt=""></div>' +
         '</div>' +
-        '<p class="ni-playpage__line1">' + niEscapeHtml(niSong.ni_singers.ni_name) + ' - ' + niEscapeHtml(niSong.ni_title) + '</p>' +
-        '<p class="ni-playpage__line2">词：—（示例占位词）</p>' +
+        '<div class="ni-playpage__linebar" id="niLineBar" aria-label="点击查看全部歌词">' +
+          '<p class="ni-playpage__lcur" id="niLCur"></p>' +
+          '<p class="ni-playpage__lnext" id="niLNext"></p>' +
+        '</div>' +
         '<div class="ni-playpage__card">' +
           '<p class="ni-playpage__title">' + niEscapeHtml(niSong.ni_title) + '</p>' +
-          '<div class="ni-playpage__tags">' +
-            '<span>' + niEscapeHtml(niSong.ni_singers.ni_name) + '</span>' +
-            '<span class="ni-playpage__tag">原唱</span>' +
-            '<span class="ni-playpage__tag">VIP</span>' +
-            '<span class="ni-playpage__tag">标准</span>' +
-            '<span class="ni-playpage__tag">耳机音效</span>' +
-            '<span class="ni-playpage__tag">伴唱</span>' +
-          '</div>' +
-          niLyricHtml +
+          '<div class="ni-playpage__tags">' + niTagsHtml + '</div>' +
           '<div class="ni-playpage__ops">' +
             '<button data-ni-op="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>' +
             '<button data-ni-op="down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v10M8 11l4 4 4-4M5 19h14"/></svg></button>' +
@@ -125,6 +128,15 @@
             '<button data-ni-op="comment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><b class="ni-opbadge">' + niCmtCount + '</b></button>' +
             '<button data-ni-op="more"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>' +
           '</div>' +
+        '</div>' +
+        /* 页2：全屏歌词页（隐去封面，全部歌词滚动，↓ 返回封面页） */
+        '<div class="ni-playpage__full">' +
+          '<p class="ni-playpage__fulltitle">' + niEscapeHtml(niSong.ni_title) + '</p>' +
+          '<div class="ni-playpage__fulltags">' + niTagsHtml + '</div>' +
+          '<div class="ni-lyric ni-lyric--full" id="niLyricBox">' + niLyricHtml + '</div>' +
+          '<button class="ni-playpage__downbtn" id="niDownBtn" aria-label="返回封面页">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
+          '</button>' +
         '</div>' +
         '<div class="ni-playpage__progress">' +
           '<span class="ni-playpage__time" id="niTimeCur">0:00</span>' +
@@ -145,6 +157,7 @@
       '</div>';
 
     niEls = {
+      page: document.getElementById('niPlayPage'),
       cover: document.getElementById('niCover'),
       vinyl: document.querySelector('.ni-playpage__vinyl'),
       play: document.getElementById('niPlayBtn'),
@@ -153,8 +166,27 @@
       timeCur: document.getElementById('niTimeCur'),
       timeTotal: document.getElementById('niTimeTotal'),
       fav: document.getElementById('niFavBtn'),
-      lyricBox: document.getElementById('niLyricBox')
+      lyricBox: document.getElementById('niLyricBox'),
+      lineBar: document.getElementById('niLineBar'),
+      lCur: document.getElementById('niLCur'),
+      lNext: document.getElementById('niLNext'),
+      dots: document.getElementById('niDots')
     };
+
+    /* 两页切换（参考图交互）：封面页歌词条 / 页点 / 歌词页↓ 均可切换 */
+    function niTogglePage(niToLyric) {
+      var niIsLyric = niEls.page.classList.contains('ni-playpage--lyric');
+      var niNext = typeof niToLyric === 'boolean' ? niToLyric : !niIsLyric;
+      if (niNext === niIsLyric) return;
+      niEls.page.classList.toggle('ni-playpage--lyric', niNext);
+      niEls.dots.querySelectorAll('i').forEach(function (niD, niI) {
+        niD.classList.toggle('ni-on', (niI === 1) === niNext);
+      });
+      if (niNext) niScrollLyricTo(niLyricCur);           // 进入歌词页立即定位当前行
+    }
+    niEls.lineBar.addEventListener('click', function () { niTogglePage(true); });
+    niEls.dots.addEventListener('click', function () { niTogglePage(); });
+    document.getElementById('niDownBtn').addEventListener('click', function () { niTogglePage(false); });
 
     // 收藏切换（复用共享逻辑；未登录跳登录）
     niEls.fav.addEventListener('click', function () {
@@ -228,14 +260,18 @@
   }
 
   /**
-   * 歌词滚动同步（JS效果⑤，P0#2）：按播放时间定位当前行，高亮并在歌词容器内居中。
-   * 居中采用 scrollIntoView({block:'center'}) 的等效实现：手动设置容器 scrollTop，
-   * 避免联动滚动页面级滚动容器造成整页跳动。
-   * 演示音频为 4 秒循环样音：真实时长 < 15 秒时，按比例映射到歌词时间轴，
-   * 使逐行滚动效果在样音上完整可见（真实音频时长不受影响）。
+   * 歌词滚动同步（JS效果⑤）：按播放时间定位当前行。
+   * 页1（封面页歌词条）：更新「当前句 + 下一句」两行文本；
+   * 页2（全歌词页）：逐行高亮并居中滚动（仅歌词页可见时计算滚动位置）。
+   * 样音时长 < 15 秒时按比例映射到歌词时间轴；原版 30 秒试听按真实时间轴同步。
    */
   function niSyncLyric(niCur, niDur) {
-    if (!niLyricLines.length || !niEls.lyricBox) return;
+    if (!niEls.lineBar) return;
+    if (!niLyricLines.length) {
+      niEls.lCur.textContent = '暂无歌词，请欣赏旋律';
+      niEls.lNext.textContent = '';
+      return;
+    }
     var niT = niCur;
     if (niDur && niDur < 15) {
       var niLast = niLyricLines[niLyricLines.length - 1].t;
@@ -247,12 +283,24 @@
     }
     if (niIdx === niLyricCur) return;
     niLyricCur = niIdx;
+    // 页1：当前句 + 下一句
+    niEls.lCur.textContent = niLyricLines[niIdx].text;
+    niEls.lNext.textContent = niIdx + 1 < niLyricLines.length ? niLyricLines[niIdx + 1].text : '';
+    // 页2：逐行高亮 + 居中滚动
     var niLineEls = niEls.lyricBox.querySelectorAll('.ni-lyric__line');
-    if (!niLineEls.length || niIdx >= niLineEls.length) return;
-    for (var niJ = 0; niJ < niLineEls.length; niJ++) {
-      niLineEls[niJ].classList.toggle('ni-lyric__line--on', niJ === niIdx);
+    if (niLineEls.length && niIdx < niLineEls.length) {
+      for (var niJ = 0; niJ < niLineEls.length; niJ++) {
+        niLineEls[niJ].classList.toggle('ni-lyric__line--on', niJ === niIdx);
+      }
+      if (niEls.page.classList.contains('ni-playpage--lyric')) niScrollLyricTo(niIdx);
     }
-    var niTarget = niLineEls[niIdx];
+  }
+
+  /** 歌词页定位当前行（容器内居中） */
+  function niScrollLyricTo(niIdx) {
+    var niLineEls = niEls.lyricBox.querySelectorAll('.ni-lyric__line');
+    if (!niLineEls.length || niIdx < 0 || niIdx >= niLineEls.length) return;
+    var niTarget = niLineEls[Math.max(niIdx, 0)];
     niEls.lyricBox.scrollTop = niTarget.offsetTop - niEls.lyricBox.clientHeight / 2 + niTarget.clientHeight / 2;
   }
 
