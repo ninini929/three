@@ -1,7 +1,8 @@
 /**
  * 文件名: assets/js/ni-admin.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
- * 说明: 管理后台页逻辑（T11）。登录守卫（401 踢登录）+ 管理员判定（403 无权限）；
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+ * 说明: 管理后台页逻辑（T11）。登录守卫（未登录跳 login.html?ni_redirect=admin.html，
+ *       登录成功后回跳后台；401 踢登录）+ 管理员判定（403 显示友好提示与返回按钮）；
  *       stats 卡片与本地 ECharts（分类饼图/近7日折线）；三实体（歌曲/歌手/歌单）
  *       分页列表 + 防抖搜索 + 弹窗表单新增/编辑 + 删除确认；全部走 ni-admin
  *       Edge Function（统一响应 {code,message,data}）。
@@ -43,9 +44,13 @@
     });
   }
 
-  /* ---------- 初始化：登录守卫 ---------- */
+  /* ---------- 初始化：登录守卫（P0#3：未登录带回跳参数去登录页） ---------- */
   niRestoreAuth().then(function (niSession) {
-    if (!niSession || !niSession.access_token) { niRequireLogin(); return; }
+    if (!niSession || !niSession.access_token) {
+      niToast('请先登录管理员账号', 'error');
+      setTimeout(function () { location.href = 'login.html?ni_redirect=admin.html'; }, 600);
+      return;
+    }
     niToken = niSession.access_token;
     niCallAdmin('stats').then(function (niR) {
       if (niR.niStatus === 401 || niR.niJ.code === 401) {
@@ -55,7 +60,14 @@
         return;
       }
       if (niR.niJ.code === 403) {
-        niGuardEl.textContent = '⛔ 无管理员权限（需 ni_profiles.ni_role = admin）';
+        // P0#3：普通账号进入后台的友好提示（不白屏），提供返回按钮
+        niGuardEl.innerHTML =
+          '<p style="font-size:15px;font-weight:700;margin-top:6px;">当前账号不是管理员</p>' +
+          '<p style="margin-top:8px;">请使用管理员账号登录后再访问后台管理</p>' +
+          '<div style="margin-top:16px;">' +
+            '<a class="ni-btn ni-btn--ghost" style="display:inline-block;padding:9px 22px;" href="login.html?ni_redirect=admin.html">返回登录</a>' +
+            '<a class="ni-btn ni-btn--ghost" style="display:inline-block;padding:9px 22px;margin-left:10px;" href="index.html">回首页</a>' +
+          '</div>';
         niGuardEl.classList.remove('ni-hidden');
         return;
       }

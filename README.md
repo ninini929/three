@@ -2,44 +2,57 @@
   文件名: README.md
   作者: 倪铭浩 (niminghao)
   学号: 24001010611
-  时间: 2026-12-05
-  说明: 项目说明文档（骨架，随开发进度补全）
+  时间: 2026-12-10
+  说明: 项目说明文档（与当前实现保持一致）
 -->
 
 # 酷狗音乐移动端网站
 
-高级网页设计三级项目。仿酷狗音乐的移动端站点（375px 基准），含前台、后台管理与 Kimi AI 助手。
+高级网页设计三级项目。仿酷狗音乐的移动端站点（375px 基准），含前台 25 页、后台管理与 Kimi AI 助手。
 
 - 作者：倪铭浩
 - 学号：24001010611
 - 仓库：https://github.com/ninini929/three
 
 ## 技术栈
-- 前端：原生 HTML + CSS3 + JavaScript（无框架、无 CDN，资源全本地化）
-- 后端：Node.js + Express + SQLite（better-sqlite3）
-- 鉴权：bcrypt 密码哈希 + JWT 登录态保持
+- 前端：原生 HTML + CSS3 + JavaScript（无框架、无 CDN，图片/图标/音频全本地化）
+- 后端：Supabase（Auth 邮箱密码登录 + Postgres 7 表 + RLS 行级安全 + Edge Functions）
+- Edge Functions：`ni-admin`（后台 CRUD/统计，统一响应 `{code,message,data}`）、`ni-ai`（Kimi 代理）
 - 图表：ECharts（本地引用，真实统计接口驱动）
-- AI：Kimi API（服务端代理，Key 仅存 server/.env）
+- AI：Kimi API（Edge Function 服务端代理，Key 仅存 Supabase secrets）
 
-## 快速开始（待补全运行细节）
+## 快速开始
 ```bash
-npm install
-copy server\.env.example server\.env   # 填入真实 NI_KIMI_API_KEY
-npm start                              # 访问 http://localhost:3000/index.html
+# 1. 静态托管任意方式均可，例如：
+python -m http.server 8611
+# 2. 浏览器访问 http://localhost:8611/index.html
 ```
+- 无需本地数据库：Supabase 项目远程托管（连接配置见 `assets/js/ni-config.js` 的公开 anon key）。
+- 数据初始化脚本（管理员手动执行，见 supabase/ 目录）：`ni-schema.sql` → `ni-seed.sql` → `ni-seed-songs.sql` → `ni-lyric-update.sql`。
+- Edge Function 部署脚本见 `tools/ni-deploy-*.ps1`（需要 `.env` 中的 access token）。
 
-## 目录结构（随开发更新）
+## 演示账号
+| 角色 | 邮箱 | 密码 | 用途 |
+| ---- | ---- | ---- | ---- |
+| 管理员 | `ni-admin@example.com` | `ni_admin123` | 打开 `admin.html` 看仪表盘（6 统计卡 + 饼图/折线图）与三实体增删改查 |
+| 普通用户 | `ni-demo@example.com` | `ni_demo123` | 前台全流程：播放/收藏/个人中心/AI 助手；进后台会看到友好 403 提示 |
+
+- 后台入口：个人中心「后台管理」卡片（仅管理员可见），或直接访问 `admin.html`（未登录会先跳登录页，登录成功后自动回跳后台）。
+
+## 目录结构
 ```
 three/
-├── index.html ...            # 前台 12 页
-├── admin/                    # 后台 3 页
-├── assets/                   # 本地资源（css/js/images/fonts/audio/lib）
-├── server/                   # Express 后端
+├── index.html ...            # 前台页面（首页/乐库/听书/播放器/搜索/登录/注册/个人中心等）
+├── admin.html                # 管理后台（仪表盘 + 三实体 CRUD）
+├── assets/                   # 本地资源（css/js/images/audio/lib，唯一 CSS: niminghao.css）
+├── supabase/                 # 建表/RLS/种子 SQL 与 Edge Functions 源码
+├── tools/                    # 数据库执行与资源生成脚本（开发期使用）
 └── spec.md / tasks.md / api.md / database.md / agents.md
 ```
 
 ## 功能清单（详见 spec.md）
-- 前台 ≥8 页：首页/歌曲列表/歌曲详情/歌手/歌单/搜索/登录/注册/个人中心/AI 助手
-- 后台：歌曲、歌手、歌单 3 实体增删改查 + 搜索 + 分页 + 登录鉴权（未登录 401）
+- 前台 25 页：首页/乐库/听书/刷歌/直播/会员/赚钱/歌曲列表/播放器歌词页/歌手/歌单/搜索/登录/注册/个人中心/AI 助手等
+- 播放器：封面旋转 + 进度条 + 歌词逐行高亮居中滚动（LRC 同步）+ 播放队列
+- 后台：歌曲、歌手、歌单 3 实体增删改查 + 搜索 + 分页 + 登录鉴权（未登录 401，普通用户 403）
 - 仪表盘：ECharts 由真实统计接口驱动
 - AI：听歌报告 / 推荐音乐 / 自然语言搜歌（LLM 失败降级提示）

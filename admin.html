@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   文件名: admin.html
-  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
-  说明: 管理后台页（T11）。登录守卫 + 管理员判定（ni_profiles.ni_role）；
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
+  说明: 管理后台页（T11）。登录守卫（未登录跳登录并带回跳参数）+ 管理员判定（ni_profiles.ni_role，
+        普通账号显示友好提示与返回按钮）；
         stats 卡片（真实统计）+ 本地 ECharts（分类分布饼图/近7日播放折线）；
         歌曲/歌手/歌单三实体管理：分页列表 + 搜索 + 弹窗表单新增/编辑 + 删除确认。
         数据全部经 ni-admin Edge Function（统一响应 {code,message,data}）。
@@ -77,6 +78,6 @@
   <script src="assets/lib/echarts.min.js"></script>
   <script src="assets/js/ni-config.js"></script>
   <script src="assets/js/ni-common.js?v=1208"></script>
-  <script src="assets/js/ni-admin.js"></script>
+  <script src="assets/js/ni-admin.js?v=1210"></script>
 </body>
 </html>

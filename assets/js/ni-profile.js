@@ -1,10 +1,11 @@
 /**
  * 文件名: assets/js/ni-profile.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
  * 说明: 个人中心页逻辑（T8）。恢复登录态（未登录跳登录）；
  *       真实聚合：累计听歌时长(ni_play_logs join ni_songs)、我喜欢数(ni_favorites count)、
  *       全部歌曲数(ni_songs count)、最近播放(日志倒序去重)、我的收藏(可取消红心)；
- *       听歌报告入口(T9)；退出登录(signOut + 清登录态)。
+ *       听歌报告入口(T9)；退出登录(signOut + 清登录态)；
+ *       后台管理入口（P0#3）：仅 ni_profiles.ni_role='admin' 时显示，进 admin.html。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
 (function () {
@@ -89,6 +90,29 @@
     niLoadRecents(niUser);
     niLoadPlaylists(niUser);
     niLoadFavorites(niUser);
+    niLoadAdminEntry(niUser);
+  }
+
+  /* ---------- 后台管理入口（P0#3）：仅管理员可见 ---------- */
+  function niLoadAdminEntry(niUser) {
+    window.NI_SB.from('ni_profiles')
+      .select('ni_role')
+      .eq('ni_id', niUser.id)
+      .maybeSingle()
+      .then(function (niRes) {
+        if (!niRes.data || niRes.data.ni_role !== 'admin') return;
+        var niCard = document.getElementById('niUserCard');
+        if (!niCard) return;
+        var niEntry = document.createElement('div');
+        niEntry.className = 'ni-usercard__entry';
+        niEntry.style.cursor = 'pointer';
+        niEntry.innerHTML =
+          '<span>🛠 后台管理 · 内容管理与数据统计</span><a>进入 ›</a>';
+        niEntry.addEventListener('click', function () {
+          location.href = 'admin.html';
+        });
+        niCard.appendChild(niEntry);
+      });
   }
 
   /* ---------- 5 图标格（我喜欢/全部为真实计数） ---------- */

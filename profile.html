@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
   文件名: profile.html
-  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+  作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
   说明: 个人中心页（T8，还原酷狗「我的」页 design-ref/ref-05-profile.jpg）。
         真实数据：昵称(ni_user)、累计听歌时长(ni_play_logs join ni_songs 聚合)、
         我喜欢数(ni_favorites count)、最近播放(日志倒序去重)、我的收藏(可取消)。
+        后台管理入口仅管理员可见（P0#3）。
         未登录 niRequireLogin 跳登录页；退出登录清 Supabase session。
         顶栏自绘（data-ni-chrome="none"）。
         脚本加载顺序: supabase.js -> ni-config.js -> ni-common.js -> ni-profile.js
@@ -35,6 +36,6 @@
   <script src="assets/lib/supabase.js"></script>
   <script src="assets/js/ni-config.js"></script>
   <script src="assets/js/ni-common.js?v=1208"></script>
-  <script src="assets/js/ni-profile.js"></script>
+  <script src="assets/js/ni-profile.js?v=1210"></script>
 </body>
 </html>

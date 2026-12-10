@@ -1,8 +1,9 @@
 /**
  * 文件名: assets/js/ni-login.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-07
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
  * 说明: 登录页逻辑。Supabase Auth 邮箱+密码登录；实时表单校验；
- *       成功后 token 存 localStorage（ni_token/ni_user），同步 ni_profiles 后跳首页。
+ *       成功后 token 存 localStorage（ni_token/ni_user），同步 ni_profiles 后跳转：
+ *       URL 带 ?ni_redirect=xxx.html 时回跳该页（后台守卫用，P0#3），否则跳首页。
  *       依赖: supabase.js / ni-config.js / ni-common.js
  */
 (function () {
@@ -55,9 +56,15 @@
     return niMsg || '登录失败，请稍后再试';
   }
 
-  /* ---------- 已登录用户直接回首页 ---------- */
+  /* ---------- 登录后跳转目标（P0#3）：仅允许站内 .html，防开放跳转 ---------- */
+  var niRedirect = niQuery('ni_redirect') || '';
+  function niGoAfterLogin() {
+    location.href = /^[\w.-]+\.html$/.test(niRedirect) ? niRedirect : 'index.html';
+  }
+
+  /* ---------- 已登录用户：有回跳参数去目标页，否则回首页 ---------- */
   niRestoreAuth().then(function (niSession) {
-    if (niSession) location.replace('index.html');
+    if (niSession) niGoAfterLogin();
   });
 
   /* ---------- 提交登录 ---------- */
@@ -94,7 +101,7 @@
         // 同步 ni_profiles（失败不阻断登录）
         niSyncProfile(niSession.user).then(function () {
           niToast('登录成功');
-          setTimeout(function () { location.href = 'index.html'; }, 500);
+          setTimeout(niGoAfterLogin, 500);
         });
       })
       .catch(function () {
