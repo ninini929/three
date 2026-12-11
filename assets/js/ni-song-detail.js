@@ -138,6 +138,8 @@
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
           '</button>' +
         '</div>' +
+        /* 底部组：空间够时贴底，不够时随页面滚动，任何视口高度都不会被裁切 */
+        '<div class="ni-playpage__bottom">' +
         '<div class="ni-playpage__progress">' +
           '<span class="ni-playpage__time" id="niTimeCur">0:00</span>' +
           '<div class="ni-playpage__bar" id="niBar"><div class="ni-playpage__bar-inner" id="niBarInner"></div></div>' +
@@ -154,6 +156,7 @@
         '<a class="ni-playpage__vipbar" href="vip.html">' +
           '<i>▲</i><span>会员歌曲限时免费试听</span><b>¥1.88开通 ›</b>' +
         '</a>' +
+        '</div>' +
       '</div>';
 
     niEls = {

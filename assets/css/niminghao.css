@@ -1788,9 +1788,14 @@ input, select, textarea { font-family: inherit; outline: none; }
 /* ========== 播放器/歌词页（T16，还原 ref-12） ========== */
 .ni-page--player { background: #6a5a4a; }
 .ni-playpage {
-  position: relative; height: 100vh;
+  position: relative; min-height: 100vh;
   display: flex; flex-direction: column;
-  overflow: hidden;
+}
+/* 底部组（进度/控制/会员条）：贴底但不裁切，视口过矮时随页面滚动 */
+.ni-playpage__bottom {
+  position: relative; z-index: 1;
+  flex-shrink: 0;
+  margin-top: auto;
 }
 .ni-playpage__bg {
   position: fixed; left: 0; top: 0; width: 375px; height: 100vh;
@@ -1931,8 +1936,8 @@ input, select, textarea { font-family: inherit; outline: none; }
   border-color: rgba(255, 255, 255, 0.32);
 }
 .ni-lyric--full {
-  flex: 1 1 auto;
-  height: auto; max-height: none;
+  flex: 1 0 auto;
+  height: auto; max-height: 420px;
   margin-top: 10px;
 }
 .ni-lyric--full .ni-lyric__line {
