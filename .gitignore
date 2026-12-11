@@ -19,4 +19,7 @@ Thumbs.db
 # 酷狗原图参考（版权素材，仅本地还原用，不入仓库）
 design-ref/
 
+# 报告截图临时佐证（生成报告用，不入仓库）
+.report-evidence/
+
 supabase/.temp/
