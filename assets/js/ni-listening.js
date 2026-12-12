@@ -2,7 +2,7 @@
  * 文件名: assets/js/ni-listening.js
  * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-11
  * 说明: 听书页逻辑（T16；050 素材统一版）。听书条目为演示数组，
- *       封面复用真实专辑图 assets/images/covers/ni-cover-N.jpg（%81），
+ *       封面直取真实专辑图 assets/images/covers/ni-cover-N.webp（100–115 段），
  *       试听音频复用原版 30 秒试听 assets/audio/ni-audio-N.m4a（%81）；
  *       点击卡片写入全局播放条并提示试听；男频/女频与分类 tab 切换过滤；
  *       会员倒计时每秒跳动（基于次日零点倒推）。
@@ -12,26 +12,26 @@
 
   /* ---------- 演示听书数据（ni_type: 男频/女频） ---------- */
   var NI_BOOKS = [
-    { niTitle: '人性觉醒', niTag: '完结', niHot: '1157.0万', niCat: '小说', niType: '男频', niCover: 41 },
-    { niTitle: '剑来（精品三播）', niTag: '精品', niHot: '2.8亿', niCat: '小说', niType: '男频', niCover: 42 },
-    { niTitle: '神医俏佳人', niTag: '', niHot: '2621万', niCat: '小说', niType: '女频', niCover: 43 },
-    { niTitle: '民间诡闻|民间鬼故事', niTag: '完结', niHot: '521万', niCat: '解压', niType: '男频', niCover: 44 },
-    { niTitle: '上门龙婿（进击的叶辰）', niTag: '精品', niHot: '815万', niCat: '都市', niType: '男频', niCover: 45 },
-    { niTitle: '中国皇帝秘史|老梁说历史', niTag: '完结', niHot: '752.6万', niCat: '人文', niType: '男频', niCover: 46 },
-    { niTitle: '留守女人', niTag: '完结', niHot: '819万', niCat: '小说', niType: '女频', niCover: 47 },
-    { niTitle: '仕途红颜|权谋逆袭', niTag: '', niHot: '966.2万', niCat: '小说', niType: '男频', niCover: 48 },
-    { niTitle: '凡人修仙传', niTag: '精品', niHot: '1.2亿', niCat: '小说', niType: '男频', niCover: 49 },
-    { niTitle: '斗破苍穹', niTag: '完结', niHot: '9800万', niCat: '小说', niType: '男频', niCover: 50 },
-    { niTitle: '微微一笑很倾城', niTag: '', niHot: '456万', niCat: '小说', niType: '女频', niCover: 51 },
-    { niTitle: '郭德纲相声精选', niTag: '完结', niHot: '2300万', niCat: '相声', niType: '男频', niCover: 52 },
-    { niTitle: '白夜追凶|悬疑推理', niTag: '精品', niHot: '678万', niCat: '解压', niType: '男频', niCover: 53 },
-    { niTitle: '三体广播剧', niTag: '精品', niHot: '3456万', niCat: '人文', niType: '男频', niCover: 54 },
-    { niTitle: '暗恋·橘生淮南', niTag: '', niHot: '389万', niCat: '小说', niType: '女频', niCover: 55 },
-    { niTitle: '盗墓笔记', niTag: '完结', niHot: '1.5亿', niCat: '小说', niType: '男频', niCover: 56 }
+    { niTitle: '人性觉醒', niTag: '完结', niHot: '1157.0万', niCat: '小说', niType: '男频', niCover: 100 },
+    { niTitle: '剑来（精品三播）', niTag: '精品', niHot: '2.8亿', niCat: '小说', niType: '男频', niCover: 101 },
+    { niTitle: '神医俏佳人', niTag: '', niHot: '2621万', niCat: '小说', niType: '女频', niCover: 102 },
+    { niTitle: '民间诡闻|民间鬼故事', niTag: '完结', niHot: '521万', niCat: '解压', niType: '男频', niCover: 103 },
+    { niTitle: '上门龙婿（进击的叶辰）', niTag: '精品', niHot: '815万', niCat: '都市', niType: '男频', niCover: 104 },
+    { niTitle: '中国皇帝秘史|老梁说历史', niTag: '完结', niHot: '752.6万', niCat: '人文', niType: '男频', niCover: 105 },
+    { niTitle: '留守女人', niTag: '完结', niHot: '819万', niCat: '小说', niType: '女频', niCover: 106 },
+    { niTitle: '仕途红颜|权谋逆袭', niTag: '', niHot: '966.2万', niCat: '小说', niType: '男频', niCover: 107 },
+    { niTitle: '凡人修仙传', niTag: '精品', niHot: '1.2亿', niCat: '小说', niType: '男频', niCover: 108 },
+    { niTitle: '斗破苍穹', niTag: '完结', niHot: '9800万', niCat: '小说', niType: '男频', niCover: 109 },
+    { niTitle: '微微一笑很倾城', niTag: '', niHot: '456万', niCat: '小说', niType: '女频', niCover: 110 },
+    { niTitle: '郭德纲相声精选', niTag: '完结', niHot: '2300万', niCat: '相声', niType: '男频', niCover: 111 },
+    { niTitle: '白夜追凶|悬疑推理', niTag: '精品', niHot: '678万', niCat: '解压', niType: '男频', niCover: 112 },
+    { niTitle: '三体广播剧', niTag: '精品', niHot: '3456万', niCat: '人文', niType: '男频', niCover: 113 },
+    { niTitle: '暗恋·橘生淮南', niTag: '', niHot: '389万', niCat: '小说', niType: '女频', niCover: 114 },
+    { niTitle: '盗墓笔记', niTag: '完结', niHot: '1.5亿', niCat: '小说', niType: '男频', niCover: 115 }
   ];
 
-  /* ---------- 封面/音频池（复用真实专辑图与 30 秒原版试听，%81 轮换） ---------- */
-  function niCover(niIdx) { return 'assets/images/covers/ni-cover-' + ((niIdx - 1) % 81 + 1) + '.webp'; }
+  /* ---------- 封面/音频池（封面直取真实专辑图编号，音频复用 30 秒原版试听 %81 轮换） ---------- */
+  function niCover(niIdx) { return 'assets/images/covers/ni-cover-' + niIdx + '.webp'; }
   function niAudio(niIdx) { return 'assets/audio/ni-audio-' + ((niIdx - 1) % 81 + 1) + '.m4a'; }
 
   function niShuffle(niArr) {
