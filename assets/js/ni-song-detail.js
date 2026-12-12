@@ -293,10 +293,13 @@
       niEls.lNext.textContent = '';
       return;
     }
+    // 30 秒试听 vs 整首歌词：按歌词实际跨度 [首行, 尾行+4] 等比例映射，
+    // 进度条走多少比例，歌词就滚动同样的比例（两端对齐，中途线性同步）
+    var niFirst = niLyricLines[0].t;
     var niLast = niLyricLines[niLyricLines.length - 1].t;
     var niT = niCur;
     if (niDur && niLast > niDur) {
-      niT = (niCur / niDur) * (niLast + 4);
+      niT = niFirst + (niCur / niDur) * (niLast + 4 - niFirst);
     }
     var niIdx = 0;
     for (var niI = 0; niI < niLyricLines.length; niI++) {
