@@ -243,3 +243,9 @@
 **提示词原文**：部分歌曲的首句与歌词首句不对应，导致歌词没有正确显示，可以从预览起点角度来修正，或者更换这部分音乐的偏移量
 
 **执行说明**：建立每首可配置的预览起点偏移机制——ni_songs 加列 ni_preview_offset（int，默认 45，iTunes 规范 preview_start_index），supabase/ni-preview-offset.sql（tools/ni-exec-preview-offset.ps1 执行，已生效）；ni-api detail 接口 select 补该列并重新部署；niSyncLyric 改读 niSong.ni_preview_offset（缺失/非法时回退 45）。修正某首歌时只需 UPDATE ni_songs SET ni_preview_offset = <首句LRC时间戳秒> WHERE ni_id = <id>。待用户提供"哪首歌试听开头唱的是哪句词"后反算 offset 逐首填库。
+
+## 057 | 2026-12-12 | 模型: GLM-5.3-Flash
+
+**提示词原文**：海阔天空，原谅我这一生不羁放纵爱自由；光年之外，我没想到为了你我能疯狂到。。。
+
+**执行说明**：按用户报的试听首句反算 LRC 时间戳并入库——海阔天空（id25）：首句为副歌"原諒我這一生不羈放縱愛自由"（LRC 首次出现 70s，其后 77/84/90s 句子链与副歌走向吻合）→ offset=70；光年之外（id8）：LRC 为繁体，"我沒想到 為了你 我能瘋狂到"首次出现 65.35s → offset=65。已 UPDATE 入库并经 detail 接口确认，puppeteer 播放验证两首当前句/下一句与用户描述逐字对应（原谅我这一生…→也会怕有一天会跌倒；我沒想到…→山崩海嘯…）。修正语句已回写 supabase/ni-preview-offset.sql 作为可复现记录。

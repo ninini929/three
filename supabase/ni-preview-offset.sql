@@ -6,5 +6,11 @@
 
 ALTER TABLE ni_songs ADD COLUMN IF NOT EXISTS ni_preview_offset integer NOT NULL DEFAULT 45;
 
--- 修正示例：某首歌试听开头唱的是 LRC 第 N 句，offset = 那句的时间戳（秒）
--- UPDATE ni_songs SET ni_preview_offset = 63 WHERE ni_id = 12;
+-- 实际修正（056，试听开头唱的第一句 ↔ LRC 时间戳反算）：
+-- 25 海阔天空：试听开头为副歌"原諒我這一生不羈放縱愛自由"（LRC 70s）
+-- 8 光年之外：试听开头为"我沒想到 為了你 我能瘋狂到"（LRC 65s）
+UPDATE ni_songs SET ni_preview_offset = 70 WHERE ni_id = 25;
+UPDATE ni_songs SET ni_preview_offset = 65 WHERE ni_id = 8;
+
+-- 后续修正模板：试听开头唱的是 LRC 第 N 句 → offset = 那句的时间戳（秒）
+-- UPDATE ni_songs SET ni_preview_offset = <秒> WHERE ni_id = <id>;
