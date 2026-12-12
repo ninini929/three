@@ -57,14 +57,19 @@ POST /functions/v1/ni-api
   "code": 0, "message": "ok",
   "data": {
     "list": [
-      { "ni_id": 1, "ni_title": "手写的从前", "ni_cover": "assets/images/ni-song-1.svg",
-        "ni_audio": "assets/audio/ni-song-1.wav", "ni_category": "华语流行",
-        "ni_duration": 4, "ni_play_count": 98210, "ni_singers": { "ni_name": "周杰伦" } }
+      { "ni_id": 1, "ni_title": "晴天", "ni_cover": "assets/images/covers/ni-cover-1.webp",
+        "ni_audio": "assets/audio/ni-audio-1.m4a", "ni_category": "华语流行",
+        "ni_duration": 30, "ni_play_count": 98210, "ni_lyric": "[00:28.90]故事的小黃花…",
+        "ni_singers": { "ni_name": "周杰伦" } }
     ],
     "total": 81, "page": 1, "page_size": 12
   }
 }
 ```
+
+说明：封面为真实专辑图本地存储（webp/jpg），音频为原版 30 秒试听（本地 m4a），
+ni_lyric 为原版 LRC 歌词；三者在初始化 SQL（ni-real-assets.sql / ni-audio-preview.sql /
+ni-lyric-fix.sql）中写入。
 
 错误示例：`{ "code": 404, "message": "歌曲不存在或已下架", "data": null }`。
 
@@ -134,8 +139,8 @@ POST `/functions/v1/ni-admin`，Header：`Authorization: Bearer <管理员JWT>`�
 ```json
 { "ni_action": "create", "ni_entity": "songs",
   "ni_params": { "ni_title": "测试歌曲", "ni_singer_id": 1, "ni_category": "华语流行",
-                 "ni_cover": "assets/images/ni-song-40.svg", "ni_audio": "assets/audio/ni-song-40.wav",
-                 "ni_duration": 4 } }
+                 "ni_cover": "assets/images/covers/ni-cover-40.webp", "ni_audio": "assets/audio/ni-audio-40.m4a",
+                 "ni_duration": 30 } }
 ```
 
 stats 响应结构：

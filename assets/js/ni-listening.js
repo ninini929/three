@@ -31,7 +31,7 @@
   ];
 
   /* ---------- 封面/音频池（复用真实专辑图与 30 秒原版试听，%81 轮换） ---------- */
-  function niCover(niIdx) { return 'assets/images/covers/ni-cover-' + ((niIdx - 1) % 81 + 1) + '.jpg'; }
+  function niCover(niIdx) { return 'assets/images/covers/ni-cover-' + ((niIdx - 1) % 81 + 1) + '.webp'; }
   function niAudio(niIdx) { return 'assets/audio/ni-audio-' + ((niIdx - 1) % 81 + 1) + '.m4a'; }
 
   function niShuffle(niArr) {

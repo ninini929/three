@@ -12,9 +12,14 @@
 数据库：Supabase 托管 Postgres（项目 ref：kcrtuxumkuvyygxsochv，本地不落库文件）
 建表与 RLS：`supabase/ni-schema.sql`（Dashboard SQL Editor 执行）
 种子数据：`supabase/ni-seed.sql`；歌曲补充：`supabase/ni-seed-songs.sql`；
-歌词列与数据：`supabase/ni-lyric-update.sql`（P0#2，ni_lyric + 12 首自写 LRC）
+歌词列与数据：`supabase/ni-lyric-update.sql`（P0#2，ni_lyric 列 + 自写占位 LRC）；
+真实素材入库：`ni-real-assets.sql`（81 张专辑原版封面 + 68 首原版歌词，045）→
+`ni-audio-preview.sql`（原版 30 秒试听 81 首，ni_duration=30）→
+`ni-lyric-fix.sql`（补 7 首人声歌原版歌词，050）→
+`ni-avatar-playlist.sql`（歌手头像派生 + 歌单 2x2 拼图封面）→
+`ni-cover-webp.sql`（封面路径 .jpg → .webp）
 
-当前数据量（2026-12-10 实测）：ni_profiles=3 / ni_singers=15 / ni_songs=81 /
+当前数据量（2026-12-11 实测）：ni_profiles=3 / ni_singers=15 / ni_songs=81 /
 ni_playlists=8 / ni_playlist_songs≈60 / ni_favorites=4 / ni_play_logs=261
 
 内置账号（Supabase Auth 邮箱注册，角色存 ni_profiles.ni_role）：
@@ -36,8 +41,8 @@ ni_playlists=8 / ni_playlist_songs≈60 / ni_favorites=4 / ni_play_logs=261
 ni_id(bigint identity PK) / ni_name / ni_avatar / ni_intro / ni_region(默认'华语') / ni_created_at
 
 ### ni_songs（歌曲）
-ni_id(PK) / ni_title / ni_singer_id(FK→ni_singers) / ni_album / ni_duration(秒，与本地 4 秒 wav 一致) /
-ni_cover / ni_audio / ni_category(默认'华语流行') / ni_play_count / ni_lyric(LRC 文本，P0#2) / ni_created_at
+ni_id(PK) / ni_title / ni_singer_id(FK→ni_singers) / ni_album / ni_duration(秒，30 秒试听为 30) /
+ni_cover / ni_audio / ni_category(默认'华语流行') / ni_play_count / ni_lyric(原版 LRC，纯音乐为空) / ni_created_at
 
 ### ni_playlists（歌单）
 ni_id(PK) / ni_title / ni_cover / ni_description / ni_category(默认'推荐') / ni_created_at
@@ -69,4 +74,7 @@ ni_idx_logs_user / ni_idx_logs_time(ni_play_logs.ni_played_at)
 ## 4. 说明
 - 用户身份不建本地用户表：注册/登录由 Supabase Auth（auth.users）完成，
   业务侧资料放 ni_profiles（含 admin 角色），与铁律"接口未登录 401"配套。
-- 歌曲音频统一为本地 4 秒 wav，ni_duration=4 与实际一致（P0#4 修正）。
+- 歌曲音频统一为本地 30 秒原版试听 m4a（64kbps 单声道），ni_duration=30 与实际一致。
+- 歌手头像为该歌手播放量最高歌曲的专辑封面（前端圆形展示）；歌单封面为
+  前 4 首歌封面合成的 2x2 网格图（tools/ni-composite-playlists.js 本地合成）。
+- 专辑封面/歌词/音频仅用于课程学习演示，版权归原权利人所有。

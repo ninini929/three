@@ -8,7 +8,7 @@
 
 # 酷狗音乐移动端网站
 
-高级网页设计三级项目。仿酷狗音乐的移动端站点（375px 基准），含前台 25 页、后台管理与 Kimi AI 助手。
+高级网页设计三级项目。仿酷狗音乐的移动端站点（375px 基准），含前台 24 页、后台 1 页与 Kimi AI 助手。
 
 - 作者：倪铭浩
 - 学号：24001010611
@@ -17,7 +17,7 @@
 ## 技术栈
 - 前端：原生 HTML + CSS3 + JavaScript（无框架、无 CDN，图片/图标/音频全本地化）
 - 后端：Supabase（Auth 邮箱密码登录 + Postgres 7 表 + RLS 行级安全 + Edge Functions）
-- Edge Functions：`ni-admin`（后台 CRUD/统计，统一响应 `{code,message,data}`）、`ni-ai`（Kimi 代理）
+- Edge Functions：`ni-admin`（后台 CRUD/统计）、`ni-api`（前台公开数据统一接口）、`ni-ai`（Kimi 代理），统一响应 `{code,message,data}`
 - 图表：ECharts（本地引用，真实统计接口驱动）
 - AI：Kimi API（Edge Function 服务端代理，Key 仅存 Supabase secrets）
 
@@ -28,7 +28,7 @@ python -m http.server 8611
 # 2. 浏览器访问 http://localhost:8611/index.html
 ```
 - 无需本地数据库：Supabase 项目远程托管（连接配置见 `assets/js/ni-config.js` 的公开 anon key）。
-- 数据初始化脚本（管理员手动执行，见 supabase/ 目录）：`ni-schema.sql` → `ni-seed.sql` → `ni-seed-songs.sql` → `ni-lyric-update.sql`。
+- 数据初始化脚本（管理员手动执行，见 supabase/ 目录）：`ni-schema.sql` → `ni-seed.sql` → `ni-seed-songs.sql` → `ni-lyric-update.sql` → `ni-real-assets.sql`（专辑原版封面+歌词）→ `ni-audio-preview.sql`（原版 30 秒试听）→ `ni-lyric-fix.sql`（补 7 首）→ `ni-avatar-playlist.sql`（歌手头像/歌单拼图封面）→ `ni-cover-webp.sql`（封面转 webp）。
 - Edge Function 部署脚本见 `tools/ni-deploy-*.ps1`（需要 `.env` 中的 access token）。
 
 ## 演示账号
@@ -51,8 +51,12 @@ three/
 ```
 
 ## 功能清单（详见 spec.md）
-- 前台 25 页：首页/乐库/听书/刷歌/直播/会员/赚钱/歌曲列表/播放器歌词页/歌手/歌单/搜索/登录/注册/个人中心/AI 助手等
+- 前台 24 页：首页/乐库/听书/刷歌/直播/会员/赚钱/歌曲列表/播放器歌词页/歌手/歌单/搜索/登录/注册/个人中心/AI 助手等
 - 播放器：封面旋转 + 进度条 + 歌词逐行高亮居中滚动（LRC 同步）+ 播放队列
 - 后台：歌曲、歌手、歌单 3 实体增删改查 + 搜索 + 分页 + 登录鉴权（未登录 401，普通用户 403）
 - 仪表盘：ECharts 由真实统计接口驱动
 - AI：听歌报告 / 推荐音乐 / 自然语言搜歌（LLM 失败降级提示）
+
+## 版权声明
+
+专辑封面、歌词与音频片段（iTunes 官方公开 30 秒试听）仅用于本课程学习演示，版权均归原权利人所有。
