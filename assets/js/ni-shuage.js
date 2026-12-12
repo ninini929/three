@@ -2,7 +2,8 @@
  * 文件名: assets/js/ni-shuage.js
  * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
  * 说明: 刷歌页逻辑（T16）。从 Supabase 取歌曲池随机刷歌：卡带配色/歌名/歌手随
- *       当前歌更新；播放键复用全局 niTogglePlay，本地进度条按定时器推进；
+ *       当前歌更新；点击切歌（卡带/歌名/自动刷）直接复用全局 niPlaySong 出声，
+ *       进度条与真实音频同步（暂停冻结、播完自动刷下一首）；
  *       换歌池红心复用 niToggleFavSong（未登录跳登录）。
  */
 (function () {
@@ -94,23 +95,29 @@
     void niCas.offsetWidth;               // 重触发动画
     niCas.classList.add('ni-cassette--swap');
 
-    // 写全局播放条 + 刷歌页时间
-    niSetNow(niCur);
+    // 写全局播放条：点击切歌（含卡带/歌名）直接出声自动播放；
+    // 首次进页无用户手势（浏览器禁止自动出声）——除非换页续播中（已有手势）也直接切歌续播
+    if (niFirst && !niIsPlaying()) {
+      niSetNow(niCur);
+    } else {
+      niPlaySong(niCur);
+    }
     document.getElementById('niSgTimeAll').textContent = niFormatTime(niDur);
     document.getElementById('niSgTimeNow').textContent = '0:00';
     document.getElementById('niSgBar').style.width = '0%';
     if (!niFirst) niToast('刷到：「' + niSong.ni_title + '」');
   }
 
-  /* ---------- 进度模拟（播放中每秒推进） ---------- */
+  /* ---------- 进度推进（与真实音频同步：暂停冻结，播完自动刷下一首） ---------- */
   function niStartTicker() {
     if (niTimer) clearInterval(niTimer);
     niTimer = setInterval(function () {
-      niPos = Math.min(niDur, niPos + 1);
+      if (!niIsPlaying()) return;
+      niPos = Math.min(niDur, Math.floor(niGetAudioTime()));
       document.getElementById('niSgTimeNow').textContent = niFormatTime(niPos);
       document.getElementById('niSgBar').style.width = (niPos / niDur * 100) + '%';
       if (niPos >= niDur) niNextSong(false);   // 播完自动刷下一首
-    }, 1000);
+    }, 500);
   }
 
   /* ---------- 绑定交互 ---------- */
@@ -148,6 +155,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     niFillIcons();
     niBind();
+    niStartTicker();   // 定时器全程运行：暂停时冻结，播放在推即与真实音频同步
     niLoadPool();
   });
 })();

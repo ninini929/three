@@ -266,8 +266,72 @@
   /* ================= 全局迷你播放条（还原酷狗底部播放条） ================= */
   var NI_NOW_KEY = 'ni_now_playing';
   var NI_QUEUE_KEY = 'ni_queue';   // 播放队列（播放列表页/上下曲共用）
-  var niAudio = null;          // 全局唯一 Audio 对象（真实播放本地 wav）
+  var NI_PLAY_KEY = 'ni_play_state'; // 播放进度/状态（跨页续播：{ni_src,ni_time,ni_playing}）
+  var niAudio = null;          // 全局唯一 Audio 对象（真实播放 30 秒试听 m4a）
   var niBarEls = null;         // 播放条 DOM 引用
+
+  /** 统一创建 Audio 并挂状态持久化监听（多页站点：进度存 localStorage，换页自动续播） */
+  function niEnsureAudio() {
+    if (niAudio) return niAudio;
+    niAudio = new Audio();
+    // 播放状态随进度实时落盘；切页时由新页面读取恢复
+    niAudio.addEventListener('play', function () { niSavePlayState(true); });
+    niAudio.addEventListener('pause', function () { niSavePlayState(false); });
+    niAudio.addEventListener('timeupdate', function () {
+      if (!niAudio.paused) niSavePlayState(true);
+    });
+    window.addEventListener('pagehide', function () {
+      if (niAudio && niAudio.src) niSavePlayState(!niAudio.paused);
+    });
+    return niAudio;
+  }
+
+  /** 保存播放状态（节流由浏览器 timeupdate 频率自然控制，约 4 次/秒，localStorage 开销可接受） */
+  function niSavePlayState(niPlaying) {
+    if (!niAudio || !niAudio.dataset.niSrc) return;
+    try {
+      localStorage.setItem(NI_PLAY_KEY, JSON.stringify({
+        ni_src: niAudio.dataset.niSrc,
+        ni_time: niAudio.currentTime || 0,
+        ni_playing: !!niPlaying
+      }));
+    } catch (e) {}
+  }
+
+  /** 读播放状态（跨页续播用）：{ni_src, ni_time, ni_playing} */
+  function niGetPlayState() {
+    try { return JSON.parse(localStorage.getItem(NI_PLAY_KEY) || 'null'); }
+    catch (e) { return null; }
+  }
+
+  /** 当前音频是否在播（供刷歌页等自绘界面同步进度条） */
+  function niIsPlaying() { return !!(niAudio && !niAudio.paused); }
+  function niGetAudioTime() { return niAudio ? niAudio.currentTime : 0; }
+  /** 取全局唯一 Audio（播放器页复用同一实例，避免双音频状态割裂） */
+  function niGetAudio() { return niEnsureAudio(); }
+
+  /** 新页面加载时恢复上次播放：跳到上次进度，若离开时在播则自动续播（浏览器策略拦截时静默降级为暂停态） */
+  function niRestorePlay() {
+    var niSong = niGetNow();
+    if (!niSong || !niSong.ni_audio) return;
+    var niSt = niGetPlayState();
+    var niA = niEnsureAudio();
+    if (niA.dataset.niSrc !== niSong.ni_audio) {
+      niA.src = niSong.ni_audio;
+      niA.dataset.niSrc = niSong.ni_audio;
+    }
+    if (niSt && niSt.ni_src === niSong.ni_audio && niSt.ni_time > 0 && niSt.ni_time < (niSong.ni_duration || 30)) {
+      niA.currentTime = niSt.ni_time;
+    }
+    if (niSt && niSt.ni_playing) {
+      niA.play().then(function () {
+        if (niBarEls) {
+          niBarEls.cover.classList.add('ni-playerbar__cover--playing');
+          niBarEls.play.innerHTML = NI_ICONS.pause;
+        }
+      }).catch(function () { /* 自动播放被拦截：保持暂停态，用户点播放键从上次进度续播 */ });
+    }
+  }
 
   /** 读取当前播放歌曲 {ni_id,ni_title,ni_singer,ni_cover,ni_audio} */
   /** 读当前播放（带版本校验：封面源等数据变更时自动清掉旧缓存，如占位封面→专辑封面） */
@@ -313,16 +377,16 @@
     catch (e) { return ''; }
   }
 
-  /** 立即播放某歌：写播放条 + 直接出声（供队列切歌/上一曲/下一曲） */
+  /** 立即播放某歌：写播放条 + 直接出声（供队列切歌/上一曲/下一曲/列表点歌直切） */
   function niPlaySong(niSong) {
     if (!niSong || !niSong.ni_audio) { niToast('请从歌曲列表选择播放', 'error'); return; }
-    if (!niAudio) niAudio = new Audio();
-    if (niAudio.dataset.niSrc !== niSong.ni_audio) {
-      niAudio.src = niSong.ni_audio;
-      niAudio.dataset.niSrc = niSong.ni_audio;
+    var niA = niEnsureAudio();
+    if (niA.dataset.niSrc !== niSong.ni_audio) {
+      niA.src = niSong.ni_audio;
+      niA.dataset.niSrc = niSong.ni_audio;
     }
-    niAudio.currentTime = 0;
-    niAudio.play().catch(function () {});
+    niA.currentTime = 0;
+    niA.play().catch(function () {});
     niSetNow(niSong);
     if (niBarEls) {
       niBarEls.cover.classList.add('ni-playerbar__cover--playing');
@@ -354,17 +418,17 @@
   function niTogglePlay() {
     var niSong = niGetNow();
     if (!niSong || !niSong.ni_audio) { niToast('请从歌曲列表选择播放', 'error'); return; }
-    if (!niAudio) niAudio = new Audio();
-    if (niAudio.dataset.niSrc !== niSong.ni_audio) {
-      niAudio.src = niSong.ni_audio;
-      niAudio.dataset.niSrc = niSong.ni_audio;
+    var niA = niEnsureAudio();
+    if (niA.dataset.niSrc !== niSong.ni_audio) {
+      niA.src = niSong.ni_audio;
+      niA.dataset.niSrc = niSong.ni_audio;
     }
-    if (niAudio.paused) {
-      niAudio.play();
+    if (niA.paused) {
+      niA.play();
       niBarEls.cover.classList.add('ni-playerbar__cover--playing');
       niBarEls.play.innerHTML = NI_ICONS.pause;
     } else {
-      niAudio.pause();
+      niA.pause();
       niBarEls.cover.classList.remove('ni-playerbar__cover--playing');
       niBarEls.play.innerHTML = NI_ICONS.play;
     }
@@ -469,6 +533,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     niRenderChrome();
     niPlayerBar();
+    niRestorePlay();   // 换页续播：恢复上次进度，离开时在播则自动继续
     niBackTop();
   });
 
@@ -495,6 +560,10 @@
   window.niGetQueueSource = niGetQueueSource;
   window.niPlaySong = niPlaySong;
   window.niSkipSong = niSkipSong;
+  window.niGetPlayState = niGetPlayState;
+  window.niIsPlaying = niIsPlaying;
+  window.niGetAudioTime = niGetAudioTime;
+  window.niGetAudio = niGetAudio;
   window.niRefreshPlayerBar = niRefreshPlayerBar;
   window.niTogglePlay = niTogglePlay;
   window.niMarkSongFavs = niMarkSongFavs;
