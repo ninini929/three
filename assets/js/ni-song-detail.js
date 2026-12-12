@@ -293,13 +293,20 @@
       niEls.lNext.textContent = '';
       return;
     }
-    // 30 秒试听 vs 整首歌词：按歌词实际跨度 [首行, 尾行+4] 等比例映射，
-    // 进度条走多少比例，歌词就滚动同样的比例（两端对齐，中途线性同步）
-    var niFirst = niLyricLines[0].t;
-    var niLast = niLyricLines[niLyricLines.length - 1].t;
-    var niT = niCur;
-    if (niDur && niLast > niDur) {
-      niT = niFirst + (niCur / niDur) * (niLast + 4 - niFirst);
+    // 试听片段 = 原曲第 45 秒起的 30 秒（iTunes 规范默认 preview_start_index=45，>75s 曲目）：
+    // 播放到 t 秒即原曲 45+t 秒，直读 LRC 时间戳——唱到哪句，歌词就高亮哪句
+    var NI_PREVIEW_OFFSET = 45;
+    var niT = niCur + NI_PREVIEW_OFFSET;
+    // 试听窗口内尚未唱到任何一句（前奏/间奏中）：显示前奏提示 + 即将唱到的句子
+    if (niT < niLyricLines[0].t) {
+      if (niLyricCur !== -2) {
+        niLyricCur = -2;
+        niEls.lCur.textContent = '（前奏 · 即将开始）';
+        niEls.lNext.textContent = niLyricLines[0].text;
+        var niAllEls0 = niEls.lyricBox.querySelectorAll('.ni-lyric__line');
+        for (var niK = 0; niK < niAllEls0.length; niK++) niAllEls0[niK].classList.remove('ni-lyric__line--on');
+      }
+      return;
     }
     var niIdx = 0;
     for (var niI = 0; niI < niLyricLines.length; niI++) {
