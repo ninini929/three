@@ -237,3 +237,9 @@
 **提示词原文**：我想要播放到哪一句，歌词就显示哪一句
 
 **执行说明**：查证 iTunes Package Music Spec——预览默认起点 preview_start_index=45 秒（>75s 曲目），即 30 秒试听对应原曲 [45,75) 秒。niSyncLyric 废弃等比例映射，改为直读 LRC 时间戳：播放到 t 秒 = 原曲 45+t 秒，唱到哪句高亮哪句；试听窗口内尚未唱到任何句（前奏/间奏）时页1 显示"（前奏 · 即将开始）"+下一句预告，全歌词页不误高亮。版本 1218，puppeteer 对《晴天》实测 8/8 采样点高亮句与真实 LRC 期望句逐一匹配（45s So La Si Si → 64s 消失的下雨天）。个别歌曲若厂商自定义了预览起点则属数据源限制。
+
+## 056 | 2026-12-12 | 模型: GLM-5.3-Flash
+
+**提示词原文**：部分歌曲的首句与歌词首句不对应，导致歌词没有正确显示，可以从预览起点角度来修正，或者更换这部分音乐的偏移量
+
+**执行说明**：建立每首可配置的预览起点偏移机制——ni_songs 加列 ni_preview_offset（int，默认 45，iTunes 规范 preview_start_index），supabase/ni-preview-offset.sql（tools/ni-exec-preview-offset.ps1 执行，已生效）；ni-api detail 接口 select 补该列并重新部署；niSyncLyric 改读 niSong.ni_preview_offset（缺失/非法时回退 45）。修正某首歌时只需 UPDATE ni_songs SET ni_preview_offset = <首句LRC时间戳秒> WHERE ni_id = <id>。待用户提供"哪首歌试听开头唱的是哪句词"后反算 offset 逐首填库。

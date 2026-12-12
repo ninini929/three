@@ -293,10 +293,10 @@
       niEls.lNext.textContent = '';
       return;
     }
-    // 试听片段 = 原曲第 45 秒起的 30 秒（iTunes 规范默认 preview_start_index=45，>75s 曲目）：
-    // 播放到 t 秒即原曲 45+t 秒，直读 LRC 时间戳——唱到哪句，歌词就高亮哪句
-    var NI_PREVIEW_OFFSET = 45;
-    var niT = niCur + NI_PREVIEW_OFFSET;
+    // 试听片段起点按每首配置（ni_preview_offset，iTunes 规范默认 45 秒，厂商自定义的歌曲按 DB 值）：
+    // 播放到 t 秒即原曲 offset+t 秒，直读 LRC 时间戳——唱到哪句，歌词就高亮哪句
+    var niPreviewOffset = (typeof niSong.ni_preview_offset === 'number' && niSong.ni_preview_offset >= 0) ? niSong.ni_preview_offset : 45;
+    var niT = niCur + niPreviewOffset;
     // 试听窗口内尚未唱到任何一句（前奏/间奏中）：显示前奏提示 + 即将唱到的句子
     if (niT < niLyricLines[0].t) {
       if (niLyricCur !== -2) {

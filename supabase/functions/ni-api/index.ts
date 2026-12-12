@@ -112,7 +112,7 @@ async function niHandleDetail(niClient: any, niEntity: string, niP: any) {
   if (niEntity === 'songs') {
     const niRes = await niClient
       .from('ni_songs')
-      .select('ni_id,ni_title,ni_cover,ni_audio,ni_album,ni_category,ni_duration,ni_play_count,ni_lyric,ni_singers(ni_id,ni_name)')
+      .select('ni_id,ni_title,ni_cover,ni_audio,ni_album,ni_category,ni_duration,ni_play_count,ni_lyric,ni_preview_offset,ni_singers(ni_id,ni_name)')
       .eq('ni_id', niId)
       .maybeSingle();
     if (niRes.error) throw niRes.error;
