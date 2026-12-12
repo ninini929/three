@@ -596,7 +596,14 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-gridwrap .ni-card__sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ni-singercard__avatar {
   width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
-  background: var(--ni-line); border-radius: var(--ni-radius) var(--ni-radius) 0 0;
+  background: var(--ni-line);
+  /* 歌手头像圆形化（050 素材统一：真专辑封面做头像） */
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: var(--ni-shadow);
+  margin: 8px auto 0;
+  display: block;
+  width: 92%;
 }
 
 /* ========== 详情页（T7） ========== */

@@ -1,7 +1,9 @@
 /**
  * 文件名: assets/js/ni-listening.js
- * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
- * 说明: 听书页逻辑（T16）。听书条目为演示数组（复用 40 张封面 SVG 与 40 段 wav 试听），
+ * 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-11
+ * 说明: 听书页逻辑（T16；050 素材统一版）。听书条目为演示数组，
+ *       封面复用真实专辑图 assets/images/covers/ni-cover-N.jpg（%81），
+ *       试听音频复用原版 30 秒试听 assets/audio/ni-audio-N.m4a（%81）；
  *       点击卡片写入全局播放条并提示试听；男频/女频与分类 tab 切换过滤；
  *       会员倒计时每秒跳动（基于次日零点倒推）。
  */
@@ -28,9 +30,9 @@
     { niTitle: '盗墓笔记', niTag: '完结', niHot: '1.5亿', niCat: '小说', niType: '男频', niCover: 56 }
   ];
 
-  /* ---------- 封面/音频池（复用本地资源） ---------- */
-  function niCover(niIdx) { return 'assets/images/ni-song-' + ((niIdx - 1) % 40 + 1) + '.svg'; }
-  function niAudio(niIdx) { return 'assets/audio/ni-song-' + ((niIdx - 1) % 40 + 1) + '.wav'; }
+  /* ---------- 封面/音频池（复用真实专辑图与 30 秒原版试听，%81 轮换） ---------- */
+  function niCover(niIdx) { return 'assets/images/covers/ni-cover-' + ((niIdx - 1) % 81 + 1) + '.jpg'; }
+  function niAudio(niIdx) { return 'assets/audio/ni-audio-' + ((niIdx - 1) % 81 + 1) + '.m4a'; }
 
   function niShuffle(niArr) {
     var niA = niArr.slice();

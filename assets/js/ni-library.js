@@ -51,7 +51,7 @@
           niCard.className = 'ni-editorcard ni-anim-fade';
           niCard.innerHTML =
             '<div class="ni-editorcard__coverbox">' +
-              '<img class="ni-editorcard__cover" src="' + niSong.ni_cover + '" alt="封面">' +
+              '<img class="ni-editorcard__cover" src="' + niSong.ni_cover + '" alt="封面" loading="lazy" width="600" height="600">' +
               '<span class="ni-editorcard__count">' + niWan + '万</span>' +
               '<span class="ni-editorcard__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span>' +
             '</div>' +
@@ -75,5 +75,8 @@
   document.addEventListener('DOMContentLoaded', function () {
     niFillIcons();
     niLoadGrid();
+    // 「换一换」重新随机编辑精选（050 死按钮接事件）
+    var niShuffleBtn = document.getElementById('niEditorShuffle');
+    if (niShuffleBtn) niShuffleBtn.addEventListener('click', niLoadGrid);
   });
 })();

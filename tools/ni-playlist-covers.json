@@ -1,0 +1,58 @@
+[
+  {
+    "ni_id": 1,
+    "title": "华语经典 · 岁月留声",
+    "ok": true,
+    "file": "assets/images/covers/ni-playlist-1.jpg",
+    "songs": 4
+  },
+  {
+    "ni_id": 2,
+    "title": "深夜学习 · 专注陪伴",
+    "ok": true,
+    "file": "assets/images/covers/ni-playlist-2.jpg",
+    "songs": 4
+  },
+  {
+    "ni_id": 3,
+    "title": "欧美热榜 · 环球节拍",
+    "ok": true,
+    "file": "assets/images/covers/ni-playlist-3.jpg",
+    "songs": 4
+  },
+  {
+    "ni_id": 4,
+    "title": "粤语怀旧 · 光辉岁月",
+    "ok": true,
+    "file": "assets/images/covers/ni-playlist-4.jpg",
+    "songs": 4
+  },
+  {
+    "ni_id": 5,
+    "title": "运动充电 · 能量满格",
+    "ok": true,
+    "file": "assets/images/covers/ni-playlist-5.jpg",
+    "songs": 4
+  },
+  {
+    "ni_id": 6,
+    "title": "午后咖啡 · 慢生活",
+    "ok": true,
+    "file": "assets/images/covers/ni-playlist-6.jpg",
+    "songs": 4
+  },
+  {
+    "ni_id": 7,
+    "title": "K-Pop 派对",
+    "ok": true,
+    "file": "assets/images/covers/ni-playlist-7.jpg",
+    "songs": 4
+  },
+  {
+    "ni_id": 8,
+    "title": "摇滚青春 · 不散场",
+    "ok": true,
+    "file": "assets/images/covers/ni-playlist-8.jpg",
+    "songs": 4
+  }
+]

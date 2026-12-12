@@ -1,0 +1,58 @@
+[
+  {
+    "ni_id": 32,
+    "title": "倔强",
+    "singer": "五月天",
+    "found": true,
+    "via": "倔强 / (仅曲名)",
+    "len": 763
+  },
+  {
+    "ni_id": 3,
+    "title": "稻香",
+    "singer": "周杰伦",
+    "found": true,
+    "via": "稻香 / 周杰倫",
+    "len": 948
+  },
+  {
+    "ni_id": 40,
+    "title": "Butter",
+    "singer": "BTS 防弹少年团",
+    "found": true,
+    "via": "Butter / (仅曲名)",
+    "len": 2527
+  },
+  {
+    "ni_id": 115,
+    "title": "动物世界",
+    "singer": "薛之谦",
+    "found": false,
+    "via": "",
+    "len": 0
+  },
+  {
+    "ni_id": 16,
+    "title": "暧昧",
+    "singer": "薛之谦",
+    "found": true,
+    "via": "暧昧 / (仅曲名)",
+    "len": 813
+  },
+  {
+    "ni_id": 10,
+    "title": "句号",
+    "singer": "邓紫棋",
+    "found": true,
+    "via": "句號 / 鄧紫棋",
+    "len": 1263
+  },
+  {
+    "ni_id": 131,
+    "title": "人间",
+    "singer": "王菲",
+    "found": true,
+    "via": "人间 / (仅曲名)",
+    "len": 782
+  }
+]

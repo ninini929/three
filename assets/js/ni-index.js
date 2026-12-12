@@ -71,7 +71,7 @@
       var niRow = document.createElement('div');
       niRow.className = 'ni-songrow ni-anim-fade';
       niRow.innerHTML =
-        '<img class="ni-songrow__cover" src="' + niSong.ni_cover + '" alt="封面">' +
+        '<img class="ni-songrow__cover" src="' + niSong.ni_cover + '" alt="封面" loading="lazy" width="600" height="600">' +
         '<div class="ni-songrow__info">' +
           '<p class="ni-songrow__title">' + niEscapeHtml(niSong.ni_title) +
             '<span class="ni-songrow__tag">"' + NI_FAV_POOL[niIdx % NI_FAV_POOL.length] + '"</span></p>' +
@@ -122,6 +122,13 @@
         return;
       }
       niBox.innerHTML = '';
+      // 活动卡封面改接口数据填充（050：避免写死 ni-cover-1/2/12.jpg 在 DB 变动时错图）
+      var niQuadMap = { niQuadCover1: 1, niQuadCover2: 2, niQuadCover4: 12 };
+      Object.keys(niQuadMap).forEach(function (niElId) {
+        var niHit = niRes.data.list.find(function (niS) { return niS.ni_id === niQuadMap[niElId]; });
+        var niImg = document.getElementById(niElId);
+        if (niHit && niImg) niImg.src = niHit.ni_cover;
+      });
       niShuffle(niRes.data.list).slice(0, 6).forEach(function (niSong) {
           var niSinger = (niSong.ni_singers && niSong.ni_singers.ni_name) || '未知歌手';
           var niWan = Math.round((niSong.ni_play_count || 0) / 10000);
@@ -129,7 +136,7 @@
           niCard.className = 'ni-editorcard ni-anim-fade';
           niCard.innerHTML =
             '<div class="ni-editorcard__coverbox">' +
-              '<img class="ni-editorcard__cover" src="' + niSong.ni_cover + '" alt="封面">' +
+              '<img class="ni-editorcard__cover" src="' + niSong.ni_cover + '" alt="封面" loading="lazy" width="600" height="600">' +
               '<span class="ni-editorcard__count">' + niWan + '万</span>' +
               '<span class="ni-editorcard__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span>' +
             '</div>' +
@@ -176,5 +183,15 @@
     niLoadHotSongs();
     niLoadEditorGrid();
     niAutoCarousel();
+    // 「换一换」重新随机编辑精选（050 死按钮接事件）
+    var niShuffleBtn = document.getElementById('niEditorShuffle');
+    if (niShuffleBtn) niShuffleBtn.addEventListener('click', niLoadEditorGrid);
+    // 运营位「✕」关闭对应广告卡（050 死按钮接事件）
+    document.querySelectorAll('.ni-promo__close').forEach(function (niX) {
+      niX.addEventListener('click', function () {
+        niX.closest('.ni-promo').style.display = 'none';
+        niToast('已关闭该推荐位');
+      });
+    });
   });
 })();
