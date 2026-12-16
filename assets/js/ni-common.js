@@ -226,6 +226,7 @@
   function niRenderChrome() {
     var niBody = document.body;
     var niTitle = niBody.getAttribute('data-ni-title') || '酷狗音乐';
+    var niHeaderRight = niBody.getAttribute('data-ni-header-right') || '';
     var niShowBack = niBody.getAttribute('data-ni-back') === 'true';
     var niShowSearch = niBody.getAttribute('data-ni-search') !== 'false';
     var niNav = niBody.getAttribute('data-ni-nav') || '';
@@ -237,7 +238,9 @@
     niHeader.innerHTML =
       '<button class="ni-header__back" style="visibility:' + (niShowBack ? 'visible' : 'hidden') + '" aria-label="返回">' + NI_ICONS.back + '</button>' +
       '<div class="ni-header__title">' + niEscapeHtml(niTitle) + '</div>' +
-      (niShowSearch ? '<a class="ni-header__search" href="search.html" aria-label="搜索">' + NI_ICONS.search + '</a>' : '<span style="width:32px"></span>');
+      (niHeaderRight
+        ? '<a class="ni-header__right" href="' + niEscapeHtml(niBody.getAttribute('data-ni-header-right-href') || 'javascript:;') + '">' + niEscapeHtml(niHeaderRight) + '</a>'
+        : (niShowSearch ? '<a class="ni-header__search" href="search.html" aria-label="搜索">' + NI_ICONS.search + '</a>' : '<span style="width:32px"></span>'));
     document.body.insertBefore(niHeader, document.body.firstChild);
 
     var niBackBtn = niHeader.querySelector('.ni-header__back');

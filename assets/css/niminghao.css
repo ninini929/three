@@ -76,6 +76,14 @@ input, select, textarea { font-family: inherit; outline: none; }
   display: flex; align-items: center; justify-content: center;
 }
 .ni-header__search svg { width: 20px; height: 20px; }
+.ni-header__right {
+  min-width: 32px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 10px;
+  color: var(--ni-text); background: #eef2f7;
+  border-radius: 999px; font-size: 12px; font-weight: 500;
+  text-decoration: none; white-space: nowrap;
+}
 
 /* ========== 页脚导航 ========== */
 .ni-footer {
@@ -2043,3 +2051,52 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-cloudempty__sub { margin-top: 8px; font-size: 12px; color: var(--ni-text-sub); }
 .ni-cloudempty .ni-btn { width: 200px; margin: 24px auto 0; display: block; }
 .ni-cloudempty .ni-btn--ghost { margin-top: 12px; }
+
+/* ========== 歌手分类页（还原酷狗参考图，1217） ========== */
+.ni-singer-rows { padding: 4px 0 76px; }
+.ni-singer-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+.ni-singer-row:active { background: #eef2f7; }
+.ni-singer-row__avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  object-fit: cover; flex: 0 0 auto; background: #e6ebf2;
+}
+.ni-singer-row__info { flex: 1; min-width: 0; }
+.ni-singer-row__name {
+  font-size: 16px; font-weight: 600; color: var(--ni-text);
+  display: flex; align-items: center; gap: 6px;
+  white-space: nowrap; overflow: hidden;
+}
+.ni-singer-row__badge {
+  flex: 0 0 auto;
+  font-size: 11px; font-weight: 400; color: var(--ni-primary);
+  background: rgba(59, 143, 227, 0.10);
+  border-radius: 4px; padding: 1px 5px;
+}
+.ni-singer-row__fans { margin-top: 5px; font-size: 12px; color: var(--ni-text-sub); }
+.ni-follow-btn {
+  flex: 0 0 auto;
+  padding: 7px 16px;
+  font-size: 13px; color: var(--ni-text);
+  background: var(--ni-card);
+  border: 1px solid var(--ni-line); border-radius: 999px;
+  cursor: pointer;
+}
+.ni-follow-btn--on { color: var(--ni-text-sub); background: #f0f3f7; border-color: #eef1f5; }
+.ni-alpha-bar {
+  position: fixed; right: 2px; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column;
+  z-index: 30;
+}
+.ni-alpha-bar button {
+  border: none; background: none;
+  font-size: 10px; line-height: 13px;
+  color: #c2cbd6; padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ni-alpha-bar button.ni-alpha-bar--has { color: var(--ni-text); font-weight: 700; }
+.ni-tabs--sub { margin-top: 8px; }

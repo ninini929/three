@@ -249,3 +249,9 @@
 **提示词原文**：海阔天空，原谅我这一生不羁放纵爱自由；光年之外，我没想到为了你我能疯狂到。。。
 
 **执行说明**：按用户报的试听首句反算 LRC 时间戳并入库——海阔天空（id25）：首句为副歌"原諒我這一生不羈放縱愛自由"（LRC 首次出现 70s，其后 77/84/90s 句子链与副歌走向吻合）→ offset=70；光年之外（id8）：LRC 为繁体，"我沒想到 為了你 我能瘋狂到"首次出现 65.35s → offset=65。已 UPDATE 入库并经 detail 接口确认，puppeteer 播放验证两首当前句/下一句与用户描述逐字对应（原谅我这一生…→也会怕有一天会跌倒；我沒想到…→山崩海嘯…）。修正语句已回写 supabase/ni-preview-offset.sql 作为可复现记录。
+
+## 058 | 2026-12-15 | 模型: GLM-5.3-Flash
+
+**提示词原文**：（上传酷狗 App 歌手分类页截图）歌手页应该长这样
+
+**执行说明**：按参考图重构 singer-list.html——①顶栏"歌手分类"+右上"我的关注"（ni-common header 新增 data-ni-header-right 支持）；②双行筛选 chips（地区全部/华语/粤语/欧美/电子/轻音乐/日韩 + 性别全部/男/女/组合）；③2 列网格改单列行式列表（圆头像 64px + 名字 + "已入驻"蓝标 + "粉丝数:2608.3万"格式化 + 右侧关注/已关注胶囊按钮）；④右侧 A-Z# 字母索引条，点击定位到对应首字母行；⑤去掉分页，一次拉全量按 ni_initial 排序。配套：ni_singers 加 ni_gender/ni_fans/ni_verified/ni_initial 四列并填 15 位歌手数据（粉丝数按参考图），新建 ni_follows 关注表（唯一约束 user+singer，RLS 仅本人，ni_user_id DEFAULT auth.uid()——首版漏默认值致 RLS 403 已修）；ni-api singers list 支持 ni_gender 筛选并返回新字段（按首字母排序）；关注需登录（未登录引导 login?ni_redirect），mine=1 只看已关注。puppeteer 全链路实测：15 行/4 已入驻/27 索引/无溢出；登录→关注→ni_follows 落库→mine 页显示→取关清库 全部通过。版本 1217。

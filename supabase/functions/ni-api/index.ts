@@ -78,10 +78,12 @@ async function niHandleList(niClient: any, niEntity: string, niP: any) {
   if (niEntity === 'singers') {
     let niQ = niClient
       .from('ni_singers')
-      .select('ni_id,ni_name,ni_avatar,ni_region,ni_intro', { count: 'exact' });
+      .select('ni_id,ni_name,ni_avatar,ni_region,ni_intro,ni_gender,ni_fans,ni_verified,ni_initial', { count: 'exact' });
     if (typeof niP.ni_region === 'string' && niP.ni_region) niQ = niQ.eq('ni_region', niP.ni_region);
+    if (typeof niP.ni_gender === 'string' && niP.ni_gender) niQ = niQ.eq('ni_gender', niP.ni_gender);
     if (niKw) niQ = niQ.ilike('ni_name', '*' + niKw + '*');
     const niRes = await niQ
+      .order('ni_initial', { ascending: true })
       .order('ni_id', { ascending: true })
       .range(niFrom, niFrom + niSize - 1);
     if (niRes.error) throw niRes.error;
