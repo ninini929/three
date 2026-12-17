@@ -12,18 +12,21 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=375, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>后台管理 - 酷狗音乐</title>
-  <link rel="stylesheet" href="assets/css/niminghao.css">
+  <link rel="stylesheet" href="assets/css/niminghao.css?v=1218">
 </head>
-<body data-ni-title="后台管理" data-ni-chrome="none" data-ni-nav="none">
+<body class="ni-adminpc" data-ni-title="后台管理" data-ni-chrome="none" data-ni-nav="none" data-ni-footer="false">
   <div class="ni-page">
-    <main class="ni-main" style="padding-top:0;">
+    <main class="ni-main">
 
-      <!-- 顶栏（自绘） -->
+      <!-- 顶栏（自绘，PC） -->
       <nav class="ni-admtop">
-        <a href="index.html" class="ni-admtop__back" style="font-size:20px;line-height:1;">‹</a>
-        <span class="ni-admtop__title">后台管理</span>
+        <div class="ni-admtop__left">
+          <a href="index.html" class="ni-admtop__back" style="font-size:20px;line-height:1;">‹</a>
+          <span class="ni-admtop__title">后台管理</span>
+        </div>
+        <span class="ni-admtop__hint">酷狗音乐内容管理系统</span>
         <a href="javascript:void(0)" class="ni-admtop__logout" id="niLogoutBtn">退出登录</a>
       </nav>
 
@@ -33,9 +36,11 @@
       <div id="niAdminBody" class="ni-anim-fade ni-hidden">
         <!-- 统计卡片 -->
         <div class="ni-admstats" id="niStats"></div>
-        <!-- ECharts：分类分布 / 近7日播放 -->
-        <div class="ni-chart" id="niChartCat"></div>
-        <div class="ni-chart" id="niChartDaily"></div>
+        <!-- ECharts：分类分布 / 近7日播放（PC 两列并排） -->
+        <div class="ni-chartgrid">
+          <div class="ni-chart" id="niChartCat"></div>
+          <div class="ni-chart" id="niChartDaily"></div>
+        </div>
 
         <!-- 实体 tabs -->
         <div class="ni-admtabs" id="niTabs">
@@ -47,7 +52,7 @@
         <!-- 搜索 + 新增 -->
         <div class="ni-admbar">
           <div class="ni-search-box">
-            <input id="niKwInput" type="search" placeholder="搜索…" autocomplete="off">
+            <input id="niKwInput" type="search" placeholder="搜索标题/名称…" autocomplete="off">
           </div>
           <button class="ni-admbar__add" id="niAddBtn">+ 新增</button>
         </div>

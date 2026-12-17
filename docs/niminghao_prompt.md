@@ -261,3 +261,9 @@
 **提示词原文**：对该项目的文件进行整理，现在的框架太乱了 →（确认后）按前后端整理（选"完整前后端目录重组"）
 
 **执行说明**：① 五个项目文档（spec/tasks/api/database/prompt）git mv 归档至 docs/；② 完整重组：24 个页面 HTML + assets/ 整体移入 frontend/（页面互跳与 assets 相对路径整体不变，DB 里 ni_cover/ni_audio 存的 assets/... 路径相对 frontend/ 解析不受影响），supabase/ 与 tools/ 移入 backend/（保留 backend/supabase/functions 结构以兼容 Supabase CLI 部署惯例）；③ 根 index.html 改为入口壳（meta refresh + location.replace 进 frontend/index.html，铁律"首页必须是 index.html"保持）；④ backend/tools 16 个脚本内部路径批量修正（根解析加层级、SQL→backend\supabase、assets→frontend\assets、部署命令包 Push/Pop-Location backend）；⑤ README/api.md/database.md/tasks.md 路径同步。冒烟测试全绿：壳跳转→首页 29 项带封面→乐库 63 项→歌手页 15 行无溢出→播放页"晴天"封面正常→后台守卫跳登录；唯一 404 为历史豁免 favicon。踩坑两处：git mv 排除了 index.html 导致 frontend/index.html 短缺 404（git show HEAD:index.html 恢复）；一次性修路径脚本的 __dirname 基准错层（两轮修正）。
+
+## 060 | 2026-12-17 | 模型: GLM-5.3-Flash
+
+**提示词原文**：把后台管理改成pc端
+
+**执行说明**：admin.html PC 化（body.ni-adminpc 特化隔离，不影响移动页）——viewport 改 device-width、统计卡 6 列横排（26px 大数字）、双图表并排 280px 高（新增 .ni-chartgrid 包裹）、1160px 宽白底列表容器（行式记录+编辑/删除按钮）、顶栏卡片式加副标题、弹窗加宽 480px、隐藏移动底栏与播放条（data-ni-footer=false + CSS display:none）。踩坑：全局 body{width:375px} 需在 .ni-adminpc 覆盖为 100%；flex 容器中 .ni-main 的 margin:0 auto 会抑制 stretch 缩成内容宽（367px），改显式 width:1160px + max-width:calc(100%-48px) 修复。测试中 Auth 偶发慢（>12s 无响应）致 UI 登录超时误判，改用 NI_SB.auth.setSession 注入会话稳定验证。puppeteer 1366×850 实测：6 统计卡/2 图表/10 行列表 1160px 居中/无横向溢出/移动底栏与播放条消失。

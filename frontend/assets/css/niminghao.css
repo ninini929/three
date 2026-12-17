@@ -911,6 +911,57 @@ input, select, textarea { font-family: inherit; outline: none; }
 .ni-admform__btns .ni-admform__cancel { background: var(--ni-bg); color: var(--ni-text-sub); }
 .ni-admnote { margin: -6px 12px 12px; font-size: 11px; color: var(--ni-text-sub); }
 
+/* ========== 管理后台 PC 端（1218，body.ni-adminpc 特化，不影响移动页） ========== */
+body.ni-adminpc { width: 100%; max-width: none; background: #eef1f6; }
+.ni-adminpc .ni-footer, .ni-adminpc .ni-playerbar { display: none !important; }
+.ni-adminpc .ni-main { width: 1160px; max-width: calc(100% - 48px); margin: 0 auto; padding: 0 0 48px; box-sizing: border-box; }
+.ni-adminpc .ni-admtop {
+  margin: 16px 0 24px; padding: 16px 32px;
+  display: flex; align-items: center; gap: 16px;
+  background: #fff; border-radius: 14px; box-shadow: 0 1px 4px rgba(30, 45, 70, 0.08);
+}
+.ni-adminpc .ni-admtop__left { display: flex; align-items: center; gap: 10px; }
+.ni-adminpc .ni-admtop__title { font-size: 18px; }
+.ni-adminpc .ni-admtop__hint { flex: 1; text-align: center; font-size: 13px; color: var(--ni-text-sub); }
+.ni-adminpc .ni-admtop__logout { font-size: 13px; cursor: pointer; }
+.ni-adminpc .ni-admguard { margin: 120px auto 0; width: 460px; font-size: 15px; background: #fff; padding: 40px; border-radius: 14px; }
+.ni-adminpc .ni-admstats {
+  grid-template-columns: repeat(6, 1fr); gap: 16px; padding: 0 0 20px;
+}
+.ni-adminpc .ni-admstat { padding: 18px 20px; text-align: left; border-radius: 14px; }
+.ni-adminpc .ni-admstat strong { font-size: 26px; }
+.ni-adminpc .ni-admstat span { margin-top: 6px; font-size: 13px; }
+.ni-adminpc .ni-chartgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 20px; }
+.ni-adminpc .ni-chart { margin: 0; padding: 14px; height: 280px; border-radius: 14px; box-sizing: border-box; }
+.ni-adminpc .ni-admtabs { padding: 0 0 14px; gap: 10px; }
+.ni-adminpc .ni-admtabs button { flex: 0 0 auto; padding: 0 30px; height: 38px; font-size: 14px; cursor: pointer; }
+.ni-adminpc .ni-admbar { padding: 0 0 14px; }
+.ni-adminpc .ni-admbar .ni-search-box { max-width: 420px; }
+.ni-adminpc .ni-admbar .ni-search-box input { height: 40px; font-size: 14px; }
+.ni-adminpc .ni-admbar__add { height: 40px; font-size: 14px; cursor: pointer; }
+.ni-adminpc .ni-admlist {
+  padding: 0; background: var(--ni-card);
+  border-radius: 14px; box-shadow: var(--ni-shadow); overflow: hidden;
+}
+.ni-adminpc .ni-admrow {
+  margin: 0; border-radius: 0; border-bottom: 1px solid var(--ni-line);
+  padding: 13px 22px; gap: 14px;
+}
+.ni-adminpc .ni-admrow:last-child { border-bottom: none; }
+.ni-adminpc .ni-admrow__img { width: 48px; height: 48px; border-radius: 10px; }
+.ni-adminpc .ni-admrow__name { font-size: 14px; }
+.ni-adminpc .ni-admrow__sub { font-size: 12px; margin-top: 4px; }
+.ni-adminpc .ni-admrow__id { font-size: 11px; }
+.ni-adminpc .ni-admrow__act { gap: 8px; }
+.ni-adminpc .ni-admrow__btn { width: 34px; height: 34px; cursor: pointer; border-radius: 9px; }
+.ni-adminpc .ni-admrow__btn:hover { background: var(--ni-bg); }
+.ni-adminpc .ni-pagination { padding: 18px 0 0; }
+.ni-adminpc .ni-pagination button { cursor: pointer; }
+.ni-adminpc .ni-admform { width: 480px; }
+.ni-adminpc .ni-admform input, .ni-adminpc .ni-admform select, .ni-adminpc .ni-admform textarea { font-size: 14px; height: 40px; }
+.ni-adminpc .ni-admform textarea { height: 90px; }
+.ni-adminpc .ni-admform__btns button { height: 42px; cursor: pointer; }
+
 /* ========== 欢迎页（T16，还原 ref-09） ========== */
 .ni-welcome {
   width: 375px; min-height: 100vh;
