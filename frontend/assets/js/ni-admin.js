@@ -110,8 +110,10 @@
       title: { text: '歌曲分类分布', left: 'center', textStyle: { fontSize: 13, color: '#2b3445' } },
       tooltip: { trigger: 'item' },
       series: [{
-        type: 'pie', radius: ['28%', '62%'], center: ['50%', '58%'],
-        label: { fontSize: 10 },
+        type: 'pie', radius: ['26%', '48%'], center: ['50%', '56%'],
+        avoidLabelOverlap: true,
+        label: { fontSize: 11, color: '#2b3445' },
+        labelLine: { length: 12, length2: 8 },
         data: niStats.ni_category_dist.map(function (niC) {
           return { name: niC.ni_category, value: niC.ni_count };
         })
