@@ -40,5 +40,5 @@
 不得编造运行结果或截图。
 
 ## 参考文档
-- 规划：spec.md；任务：tasks.md；接口：api.md；数据库：database.md
-- 提示词记录：niminghao_prompt.md（每条用户提示词执行前追加）
+- 规划：docs/spec.md；任务：docs/tasks.md；接口：docs/api.md；数据库：docs/database.md
+- 提示词记录：docs/niminghao_prompt.md（每条用户提示词执行前追加）

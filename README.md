@@ -47,7 +47,8 @@ three/
 ├── assets/                   # 本地资源（css/js/images/audio/lib，唯一 CSS: niminghao.css）
 ├── supabase/                 # 建表/RLS/种子 SQL 与 Edge Functions 源码
 ├── tools/                    # 数据库执行与资源生成脚本（开发期使用）
-└── spec.md / tasks.md / api.md / database.md / agents.md
+├── docs/                     # 项目文档（spec/tasks/api/database/提示词记录/路径A遗留）
+└── agents.md                 # Agent 协作规范（根目录固定）
 ```
 
 ## 功能清单（详见 spec.md）
