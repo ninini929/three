@@ -5,7 +5,7 @@
 #       2) supabase functions deploy ni-ai --no-verify-jwt
 #       脚本内不含任何明文 Key；输出已脱敏。
 $ErrorActionPreference = 'Continue'   # CLI 进度写 stderr，不能用 Stop
-$niRoot = Split-Path -Parent $PSScriptRoot
+$niRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $niEnvPath = Join-Path $niRoot '.env'
 
 # 读取 .env，生成 secrets 临时文件（仅含 KIMI_ 两项，改名去 NI_ 前缀）
@@ -30,7 +30,7 @@ Write-Host "  step1 exit=$LASTEXITCODE"
 if ($LASTEXITCODE -ne 0) { Get-Content "$env:TEMP\ni-deploy-step1.log" | Select-Object -Last 15; Remove-Item $niSecretsFile -Force; throw 'secrets set 失败' }
 
 Write-Host '[2/2] supabase functions deploy ni-ai ...'
-supabase functions deploy ni-ai --no-verify-jwt --remote=kcrtuxumkuvyygxsochv --yes *> $env:TEMP\ni-deploy-step2.log
+Push-Location (Join-Path $niRoot 'backend'); supabase functions deploy ni-ai --no-verify-jwt --remote=kcrtuxumkuvyygxsochv --yes *> $env:TEMP\ni-deploy-step2.log; Pop-Location
 Write-Host "  step2 exit=$LASTEXITCODE"
 if ($LASTEXITCODE -ne 0) { Get-Content "$env:TEMP\ni-deploy-step2.log" | Select-Object -Last 20; Remove-Item $niSecretsFile -Force; throw 'functions deploy 失败' }
 Get-Content "$env:TEMP\ni-deploy-step2.log" | Select-Object -Last 8

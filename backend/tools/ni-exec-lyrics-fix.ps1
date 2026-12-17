@@ -7,7 +7,7 @@ $niEnv = Get-Content (Join-Path $niRoot '.env') -Encoding UTF8
 $niToken = ($niEnv | Where-Object { $_ -like 'NI_SUPABASE_ACCESS_TOKEN=*' }) -replace '^NI_SUPABASE_ACCESS_TOKEN=', ''
 if (-not $niToken) { Write-Error '.env 缺少 NI_SUPABASE_ACCESS_TOKEN'; exit 1 }
 $niRef = 'kcrtuxumkuvyygxsochv'
-$niSql = [System.IO.File]::ReadAllText((Join-Path $niRoot 'supabase\ni-lyric-fix.sql'), [System.Text.Encoding]::UTF8)
+$niSql = [System.IO.File]::ReadAllText((Join-Path $niRoot 'backend\supabase\ni-lyric-fix.sql'), [System.Text.Encoding]::UTF8)
 $niBody = [System.Text.Encoding]::UTF8.GetBytes((@{ query = $niSql } | ConvertTo-Json -Depth 5))
 try {
   Invoke-RestMethod `

@@ -23,13 +23,13 @@
 
 ## 快速开始
 ```bash
-# 1. 静态托管任意方式均可，例如：
+# 1. 静态托管任意方式均可，在仓库根目录执行：
 python -m http.server 8611
-# 2. 浏览器访问 http://localhost:8611/index.html
+# 2. 浏览器访问 http://localhost:8611/index.html （入口壳，自动进入 frontend/index.html）
 ```
-- 无需本地数据库：Supabase 项目远程托管（连接配置见 `assets/js/ni-config.js` 的公开 anon key）。
-- 数据初始化脚本（管理员手动执行，见 supabase/ 目录）：`ni-schema.sql` → `ni-seed.sql` → `ni-seed-songs.sql` → `ni-lyric-update.sql` → `ni-real-assets.sql`（专辑原版封面+歌词）→ `ni-audio-preview.sql`（原版 30 秒试听）→ `ni-lyric-fix.sql`（补 7 首）→ `ni-avatar-playlist.sql`（歌手头像/歌单拼图封面）→ `ni-cover-webp.sql`（封面转 webp）。
-- Edge Function 部署脚本见 `tools/ni-deploy-*.ps1`（需要 `.env` 中的 access token）。
+- 无需本地数据库：Supabase 项目远程托管（连接配置见 `frontend/assets/js/ni-config.js` 的公开 anon key）。
+- 数据初始化脚本（管理员手动执行，见 backend/supabase/ 目录）：`ni-schema.sql` → `ni-seed.sql` → `ni-seed-songs.sql` → `ni-lyric-update.sql` → `ni-real-assets.sql`（专辑原版封面+歌词）→ `ni-audio-preview.sql`（原版 30 秒试听）→ `ni-lyric-fix.sql`（补 7 首）→ `ni-avatar-playlist.sql`（歌手头像/歌单拼图封面）→ `ni-cover-webp.sql`（封面转 webp）。
+- Edge Function 部署脚本见 `backend/tools/ni-deploy-*.ps1`（需要 `.env` 中的 access token）。
 
 ## 演示账号
 | 角色 | 邮箱 | 密码 | 用途 |
@@ -39,17 +39,25 @@ python -m http.server 8611
 
 - 后台入口：个人中心「后台管理」卡片（仅管理员可见），或直接访问 `admin.html`（未登录会先跳登录页，登录成功后自动回跳后台）。
 
-## 目录结构
+## 目录结构（前后端分离）
 ```
 three/
-├── index.html ...            # 前台页面（首页/乐库/听书/播放器/搜索/登录/注册/个人中心等）
-├── admin.html                # 管理后台（仪表盘 + 三实体 CRUD）
-├── assets/                   # 本地资源（css/js/images/audio/lib，唯一 CSS: niminghao.css）
-├── supabase/                 # 建表/RLS/种子 SQL 与 Edge Functions 源码
-├── tools/                    # 数据库执行与资源生成脚本（开发期使用）
+├── index.html                # 入口壳：根路径访问自动进入 frontend/index.html
+├── frontend/                 # ★ 前端（25 个页面 HTML 互相跳转 + 全部本地资源）
+│   ├── index.html ...        #    首页/乐库/听书/播放器/搜索/登录/注册/个人中心等 24 页
+│   ├── admin.html            #    管理后台（仪表盘 + 三实体 CRUD）
+│   └── assets/               #    本地资源（css/js/images/audio/lib，唯一 CSS: niminghao.css）
+├── backend/                  # ★ 后端（Supabase 云端产物源码与运维脚本）
+│   ├── supabase/functions/   #    Edge Functions：ni-api / ni-admin / ni-ai（Deno 源码）
+│   ├── supabase/ni-*.sql     #    建表/RLS/种子/素材入库 SQL（初始化链见上）
+│   └── tools/                #    SQL 执行/部署/素材生成脚本（开发期使用）
 ├── docs/                     # 项目文档（spec/tasks/api/database/提示词记录/路径A遗留）
 └── agents.md                 # Agent 协作规范（根目录固定）
 ```
+- 页面在 `frontend/` 内互相跳转、引用 `assets/` 相对路径，整体同移因此无需改动；
+  数据库 `ni_cover`/`ni_audio` 存的 `assets/...` 路径同样相对 `frontend/` 解析，不受影响。
+- 后端部署依赖 Supabase CLI 的 `supabase/functions` 惯例目录，故 `backend/supabase/` 保留该结构
+  （部署脚本从 `backend/` 目录运行 CLI）。
 
 ## 功能清单（详见 spec.md）
 - 前台 24 页：首页/乐库/听书/刷歌/直播/会员/赚钱/歌曲列表/播放器歌词页/歌手/歌单/搜索/登录/注册/个人中心/AI 助手等

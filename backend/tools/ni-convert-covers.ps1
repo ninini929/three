@@ -7,7 +7,7 @@ $niTemp = $env:TEMP
 if (-not $niTemp) { $niTemp = 'C:\Users\nimin\AppData\Local\Temp' }
 $niFf = Join-Path $niTemp 'ni-tools\node_modules\ffmpeg-static\ffmpeg.exe'
 if (-not (Test-Path $niFf)) { Write-Error 'ffmpeg.exe missing'; exit 1 }
-$niDir = 'assets\images\covers'
+$niDir = 'frontend\assets\images\covers'
 $niJpgs = Get-ChildItem $niDir -Filter '*.jpg'
 Write-Output ("jpg files: " + $niJpgs.Count)
 $niFail = 0

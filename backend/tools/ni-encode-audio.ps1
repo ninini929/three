@@ -6,10 +6,10 @@
 $niRoot = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 if (-not $niRoot -or -not (Test-Path (Join-Path $niRoot 'assets'))) { $niRoot = (Get-Location).Path }
 # 兜底：中文路径经 ANSI 误读时退回当前目录（从项目根执行）
-if (-not (Test-Path (Join-Path $niRoot 'assets\audio'))) { $niRoot = (Get-Location).Path }
+if (-not (Test-Path (Join-Path $niRoot 'frontend\assets\audio'))) { $niRoot = (Get-Location).Path }
 $niFf = Join-Path $env:TEMP 'ni-tools\node_modules\ffmpeg-static\ffmpeg.exe'
 if (-not (Test-Path $niFf)) { Write-Error 'ffmpeg.exe missing'; exit 1 }
-$niDir = Join-Path $niRoot 'assets\audio'
+$niDir = Join-Path $niRoot 'frontend\assets\audio'
 $niFiles = Get-ChildItem $niDir -Filter 'ni-audio-*.m4a'
 Write-Output ("total files: " + $niFiles.Count)
 $niFail = 0

@@ -255,3 +255,9 @@
 **提示词原文**：（上传酷狗 App 歌手分类页截图）歌手页应该长这样
 
 **执行说明**：按参考图重构 singer-list.html——①顶栏"歌手分类"+右上"我的关注"（ni-common header 新增 data-ni-header-right 支持）；②双行筛选 chips（地区全部/华语/粤语/欧美/电子/轻音乐/日韩 + 性别全部/男/女/组合）；③2 列网格改单列行式列表（圆头像 64px + 名字 + "已入驻"蓝标 + "粉丝数:2608.3万"格式化 + 右侧关注/已关注胶囊按钮）；④右侧 A-Z# 字母索引条，点击定位到对应首字母行；⑤去掉分页，一次拉全量按 ni_initial 排序。配套：ni_singers 加 ni_gender/ni_fans/ni_verified/ni_initial 四列并填 15 位歌手数据（粉丝数按参考图），新建 ni_follows 关注表（唯一约束 user+singer，RLS 仅本人，ni_user_id DEFAULT auth.uid()——首版漏默认值致 RLS 403 已修）；ni-api singers list 支持 ni_gender 筛选并返回新字段（按首字母排序）；关注需登录（未登录引导 login?ni_redirect），mine=1 只看已关注。puppeteer 全链路实测：15 行/4 已入驻/27 索引/无溢出；登录→关注→ni_follows 落库→mine 页显示→取关清库 全部通过。版本 1217。
+
+## 059 | 2026-12-17 | 模型: GLM-5.3-Flash
+
+**提示词原文**：对该项目的文件进行整理，现在的框架太乱了 →（确认后）按前后端整理（选"完整前后端目录重组"）
+
+**执行说明**：① 五个项目文档（spec/tasks/api/database/prompt）git mv 归档至 docs/；② 完整重组：24 个页面 HTML + assets/ 整体移入 frontend/（页面互跳与 assets 相对路径整体不变，DB 里 ni_cover/ni_audio 存的 assets/... 路径相对 frontend/ 解析不受影响），supabase/ 与 tools/ 移入 backend/（保留 backend/supabase/functions 结构以兼容 Supabase CLI 部署惯例）；③ 根 index.html 改为入口壳（meta refresh + location.replace 进 frontend/index.html，铁律"首页必须是 index.html"保持）；④ backend/tools 16 个脚本内部路径批量修正（根解析加层级、SQL→backend\supabase、assets→frontend\assets、部署命令包 Push/Pop-Location backend）；⑤ README/api.md/database.md/tasks.md 路径同步。冒烟测试全绿：壳跳转→首页 29 项带封面→乐库 63 项→歌手页 15 行无溢出→播放页"晴天"封面正常→后台守卫跳登录；唯一 404 为历史豁免 favicon。踩坑两处：git mv 排除了 index.html 导致 frontend/index.html 短缺 404（git show HEAD:index.html 恢复）；一次性修路径脚本的 __dirname 基准错层（两轮修正）。

@@ -9,7 +9,7 @@ $niEnv = Get-Content (Join-Path $niRoot '.env') -Encoding UTF8
 $niToken = ($niEnv | Where-Object { $_ -like 'NI_SUPABASE_ACCESS_TOKEN=*' }) -replace '^NI_SUPABASE_ACCESS_TOKEN=', ''
 if (-not $niToken) { Write-Error '.env 缺少 NI_SUPABASE_ACCESS_TOKEN'; exit 1 }
 $niRef = 'kcrtuxumkuvyygxsochv'
-$niSql = [System.IO.File]::ReadAllText((Join-Path $niRoot 'supabase\ni-seed-songs.sql'), [System.Text.Encoding]::UTF8)
+$niSql = [System.IO.File]::ReadAllText((Join-Path $niRoot 'backend\supabase\ni-seed-songs.sql'), [System.Text.Encoding]::UTF8)
 
 # 先清理上次乱码写入的行（本次新增从 id 41 开始），再幂等插入
 $niSql = "delete from public.ni_songs where ni_id > 40;" + $niSql

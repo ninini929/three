@@ -23,7 +23,7 @@ set ni_avatar = (
 
 # 歌单拼图封面路径（本地合成文件，tools/ni-composite-playlists.js 生成）
 $niSqlParts = @()
-$niPlaylistIds = @(Get-ChildItem (Join-Path $niRoot 'assets\images\covers') -Filter 'ni-playlist-*.jpg' | ForEach-Object {
+$niPlaylistIds = @(Get-ChildItem (Join-Path $niRoot 'frontend\assets\images\covers') -Filter 'ni-playlist-*.jpg' | ForEach-Object {
   if ($_.Name -match 'ni-playlist-(\d+)\.jpg') { [int]$Matches[1] }
 })
 foreach ($niPid in $niPlaylistIds) {

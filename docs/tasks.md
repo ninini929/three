@@ -89,7 +89,7 @@
 | 原任务 | 修订后 | 说明 |
 |--------|--------|------|
 | T0 工程初始化 | 保持 | 已完成；Express 依赖在迁移完成后从 package.json 移除 |
-| T1 数据库与种子 | **T1R** | 重做为 `supabase/ni-schema.sql`（Postgres 建表 + RLS）与 `supabase/ni-seed.sql`（种子数据），由用户在 Supabase SQL Editor 执行；SQLite 版本保留为过程记录 |
+| T1 数据库与种子 | **T1R** | 重做为 `backend/supabase/ni-schema.sql`（Postgres 建表 + RLS）与 `backend/supabase/ni-seed.sql`（种子数据），由用户在 Supabase SQL Editor 执行；SQLite 版本保留为过程记录 |
 | T2 前端骨架 | 保持 | 已完成；新增 `assets/lib/supabase.js` 本地化 SDK（无 CDN）与 `ni-config.js`（URL + anon key，公开凭据） |
 | T3 认证后端 | **T3R** | Express 认证作废，改用 Supabase Auth（邮箱+密码注册/登录，会话 localStorage 持久化）；密码哈希由 Auth 托管 ✔ |
 | T4 登录/注册页 | 微调 | 页面逻辑改为调用 Supabase Auth（校验逻辑保留在表单 + Auth 服务端） |

@@ -5,7 +5,7 @@
 #       4) admin create/update/delete 真实写库（测试数据用完即删）
 #       5) stats 真实统计
 $ErrorActionPreference = 'Continue'
-$niRoot = Split-Path -Parent $PSScriptRoot
+$niRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $niMap = @{}
 # 显式 UTF8：PS5 子进程默认 GBK，UTF-8 中文尾字节可能吞掉换行导致行合并（T10R 实测坑）
 $niEnvLines = @(Get-Content (Join-Path $niRoot '.env') -Encoding UTF8)

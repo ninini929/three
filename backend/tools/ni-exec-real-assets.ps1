@@ -9,7 +9,7 @@ $niEnv = Get-Content (Join-Path $niRoot '.env') -Encoding UTF8
 $niToken = ($niEnv | Where-Object { $_ -like 'NI_SUPABASE_ACCESS_TOKEN=*' }) -replace '^NI_SUPABASE_ACCESS_TOKEN=', ''
 if (-not $niToken) { Write-Error '.env 缺少 NI_SUPABASE_ACCESS_TOKEN'; exit 1 }
 $niRef = 'kcrtuxumkuvyygxsochv'
-$niSql = [System.IO.File]::ReadAllText((Join-Path $niRoot 'supabase\ni-real-assets.sql'), [System.Text.Encoding]::UTF8)
+$niSql = [System.IO.File]::ReadAllText((Join-Path $niRoot 'backend\supabase\ni-real-assets.sql'), [System.Text.Encoding]::UTF8)
 
 # PS5 的 Invoke-RestMethod 对字符串 body 默认按 Latin-1 编码，中文会乱码，必须用 UTF-8 字节
 $niBody = [System.Text.Encoding]::UTF8.GetBytes((@{ query = $niSql } | ConvertTo-Json -Depth 5))

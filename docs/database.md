@@ -2,17 +2,17 @@
   文件名: database.md
   作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-10
   说明: 数据库设计文档（与代码实现对齐）。后端为 Supabase Postgres（路径 B），
-        7 张业务表 + RLS 行级安全。建表/策略 SQL 见 supabase/ni-schema.sql，
-        种子数据见 supabase/ni-seed.sql（ni-seed-songs.sql 为歌曲种子脚本）。
+        7 张业务表 + RLS 行级安全。建表/策略 SQL 见 backend/supabase/ni-schema.sql，
+        种子数据见 backend/supabase/ni-seed.sql（ni-seed-songs.sql 为歌曲种子脚本）。
         所有表名、字段名以 ni 前缀命名。
 -->
 
 # 数据库设计文档（Supabase Postgres）
 
 数据库：Supabase 托管 Postgres（项目 ref：kcrtuxumkuvyygxsochv，本地不落库文件）
-建表与 RLS：`supabase/ni-schema.sql`（Dashboard SQL Editor 执行）
-种子数据：`supabase/ni-seed.sql`；歌曲补充：`supabase/ni-seed-songs.sql`；
-歌词列与数据：`supabase/ni-lyric-update.sql`（P0#2，ni_lyric 列 + 自写占位 LRC）；
+建表与 RLS：`backend/supabase/ni-schema.sql`（Dashboard SQL Editor 执行）
+种子数据：`backend/supabase/ni-seed.sql`；歌曲补充：`backend/supabase/ni-seed-songs.sql`；
+歌词列与数据：`backend/supabase/ni-lyric-update.sql`（P0#2，ni_lyric 列 + 自写占位 LRC）；
 真实素材入库：`ni-real-assets.sql`（81 张专辑原版封面 + 68 首原版歌词，045）→
 `ni-audio-preview.sql`（原版 30 秒试听 81 首，ni_duration=30）→
 `ni-lyric-fix.sql`（补 7 首人声歌原版歌词，050）→
@@ -76,5 +76,5 @@ ni_idx_logs_user / ni_idx_logs_time(ni_play_logs.ni_played_at)
   业务侧资料放 ni_profiles（含 admin 角色），与铁律"接口未登录 401"配套。
 - 歌曲音频统一为本地 30 秒原版试听 m4a（64kbps 单声道），ni_duration=30 与实际一致。
 - 歌手头像为该歌手播放量最高歌曲的专辑封面（前端圆形展示）；歌单封面为
-  前 4 首歌封面合成的 2x2 网格图（tools/ni-composite-playlists.js 本地合成）。
+  前 4 首歌封面合成的 2x2 网格图（backend/tools/ni-composite-playlists.js 本地合成）。
 - 专辑封面/歌词/音频仅用于课程学习演示，版权归原权利人所有。

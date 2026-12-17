@@ -2,7 +2,7 @@
 # 作者: 倪铭浩 (niminghao)  学号: 24001010611  时间: 2026-12-08
 # 说明: 排查管理员 ni_profiles 行（token 只在脚本内，不回显）。
 $ErrorActionPreference = 'Continue'
-$niRoot = Split-Path -Parent $PSScriptRoot
+$niRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $niMap = @{}
 $niEnvLines = @(Get-Content (Join-Path $niRoot '.env') -Encoding UTF8)
 foreach ($niLine in $niEnvLines) {
